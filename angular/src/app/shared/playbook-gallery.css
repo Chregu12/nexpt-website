@@ -1,0 +1,229 @@
+:host {
+  display: contents;
+}
+
+dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: #f3f3f3;
+  background: #000;
+}
+
+dialog::backdrop {
+  background: #000;
+}
+
+.viewer {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  height: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.gallery-tools {
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(4px, 1.5vw, 20px);
+}
+
+.slide-number {
+  margin-inline-end: auto;
+  padding-inline-start: 8px;
+  color: #c0c0c0;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ccc;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover,
+.zoom[aria-pressed='true'] {
+  background: #202020;
+  color: #fff;
+}
+
+:is(button, select, .viewport):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: clamp(44px, 6vw, 92px) minmax(0, 1fr) clamp(44px, 6vw, 92px);
+  min-height: 0;
+}
+
+.stage .arrow {
+  align-self: center;
+  justify-self: center;
+}
+
+.viewport {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+}
+
+.viewport > :is(img, object) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+.viewport object {
+  pointer-events: none;
+}
+
+.viewport.zoomed {
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.viewport.zoomed > :is(img, object) {
+  width: max(160%, 1000px);
+  height: auto;
+}
+
+.gallery-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 18px;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+.caption-copy {
+  min-width: 0;
+}
+
+.caption-copy h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.caption-copy p {
+  margin: 3px 0 0;
+  color: #ccc;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.gallery-caption select {
+  max-width: min(100%, 18rem);
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 1px solid #555;
+  border-radius: 3px;
+  color-scheme: dark;
+  background: #141414;
+  color: #eee;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.filmstrip {
+  display: flex;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 12px);
+  padding: 6px 8px 10px;
+  background: #111;
+}
+
+.thumb {
+  width: clamp(50px, 14vw, 92px);
+  padding: 2px;
+  overflow: hidden;
+  border: 1px solid #555;
+  border-radius: 3px;
+}
+
+.thumb[aria-current='true'] {
+  border-color: #fff;
+  background: #555;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: clamp(39px, 8dvh, 55px);
+  object-fit: cover;
+}
+
+.thumb img[src$='.svg'] {
+  object-fit: contain;
+  background: #faf9f6;
+}
+
+@media (max-width: 600px) {
+  .stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .stage .viewport {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .stage .arrow {
+    grid-row: 2;
+  }
+
+  .stage .arrow:first-child {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .stage .arrow:last-child {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .gallery-caption {
+    gap: 6px 12px;
+  }
+}
+
+@media print {
+  dialog {
+    display: none !important;
+  }
+}

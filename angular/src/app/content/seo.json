@@ -1,0 +1,1846 @@
+{
+  "work": {
+    "title": "Nexpt Work – Projekte, Betrieb und Teams im Überblick",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Nexpt Work verbindet Projektmanagement, laufenden Betrieb und Teamarbeit. Entdeckt flexible Workflows, klare Zuständigkeiten und den gemeinsamen Überblick."
+      },
+      {
+        "name": "robots",
+        "content": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Nexpt Work – Projekte, Betrieb und Teams im Überblick"
+      },
+      {
+        "property": "og:description",
+        "content": "Nexpt Work verbindet Projektmanagement, laufenden Betrieb und Teamarbeit. Entdeckt flexible Workflows, klare Zuständigkeiten und den gemeinsamen Überblick."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "property": "og:image:width",
+        "content": "256"
+      },
+      {
+        "property": "og:image:height",
+        "content": "256"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Nexpt Work – Projekte, Betrieb und Teams im Überblick"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Nexpt Work verbindet Projektmanagement, laufenden Betrieb und Teamarbeit. Entdeckt flexible Workflows, klare Zuständigkeiten und den gemeinsamen Überblick."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexpt.ch/#organization",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/assets/nexpt-icon.png",
+            "width": 256,
+            "height": 256
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Raphael Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            },
+            {
+              "@type": "Person",
+              "name": "Christian Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nexpt.ch/#website",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "description": "Das Arbeitsinstrument für Projekte, Menschen und Wissen. Nexpt verbindet Work, HR und Outline mit den Begriffen und Abläufen eurer Teams.",
+          "inLanguage": "de-CH",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nexpt.ch/work/#webpage",
+          "url": "https://nexpt.ch/work/",
+          "name": "Nexpt Work – Projekte, Betrieb und Teams im Überblick",
+          "description": "Nexpt Work verbindet Projektmanagement, laufenden Betrieb und Teamarbeit. Entdeckt flexible Workflows, klare Zuständigkeiten und den gemeinsamen Überblick.",
+          "inLanguage": "de-CH",
+          "isPartOf": {
+            "@id": "https://nexpt.ch/#website"
+          },
+          "about": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://nexpt.ch/work/#breadcrumb"
+          },
+          "mainEntity": {
+            "@id": "https://nexpt.ch/work/#application"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nexpt.ch/work/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nexpt",
+              "item": "https://nexpt.ch/work/"
+            }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://nexpt.ch/work/#application",
+          "name": "Nexpt Work",
+          "url": "https://nexpt.ch/work/",
+          "description": "Nexpt Work verbindet Projektmanagement, laufenden Betrieb und Teamarbeit. Entdeckt flexible Workflows, klare Zuständigkeiten und den gemeinsamen Überblick.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        }
+      ]
+    }
+  },
+  "hr": {
+    "title": "Nexpt HR – HR-Software für Personalprozesse",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Nexpt HR für Personalprozesse, Onboarding und Mitarbeitenden-Self-Service: ein Arbeitsplatz für HR und ein persönlicher Bereich für Mitarbeitende."
+      },
+      {
+        "name": "robots",
+        "content": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Nexpt HR – HR-Software für Personalprozesse"
+      },
+      {
+        "property": "og:description",
+        "content": "Nexpt HR für Personalprozesse, Onboarding und Mitarbeitenden-Self-Service: ein Arbeitsplatz für HR und ein persönlicher Bereich für Mitarbeitende."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/hr/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "property": "og:image:width",
+        "content": "256"
+      },
+      {
+        "property": "og:image:height",
+        "content": "256"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Nexpt HR – HR-Software für Personalprozesse"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Nexpt HR für Personalprozesse, Onboarding und Mitarbeitenden-Self-Service: ein Arbeitsplatz für HR und ein persönlicher Bereich für Mitarbeitende."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/hr/",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexpt.ch/#organization",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/assets/nexpt-icon.png",
+            "width": 256,
+            "height": 256
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Raphael Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            },
+            {
+              "@type": "Person",
+              "name": "Christian Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nexpt.ch/#website",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "description": "Das Arbeitsinstrument für Projekte, Menschen und Wissen. Nexpt verbindet Work, HR und Outline mit den Begriffen und Abläufen eurer Teams.",
+          "inLanguage": "de-CH",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nexpt.ch/work/hr/#webpage",
+          "url": "https://nexpt.ch/work/hr/",
+          "name": "Nexpt HR – HR-Software für Personalprozesse",
+          "description": "Nexpt HR für Personalprozesse, Onboarding und Mitarbeitenden-Self-Service: ein Arbeitsplatz für HR und ein persönlicher Bereich für Mitarbeitende.",
+          "inLanguage": "de-CH",
+          "isPartOf": {
+            "@id": "https://nexpt.ch/#website"
+          },
+          "about": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://nexpt.ch/work/hr/#breadcrumb"
+          },
+          "mainEntity": {
+            "@id": "https://nexpt.ch/work/hr/#application"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nexpt.ch/work/hr/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nexpt",
+              "item": "https://nexpt.ch/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Nexpt HR",
+              "item": "https://nexpt.ch/work/hr/"
+            }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://nexpt.ch/work/hr/#application",
+          "name": "Nexpt HR",
+          "url": "https://nexpt.ch/work/hr/",
+          "description": "Nexpt HR für Personalprozesse, Onboarding und Mitarbeitenden-Self-Service: ein Arbeitsplatz für HR und ein persönlicher Bereich für Mitarbeitende.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        }
+      ]
+    }
+  },
+  "outline": {
+    "title": "Nexpt Outline – Wissensmanagement und Dokumentation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Nexpt Outline für Wissensmanagement und Dokumentation: Anleitungen, Entscheidungen und Teamwissen gemeinsam pflegen und mit der Arbeit verknüpfen."
+      },
+      {
+        "name": "robots",
+        "content": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Nexpt Outline – Wissensmanagement und Dokumentation"
+      },
+      {
+        "property": "og:description",
+        "content": "Nexpt Outline für Wissensmanagement und Dokumentation: Anleitungen, Entscheidungen und Teamwissen gemeinsam pflegen und mit der Arbeit verknüpfen."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/outline/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "property": "og:image:width",
+        "content": "256"
+      },
+      {
+        "property": "og:image:height",
+        "content": "256"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Nexpt Outline – Wissensmanagement und Dokumentation"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Nexpt Outline für Wissensmanagement und Dokumentation: Anleitungen, Entscheidungen und Teamwissen gemeinsam pflegen und mit der Arbeit verknüpfen."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/outline/",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexpt.ch/#organization",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/assets/nexpt-icon.png",
+            "width": 256,
+            "height": 256
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Raphael Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            },
+            {
+              "@type": "Person",
+              "name": "Christian Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nexpt.ch/#website",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "description": "Das Arbeitsinstrument für Projekte, Menschen und Wissen. Nexpt verbindet Work, HR und Outline mit den Begriffen und Abläufen eurer Teams.",
+          "inLanguage": "de-CH",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nexpt.ch/work/outline/#webpage",
+          "url": "https://nexpt.ch/work/outline/",
+          "name": "Nexpt Outline – Wissensmanagement und Dokumentation",
+          "description": "Nexpt Outline für Wissensmanagement und Dokumentation: Anleitungen, Entscheidungen und Teamwissen gemeinsam pflegen und mit der Arbeit verknüpfen.",
+          "inLanguage": "de-CH",
+          "isPartOf": {
+            "@id": "https://nexpt.ch/#website"
+          },
+          "about": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://nexpt.ch/work/outline/#breadcrumb"
+          },
+          "mainEntity": {
+            "@id": "https://nexpt.ch/work/outline/#application"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nexpt.ch/work/outline/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nexpt",
+              "item": "https://nexpt.ch/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Nexpt Outline",
+              "item": "https://nexpt.ch/work/outline/"
+            }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://nexpt.ch/work/outline/#application",
+          "name": "Nexpt Outline",
+          "url": "https://nexpt.ch/work/outline/",
+          "description": "Nexpt Outline für Wissensmanagement und Dokumentation: Anleitungen, Entscheidungen und Teamwissen gemeinsam pflegen und mit der Arbeit verknüpfen.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        }
+      ]
+    }
+  },
+  "integration": {
+    "title": "Nexpt Integration: HR, Entra ID & OpenDirectory – End-to-End",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Der End-to-End-Prozess von Nexpt HR über OpenDirectory oder Microsoft Entra ID zu Work und Outline: Eintritt, Wechsel, Austritt, Aufgaben und Wissen."
+      },
+      {
+        "name": "robots",
+        "content": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Nexpt Integration: HR, Entra ID &amp; OpenDirectory – End-to-End"
+      },
+      {
+        "property": "og:description",
+        "content": "Der End-to-End-Prozess von Nexpt HR über OpenDirectory oder Microsoft Entra ID zu Work und Outline: Eintritt, Wechsel, Austritt, Aufgaben und Wissen."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/integration/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "property": "og:image:width",
+        "content": "256"
+      },
+      {
+        "property": "og:image:height",
+        "content": "256"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Nexpt Integration: HR, Entra ID &amp; OpenDirectory – End-to-End"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Der End-to-End-Prozess von Nexpt HR über OpenDirectory oder Microsoft Entra ID zu Work und Outline: Eintritt, Wechsel, Austritt, Aufgaben und Wissen."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/integration/",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexpt.ch/#organization",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/assets/nexpt-icon.png",
+            "width": 256,
+            "height": 256
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Raphael Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            },
+            {
+              "@type": "Person",
+              "name": "Christian Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nexpt.ch/#website",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "description": "Das Arbeitsinstrument für Projekte, Menschen und Wissen. Nexpt verbindet Work, HR und Outline mit den Begriffen und Abläufen eurer Teams.",
+          "inLanguage": "de-CH",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nexpt.ch/work/integration/#webpage",
+          "url": "https://nexpt.ch/work/integration/",
+          "name": "Nexpt Integration: HR, Entra ID & OpenDirectory – End-to-End",
+          "description": "Der End-to-End-Prozess von Nexpt HR über OpenDirectory oder Microsoft Entra ID zu Work und Outline: Eintritt, Wechsel, Austritt, Aufgaben und Wissen.",
+          "inLanguage": "de-CH",
+          "isPartOf": {
+            "@id": "https://nexpt.ch/#website"
+          },
+          "about": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://nexpt.ch/work/integration/#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nexpt.ch/work/integration/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nexpt",
+              "item": "https://nexpt.ch/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Integration",
+              "item": "https://nexpt.ch/work/integration/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "funktionen": {
+    "title": "Arbeitsmodell für Projekte und Betrieb | Nexpt Work",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Das Nexpt-Arbeitsmodell verbindet Ziele, Planung, Aufgaben und Releases. Eigene Begriffe und Workflows für Projektarbeit, Betrieb und Verbesserungen."
+      },
+      {
+        "name": "robots",
+        "content": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Arbeitsmodell für Projekte und Betrieb | Nexpt Work"
+      },
+      {
+        "property": "og:description",
+        "content": "Das Nexpt-Arbeitsmodell verbindet Ziele, Planung, Aufgaben und Releases. Eigene Begriffe und Workflows für Projektarbeit, Betrieb und Verbesserungen."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/funktionen/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "property": "og:image:width",
+        "content": "256"
+      },
+      {
+        "property": "og:image:height",
+        "content": "256"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Arbeitsmodell für Projekte und Betrieb | Nexpt Work"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Das Nexpt-Arbeitsmodell verbindet Ziele, Planung, Aufgaben und Releases. Eigene Begriffe und Workflows für Projektarbeit, Betrieb und Verbesserungen."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/funktionen/",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexpt.ch/#organization",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/assets/nexpt-icon.png",
+            "width": 256,
+            "height": 256
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Raphael Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            },
+            {
+              "@type": "Person",
+              "name": "Christian Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nexpt.ch/#website",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "description": "Das Arbeitsinstrument für Projekte, Menschen und Wissen. Nexpt verbindet Work, HR und Outline mit den Begriffen und Abläufen eurer Teams.",
+          "inLanguage": "de-CH",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nexpt.ch/work/funktionen/#webpage",
+          "url": "https://nexpt.ch/work/funktionen/",
+          "name": "Arbeitsmodell für Projekte und Betrieb | Nexpt Work",
+          "description": "Das Nexpt-Arbeitsmodell verbindet Ziele, Planung, Aufgaben und Releases. Eigene Begriffe und Workflows für Projektarbeit, Betrieb und Verbesserungen.",
+          "inLanguage": "de-CH",
+          "isPartOf": {
+            "@id": "https://nexpt.ch/#website"
+          },
+          "about": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://nexpt.ch/work/funktionen/#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nexpt.ch/work/funktionen/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nexpt",
+              "item": "https://nexpt.ch/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Arbeitsmodell",
+              "item": "https://nexpt.ch/work/funktionen/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "einsatzbereiche": {
+    "title": "Nexpt für IT, HR, Marketing und Teams | Einsatzbereiche",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Nexpt für IT, HR, Marketing und weitere Teams: Projekte, Serviceanfragen, Personalprozesse und Wissen mit passenden Abläufen gemeinsam koordinieren."
+      },
+      {
+        "name": "robots",
+        "content": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Nexpt für IT, HR, Marketing und Teams | Einsatzbereiche"
+      },
+      {
+        "property": "og:description",
+        "content": "Nexpt für IT, HR, Marketing und weitere Teams: Projekte, Serviceanfragen, Personalprozesse und Wissen mit passenden Abläufen gemeinsam koordinieren."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/einsatzbereiche/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "property": "og:image:width",
+        "content": "256"
+      },
+      {
+        "property": "og:image:height",
+        "content": "256"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Nexpt für IT, HR, Marketing und Teams | Einsatzbereiche"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Nexpt für IT, HR, Marketing und weitere Teams: Projekte, Serviceanfragen, Personalprozesse und Wissen mit passenden Abläufen gemeinsam koordinieren."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/einsatzbereiche/",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexpt.ch/#organization",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/assets/nexpt-icon.png",
+            "width": 256,
+            "height": 256
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Raphael Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            },
+            {
+              "@type": "Person",
+              "name": "Christian Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nexpt.ch/#website",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "description": "Das Arbeitsinstrument für Projekte, Menschen und Wissen. Nexpt verbindet Work, HR und Outline mit den Begriffen und Abläufen eurer Teams.",
+          "inLanguage": "de-CH",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nexpt.ch/work/einsatzbereiche/#webpage",
+          "url": "https://nexpt.ch/work/einsatzbereiche/",
+          "name": "Nexpt für IT, HR, Marketing und Teams | Einsatzbereiche",
+          "description": "Nexpt für IT, HR, Marketing und weitere Teams: Projekte, Serviceanfragen, Personalprozesse und Wissen mit passenden Abläufen gemeinsam koordinieren.",
+          "inLanguage": "de-CH",
+          "isPartOf": {
+            "@id": "https://nexpt.ch/#website"
+          },
+          "about": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://nexpt.ch/work/einsatzbereiche/#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nexpt.ch/work/einsatzbereiche/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nexpt",
+              "item": "https://nexpt.ch/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Einsatzbereiche",
+              "item": "https://nexpt.ch/work/einsatzbereiche/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "faq": {
+    "title": "Fragen zu Nexpt Work, HR und Outline | Nexpt",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Antworten zu Nexpt Work, HR und Outline: Einsatzbereiche, Workflows, Integration mit OpenDirectory oder Entra ID sowie Zugang und Verfügbarkeit."
+      },
+      {
+        "name": "robots",
+        "content": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Fragen zu Nexpt Work, HR und Outline | Nexpt"
+      },
+      {
+        "property": "og:description",
+        "content": "Antworten zu Nexpt Work, HR und Outline: Einsatzbereiche, Workflows, Integration mit OpenDirectory oder Entra ID sowie Zugang und Verfügbarkeit."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/faq/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "property": "og:image:width",
+        "content": "256"
+      },
+      {
+        "property": "og:image:height",
+        "content": "256"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Fragen zu Nexpt Work, HR und Outline | Nexpt"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Antworten zu Nexpt Work, HR und Outline: Einsatzbereiche, Workflows, Integration mit OpenDirectory oder Entra ID sowie Zugang und Verfügbarkeit."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/faq/",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexpt.ch/#organization",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/assets/nexpt-icon.png",
+            "width": 256,
+            "height": 256
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Raphael Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            },
+            {
+              "@type": "Person",
+              "name": "Christian Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nexpt.ch/#website",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "description": "Das Arbeitsinstrument für Projekte, Menschen und Wissen. Nexpt verbindet Work, HR und Outline mit den Begriffen und Abläufen eurer Teams.",
+          "inLanguage": "de-CH",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nexpt.ch/work/faq/#webpage",
+          "url": "https://nexpt.ch/work/faq/",
+          "name": "Fragen zu Nexpt Work, HR und Outline | Nexpt",
+          "description": "Antworten zu Nexpt Work, HR und Outline: Einsatzbereiche, Workflows, Integration mit OpenDirectory oder Entra ID sowie Zugang und Verfügbarkeit.",
+          "inLanguage": "de-CH",
+          "isPartOf": {
+            "@id": "https://nexpt.ch/#website"
+          },
+          "about": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://nexpt.ch/work/faq/#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nexpt.ch/work/faq/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nexpt",
+              "item": "https://nexpt.ch/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Häufige Fragen",
+              "item": "https://nexpt.ch/work/faq/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "wer-wir-sind": {
+    "title": "Raphael & Christian Heusser – Die Gründer von Nexpt",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Raphael und Christian Heusser haben Nexpt gegründet. Lernt die Menschen, die Idee hinter dem Arbeitsinstrument und unseren Gründerfilm kennen."
+      },
+      {
+        "name": "robots",
+        "content": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Raphael &amp; Christian Heusser – Die Gründer von Nexpt"
+      },
+      {
+        "property": "og:description",
+        "content": "Raphael und Christian Heusser haben Nexpt gegründet. Lernt die Menschen, die Idee hinter dem Arbeitsinstrument und unseren Gründerfilm kennen."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/wer-wir-sind/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/assets/film-poster-r24.jpg"
+      },
+      {
+        "property": "og:image:width",
+        "content": "1280"
+      },
+      {
+        "property": "og:image:height",
+        "content": "720"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Raphael und Christian Heusser, die Gründer von Nexpt"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Raphael &amp; Christian Heusser – Die Gründer von Nexpt"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Raphael und Christian Heusser haben Nexpt gegründet. Lernt die Menschen, die Idee hinter dem Arbeitsinstrument und unseren Gründerfilm kennen."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/assets/film-poster-r24.jpg"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Raphael und Christian Heusser, die Gründer von Nexpt"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/wer-wir-sind/",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexpt.ch/#organization",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/assets/nexpt-icon.png",
+            "width": 256,
+            "height": 256
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Raphael Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            },
+            {
+              "@type": "Person",
+              "name": "Christian Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nexpt.ch/#website",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "description": "Das Arbeitsinstrument für Projekte, Menschen und Wissen. Nexpt verbindet Work, HR und Outline mit den Begriffen und Abläufen eurer Teams.",
+          "inLanguage": "de-CH",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        },
+        {
+          "@type": "AboutPage",
+          "@id": "https://nexpt.ch/work/wer-wir-sind/#webpage",
+          "url": "https://nexpt.ch/work/wer-wir-sind/",
+          "name": "Raphael & Christian Heusser – Die Gründer von Nexpt",
+          "description": "Raphael und Christian Heusser haben Nexpt gegründet. Lernt die Menschen, die Idee hinter dem Arbeitsinstrument und unseren Gründerfilm kennen.",
+          "inLanguage": "de-CH",
+          "isPartOf": {
+            "@id": "https://nexpt.ch/#website"
+          },
+          "about": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://nexpt.ch/work/wer-wir-sind/#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nexpt.ch/work/wer-wir-sind/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nexpt",
+              "item": "https://nexpt.ch/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Wer wir sind",
+              "item": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "kontakt": {
+    "title": "Kontakt zu Nexpt – Euren Arbeitsalltag besprechen",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Sprecht mit Raphael und Christian Heusser über Nexpt. Gemeinsam betrachten wir eure Teamabläufe, Personalprozesse und passende Anbindungen."
+      },
+      {
+        "name": "robots",
+        "content": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Kontakt zu Nexpt – Euren Arbeitsalltag besprechen"
+      },
+      {
+        "property": "og:description",
+        "content": "Sprecht mit Raphael und Christian Heusser über Nexpt. Gemeinsam betrachten wir eure Teamabläufe, Personalprozesse und passende Anbindungen."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/kontakt/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "property": "og:image:width",
+        "content": "256"
+      },
+      {
+        "property": "og:image:height",
+        "content": "256"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Kontakt zu Nexpt – Euren Arbeitsalltag besprechen"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Sprecht mit Raphael und Christian Heusser über Nexpt. Gemeinsam betrachten wir eure Teamabläufe, Personalprozesse und passende Anbindungen."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/kontakt/",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexpt.ch/#organization",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/assets/nexpt-icon.png",
+            "width": 256,
+            "height": 256
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Raphael Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            },
+            {
+              "@type": "Person",
+              "name": "Christian Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nexpt.ch/#website",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "description": "Das Arbeitsinstrument für Projekte, Menschen und Wissen. Nexpt verbindet Work, HR und Outline mit den Begriffen und Abläufen eurer Teams.",
+          "inLanguage": "de-CH",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        },
+        {
+          "@type": "ContactPage",
+          "@id": "https://nexpt.ch/work/kontakt/#webpage",
+          "url": "https://nexpt.ch/work/kontakt/",
+          "name": "Kontakt zu Nexpt – Euren Arbeitsalltag besprechen",
+          "description": "Sprecht mit Raphael und Christian Heusser über Nexpt. Gemeinsam betrachten wir eure Teamabläufe, Personalprozesse und passende Anbindungen.",
+          "inLanguage": "de-CH",
+          "isPartOf": {
+            "@id": "https://nexpt.ch/#website"
+          },
+          "about": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://nexpt.ch/work/kontakt/#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nexpt.ch/work/kontakt/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nexpt",
+              "item": "https://nexpt.ch/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Kontakt",
+              "item": "https://nexpt.ch/work/kontakt/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "kontakt-danke": {
+    "title": "Danke für deine Nachricht | Nexpt",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Deine Kontaktanfrage an Nexpt wurde zur Übermittlung angenommen. Wir antworten an die angegebene E-Mail-Adresse."
+      },
+      {
+        "name": "robots",
+        "content": "noindex,follow"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Danke für deine Nachricht | Nexpt"
+      },
+      {
+        "property": "og:description",
+        "content": "Deine Kontaktanfrage an Nexpt wurde zur Übermittlung angenommen. Wir antworten an die angegebene E-Mail-Adresse."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/kontakt/danke/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "property": "og:image:width",
+        "content": "256"
+      },
+      {
+        "property": "og:image:height",
+        "content": "256"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Danke für deine Nachricht | Nexpt"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Deine Kontaktanfrage an Nexpt wurde zur Übermittlung angenommen. Wir antworten an die angegebene E-Mail-Adresse."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/kontakt/danke/",
+    "schema": null
+  },
+  "entwicklung": {
+    "title": "Software entwickeln und betreiben | Nexpt",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Softwareentwicklung als Beispiel für unser UOMF. Teams verbinden Bedarf, Code, Tests und Betrieb. Menschen prüfen Ergebnisse und entscheiden über Freigabe und Rücknahme."
+      },
+      {
+        "name": "robots",
+        "content": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Nexpt Integration: HR, Entra ID &amp; OpenDirectory – End-to-End"
+      },
+      {
+        "property": "og:description",
+        "content": "Softwareentwicklung als Beispiel für unser UOMF. Teams verbinden Bedarf, Code, Tests und Betrieb. Menschen prüfen Ergebnisse und entscheiden über Freigabe und Rücknahme."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/entwicklung/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "property": "og:image:width",
+        "content": "256"
+      },
+      {
+        "property": "og:image:height",
+        "content": "256"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Nexpt Integration: HR, Entra ID &amp; OpenDirectory – End-to-End"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Softwareentwicklung als Beispiel für unser UOMF. Teams verbinden Bedarf, Code, Tests und Betrieb. Menschen prüfen Ergebnisse und entscheiden über Freigabe und Rücknahme."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/assets/nexpt-icon.png"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Nexpt"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/entwicklung/",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexpt.ch/#organization",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/assets/nexpt-icon.png",
+            "width": 256,
+            "height": 256
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Raphael Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            },
+            {
+              "@type": "Person",
+              "name": "Christian Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nexpt.ch/#website",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "description": "Das Arbeitsinstrument für Projekte, Menschen und Wissen. Nexpt verbindet Work, HR und Outline mit den Begriffen und Abläufen eurer Teams.",
+          "inLanguage": "de-CH",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nexpt.ch/work/entwicklung/#webpage",
+          "url": "https://nexpt.ch/work/entwicklung/",
+          "name": "Software entwickeln und betreiben | Nexpt",
+          "description": "Softwareentwicklung als Beispiel für unser UOMF. Teams verbinden Bedarf, Code, Tests und Betrieb. Menschen prüfen Ergebnisse und entscheiden über Freigabe und Rücknahme.",
+          "inLanguage": "de-CH",
+          "isPartOf": {
+            "@id": "https://nexpt.ch/#website"
+          },
+          "about": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://nexpt.ch/work/entwicklung/#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nexpt.ch/work/entwicklung/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nexpt",
+              "item": "https://nexpt.ch/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Softwareentwicklung",
+              "item": "https://nexpt.ch/work/entwicklung/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "arbeitsweise": {
+    "title": "AI UOM Framework – Projekt und Betrieb",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Das UOMF verbindet unterschiedliche Arbeitsweisen in Projekt und Betrieb. Teams nutzen ihre eigenen Methoden und sehen, wer ein Ergebnis liefert, abnimmt und im Alltag betreut."
+      },
+      {
+        "name": "author",
+        "content": "Nexpt"
+      },
+      {
+        "name": "keywords",
+        "content": "AI UOM Framework, UOMF, Projektarbeit, Betriebsarbeit, KI, Künstliche Intelligenz, Entscheidungsfindung"
+      },
+      {
+        "name": "robots",
+        "content": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Nexpt"
+      },
+      {
+        "property": "og:locale",
+        "content": "de_CH"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "AI UOM Framework – Projekt und Betrieb"
+      },
+      {
+        "property": "og:description",
+        "content": "Das UOMF verbindet unterschiedliche Arbeitsweisen in Projekt und Betrieb. Teams nutzen ihre eigenen Methoden und sehen, wer ein Ergebnis liefert, abnimmt und im Alltag betreut."
+      },
+      {
+        "property": "og:url",
+        "content": "https://nexpt.ch/work/arbeitsweise/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://nexpt.ch/playbook/titel.webp"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Titelbild zum AI UOM Framework"
+      },
+      {
+        "property": "article:published_time",
+        "content": "2026-12-05"
+      },
+      {
+        "property": "article:author",
+        "content": "https://nexpt.ch/work/"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "AI UOM Framework – Projekt und Betrieb"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Das UOMF verbindet unterschiedliche Arbeitsweisen in Projekt und Betrieb. Teams nutzen ihre eigenen Methoden und sehen, wer ein Ergebnis liefert, abnimmt und im Alltag betreut."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://nexpt.ch/playbook/titel.webp"
+      },
+      {
+        "name": "twitter:image:alt",
+        "content": "Titelbild zum AI UOM Framework"
+      },
+      {
+        "name": "referrer",
+        "content": "no-referrer-when-downgrade"
+      }
+    ],
+    "canonical": "https://nexpt.ch/work/arbeitsweise/",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexpt.ch/#organization",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/assets/nexpt-icon.png",
+            "width": 256,
+            "height": 256
+          },
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Raphael Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            },
+            {
+              "@type": "Person",
+              "name": "Christian Heusser",
+              "url": "https://nexpt.ch/work/wer-wir-sind/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nexpt.ch/#website",
+          "name": "Nexpt",
+          "url": "https://nexpt.ch/work/",
+          "description": "Das Arbeitsinstrument für Projekte, Menschen und Wissen. Nexpt verbindet Work, HR und Outline mit den Begriffen und Abläufen eurer Teams.",
+          "inLanguage": "de-CH",
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nexpt.ch/work/arbeitsweise/#webpage",
+          "url": "https://nexpt.ch/work/arbeitsweise/",
+          "name": "AI UOM Framework – Projekt und Betrieb",
+          "description": "Das UOMF verbindet unterschiedliche Arbeitsweisen in Projekt und Betrieb. Teams nutzen ihre eigenen Methoden und sehen, wer ein Ergebnis liefert, abnimmt und im Alltag betreut.",
+          "inLanguage": "de-CH",
+          "isPartOf": {
+            "@id": "https://nexpt.ch/#website"
+          },
+          "about": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://nexpt.ch/work/arbeitsweise/#breadcrumb"
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://nexpt.ch/playbook/titel.webp"
+          },
+          "mainEntity": {
+            "@id": "https://nexpt.ch/work/arbeitsweise/#article"
+          }
+        },
+        {
+          "@type": "Article",
+          "@id": "https://nexpt.ch/work/arbeitsweise/#article",
+          "url": "https://nexpt.ch/work/arbeitsweise/",
+          "mainEntityOfPage": {
+            "@id": "https://nexpt.ch/work/arbeitsweise/#webpage"
+          },
+          "headline": "AI UOM Framework – Projekt und Betrieb",
+          "description": "Das UOMF verbindet unterschiedliche Arbeitsweisen in Projekt und Betrieb. Teams nutzen ihre eigenen Methoden und sehen, wer ein Ergebnis liefert, abnimmt und im Alltag betreut.",
+          "inLanguage": "de-CH",
+          "image": "https://nexpt.ch/playbook/titel.webp",
+          "datePublished": "2026-12-05",
+          "author": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "publisher": {
+            "@id": "https://nexpt.ch/#organization"
+          },
+          "keywords": [
+            "AI UOM Framework",
+            "UOMF",
+            "Projektarbeit",
+            "Betriebsarbeit",
+            "KI",
+            "Künstliche Intelligenz",
+            "Entscheidungsfindung"
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nexpt.ch/work/arbeitsweise/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Nexpt",
+              "item": "https://nexpt.ch/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI UOM Framework – Projekt und Betrieb",
+              "item": "https://nexpt.ch/work/arbeitsweise/"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

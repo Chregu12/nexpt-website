@@ -6,28 +6,22 @@ Menschen und Wissen vorgestellt – mit eigenen Begriffen und Abläufen je Team.
 
 Repository: [Chregu12/nexpt-website](https://github.com/Chregu12/nexpt-website)
 
+## Öffentlicher Angular-Auftritt
+
+Der Angular-Auftritt liegt unter [angular/](angular/README.md). Im Projektordner
+`cd angular`, dann `npm ci` und `npm start` ausführen. Unter
+<http://localhost:4200/work/> erscheint die Website, unter
+<http://localhost:4200/work/arbeitsweise/> die gemeinsame Arbeitsweise in Projekt und Betrieb.
+
 ## Produktiver Auftritt
 
-Das Ghost-Theme unter [`themes/nexpt-work/`](themes/nexpt-work/) rendert die
-öffentlichen Seiten direkt. Es verwendet Handlebars, CSS und JavaScript und
-benötigt weder ein Node-Build noch externe UI-Bibliotheken.
+Die Produkt- und Informationsseiten unter `/work/` werden mit Angular vorgerendert.
+Nginx liefert die HTML-Seiten, die interaktiven Diagramme und das PDF aus. Die
+[Angular-Dokumentation](angular/README.md) beschreibt Build, Bereitstellung und Rückwechsel.
+Ghost betreibt die übrigen CMS-Routen und gemeinsamen Medien. Das Kontaktformular verwendet
+weiterhin die bestehende API unter `/api/contact/`.
 
-- Produktseiten für **Work**, **HR** und **Outline**, dazu Arbeitsmodell,
-  Einsatzbereiche, Integration, häufige Fragen, Gründer und Kontakt.
-- Desktop-Megamenü sowie mobile Navigation mit animiertem Hamburger.
-- Lokale Suche über alle neun Seiten; Suchbegriffe bleiben im Browser.
-- SVG-Produktvorschauen mit Autoplay, Pause/Play und Fortschrittsanzeige.
-- Gezeichnete Pencil-Akzente: Kreise, Unterstreichungen und Häkchen.
-- Vorteilskacheln mit Dialogen, Gründerfilm und gemeinsamer Kontaktbereich.
-- Tastaturbedienung und Unterstützung für reduzierte Bewegung.
-- Eigene SEO-Metadaten, JSON-LD und Link-Vorschauen je Seite sowie aktuelle KI-Textdateien.
-
-Die Produktvorschauen erklären Abläufe anhand von Beispieldaten. Den aktuellen
-Funktionsumfang und mögliche Anbindungen klären wir im persönlichen Gespräch.
-Die eigene Seite [`/work/integration/`](https://nexpt.ch/work/integration/) erklärt
-den End-to-End-Prozess von HR über OpenDirectory oder Entra bis Work und Outline.
-
-## Lokal ansehen
+## Ghost-Theme lokal ansehen
 
 ```sh
 git clone https://github.com/Chregu12/nexpt-website.git
@@ -60,14 +54,15 @@ zusätzlich das Headless-Frontend und die Integration mit Ghost.
 
 | Pfad | Aufgabe |
 |---|---|
-| [`themes/nexpt-work/`](themes/nexpt-work/) | Produktives Ghost-Theme für nexpt.ch |
+| [`UOMF/`](UOMF/) | Arbeitsordner für das Framework, Manuskripte, Praxisbericht, Grafiken und Playbook |
+| [`themes/nexpt-work/`](themes/nexpt-work/) | Ghost-Theme für CMS-Seiten und gemeinsame Medien |
 | [`scripts/`](scripts/) | Vorschau, Suchindex, Tests und Betriebsskripte |
 | [`frontend/`](frontend/) | Separates Next.js-Frontend mit Puck-Seiteneditor |
 | [`mcp/`](mcp/) | Ghost-API-Zugriff für Agenten |
 | [`docker/`](docker/) | Compose-Konfiguration für das Headless-Projekt |
 | [`docs/`](docs/) | Redaktion, Deployment und Updates des Headless-Projekts |
 
-## Änderungen und Bereitstellung
+## Pflege des Ghost-Themes
 
 Seitentexte und Layouts liegen in den `.hbs`-Vorlagen des Themes, gemeinsame
 Bausteine in `partials/`, Gestaltung und Interaktionen in `assets/`. Die sechs
@@ -95,8 +90,7 @@ Zugangsdaten, Datenbanken, Serverkonfiguration und Backups gehören nicht ins Gi
 ## Headless-Frontend und Seiteneditor
 
 Das bestehende Next.js-/Puck-Projekt bleibt als separater Renderer erhalten.
-Änderungen im Seiteneditor wirken derzeit auf dieses Frontend; für den
-produktiven Nexpt-Auftritt werden die Ghost-Theme-Vorlagen geändert.
+Änderungen im Seiteneditor wirken derzeit auf dieses Frontend; die öffentlichen Produktseiten werden im Angular-Projekt gepflegt.
 
 - [Headless-Deployment](docs/DEPLOYMENT.md)
 - [Redaktion und Inhaltsmodell](docs/REDAKTION.md)

@@ -23,8 +23,8 @@ Vorschau: `http://127.0.0.1:8766/work/`. Sie verwendet die Standardtexte aus
 - `assets/product-motion.js`: pausierbare Zeitachsen für die drei Ansichten.
 - `assets/work-stories.js`: Produktauswahl, Play/Pause, Fortschritt, Dialoge.
 - `partials/pencil-*.hbs` und `assets/pencil.{css,js}`: Kreise, Unterstreichungen und Häkchen, die beim Scrollen einmal gezeichnet werden.
-- `partials/header.hbs` und `assets/navigation.js`: kontextabhängiges Produktmenü.
-- Mobil: Navigation über die Bildschirmhöhe, animierter Hamburger und Tastatursteuerung.
+- `partials/header.hbs` und `assets/navigation.js`: Produktmenü mit stabiler, zur aktuellen Seite passender Infokarte.
+- Mobil: Navigation über die Bildschirmhöhe, statischer Hamburger und Tastatursteuerung.
 - `partials/site-search.hbs` und `assets/site-search.js`: lokale Suche über alle neun Seiten.
 - `partials/subpage-footer.hbs`: gemeinsamer Kontaktbereich und Footer.
 - `hr.hbs`, `outline.hbs`, `funktionen.hbs`: Produktseiten.

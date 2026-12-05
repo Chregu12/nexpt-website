@@ -1,0 +1,136 @@
+<main class="subpage entwicklung-page" id="main" lang="de-CH">
+  <nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a routerLink="/work/arbeitsweise">Arbeitsweise in Projekt und Betrieb</a><span aria-hidden="true">/</span><span aria-current="page">Beispiel Softwareentwicklung</span></nav>
+  <section class="subpage-hero" aria-labelledby="entwicklung-title">
+
+    <h1 id="entwicklung-title">Software entwickeln<br>und <em>betreiben.</em></h1>
+    <p class="subpage-lead">Auch in der Softwareentwicklung könnt ihr im UOMF mit KI arbeiten. Die KI kann fehlgeschlagene Tests mit dem Auftrag verknüpfen. Euer Team prüft die Befunde und entscheidet, wann die Änderung in den Betrieb geht.</p>
+    <div class="hero-actions">
+      <a class="button" [href]="fragment('beispiel')">Beispiel durchspielen <span aria-hidden="true">↓</span></a>
+      <a class="text-link" [href]="fragment('phasen')">Arbeitsmodell ansehen <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section class="entwicklung-section" id="entwicklung-phasen" aria-labelledby="entwicklung-phasen-title">
+    <div class="entwicklung-heading">
+      <h2 id="entwicklung-phasen-title">Der Lebenszyklus im Team</h2>
+      <p>Die sechs Phasen gelten für neue Funktionen, Fehlerkorrekturen und Ablösungen. Neue Erkenntnisse können euch jederzeit zu einem früheren Schritt zurückführen. Vor jeder Übergabe prüft die zuständige Person die Nachweise und hält den Entscheid fest.</p>
+    </div>
+    <ol class="entwicklung-grid" role="list">
+      @for (phase of phases; track phase.id) {
+        <li class="entwicklung-card">
+          <h3>{{ phase.title }}</h3>
+          <p>{{ phase.method }}</p>
+          <p><strong>Entscheid.</strong> {{ phase.decision }}</p>
+        </li>
+      }
+    </ol>
+    <div class="entwicklung-practice">
+      <article>
+        <h3>Kapazität gemeinsam planen</h3>
+        <p>Führt Vorhaben, Störungen und technische Schulden im selben Überblick. Begrenzt parallele Arbeit, macht Blockaden sichtbar und plant Kapazität für den Betrieb ein. Priorisiert neue Arbeit mit den betroffenen Teams.</p>
+      </article>
+      <article>
+        <h3>Prüftiefe nach Risiko wählen</h3>
+        <p>Für kleine, leicht umkehrbare Änderungen genügen oft ein Ticket, ein Review und gezielte Tests. Bei Datenmigrationen oder geänderten Zugriffen legt ihr zusätzliche Prüfungen, die beteiligten Fachrollen und den geprobten Rückweg vor Beginn fest.</p>
+      </article>
+      <article>
+        <h3>Aus Ergebnissen lernen</h3>
+        <p>Vergleicht in der regelmässigen Teamrunde Nutzen, Rückmeldungen und Betriebswerte mit dem Ziel. Legt für jede vereinbarte Verbesserung eine verantwortliche Person und einen Termin für die Wirkungskontrolle fest.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="entwicklung-section" aria-labelledby="entwicklung-spur-title">
+    <div class="entwicklung-heading">
+      <h2 id="entwicklung-spur-title">Vom Auftrag zum Nachweis</h2>
+      <p>Das Work-Ticket ist der Einstieg. Verlinkt die Originale mit derselben Ticket-ID und verweist aus den Werkzeugen zurück aufs Ticket. So kann das Team einen Entscheid bis zur ausgelieferten Version und ihrem Betrieb nachvollziehen.</p>
+    </div>
+    <dl class="entwicklung-tools">
+      <div><dt>Nexpt Work</dt><dd>Führt Ziel, Priorität, Verantwortung, nächsten Schritt und Abnahmekriterien. Verknüpft Entscheide, Code, Abnahme und Release mit dem Auftrag.</dd></div>
+      <div><dt>Nexpt Outline</dt><dd>Hält Varianten, Begründungen, Anleitungen und Betriebswissen fest. Ein Entscheid nennt Datum, verantwortliche Person, Belege und allfällige Auflagen.</dd></div>
+      <div><dt>Git und CI/CD</dt><dd>Der Pull Request verweist auf Ticket und Entscheid. Review, Testlauf und versioniertes Paket belegen, welche Änderung geprüft wurde. Die Auslieferung referenziert genau dieses Paket.</dd></div>
+      <div><dt>KI-Assistenz</dt><dd>Ein Agent kann Testberichte und Rückmeldungen zum Ticket zusammenfassen. Er nennt seine Quellen und markiert widersprüchliche Belege. Die zuständige Person prüft die Originale, fordert Nacharbeit an oder zeichnet die Freigabe im Release-Eintrag ab.</dd></div>
+      <div><dt>Release und Betrieb</dt><dd>Release-Eintrag und Monitoring verbinden Paket, Umgebung, Freigabe und Messwerte. Vorfälle und Folgeaufgaben führen zurück zum betroffenen Release und zum Work-Ticket.</dd></div>
+    </dl>
+    <p><a class="text-link" href="/entscheidvorlage.md" download>Entscheidvorlage fürs Team herunterladen (Markdown)</a></p>
+  </section>
+
+  <section class="entwicklung-section" aria-labelledby="entwicklung-ausnahmen-title">
+    <div class="entwicklung-heading">
+      <h2 id="entwicklung-ausnahmen-title">Ausnahmen und Rollback</h2>
+    </div>
+    <div class="entwicklung-exceptions">
+      <article class="entwicklung-card">
+        <h3>Ausnahmen bewusst freigeben</h3>
+        <p>Bei einer dringenden Störung kann die Release-Verantwortung einen verkürzten Ablauf freigeben. Erfasst im Ticket den Grund, das Restrisiko, die Ersatzprüfung, die verantwortliche Person und die Frist zur Nachprüfung. Verbindliche Pflichtprüfungen bleiben Voraussetzung. Fehlt die Freigabe, bleibt der Release blockiert.</p>
+      </article>
+      <article class="entwicklung-card">
+        <h3>Den Betrieb wieder stabilisieren</h3>
+        <p>Definiert vor dem Release, wer bei welchen Messwerten stoppt und wie der Rückweg geprüft wird. Je nach Änderung deaktiviert der Betrieb einen Schalter, spielt eine kompatible Vorversion ein oder setzt eine vorbereitete Korrektur um. Bei Datenänderungen prüft er zuerst die Datenverträglichkeit und den Erhalt neuer Einträge. Danach prüft er Funktion und Messwerte, informiert die Betroffenen und verknüpft Vorfall und Nacharbeit.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="entwicklung-section" id="entwicklung-beispiel" aria-labelledby="entwicklung-beispiel-title">
+    <div class="entwicklung-heading">
+
+      <h2 id="entwicklung-beispiel-title">Teamanfragen nach Status filtern</h2>
+      <p>Der Support möchte offene Anfragen schneller finden. Verfolgt den fiktiven Auftrag NW-42 durch die sechs Phasen und entscheidet am Schluss anhand der Messwerte über den Rollout.</p>
+    </div>
+    <div class="entwicklung-walkthrough">
+      <aside aria-labelledby="entwicklung-case-title">
+        <h3 id="entwicklung-case-title">Pilot für Release 1.8.0</h3>
+        <dl class="entwicklung-pilot">
+          <div><dt>Pilotgruppe</dt><dd>10 % der Teams</dd></div>
+          <div><dt>Vor dem Pilot</dt><dd>400 ms (p95)</dd></div>
+          <div><dt>Abbruchgrenze</dt><dd>p95 über 800 ms im Fünf-Minuten-Fenster</dd></div>
+        </dl>
+        <p>Der p95 gibt an, innerhalb welcher Zeit 95 % der Anfragen beantwortet wurden.</p>
+      </aside>
+      <div>
+        @for (phase of phases; track phase.id; let first = $first, last = $last) {
+          <details name="entwicklung-rundgang" [open]="first">
+            <summary>{{ phase.title }}</summary>
+            <div class="entwicklung-step">
+              <p>{{ phase.example }}</p>
+              <a class="text-link" [href]="fragment(phase.id)">{{ phase.artifact }} ansehen <span aria-hidden="true">↓</span></a>
+              @if (last) {
+                <fieldset>
+                  <legend>Welchen p95 meldet das Monitoring?</legend>
+                  <div class="entwicklung-options">
+                    @for (measurement of measurements; track measurement.p95) {
+                      <label><input type="radio" name="entwicklung-p95" [checked]="p95() === measurement.p95" (change)="measure(measurement.p95)"> {{ measurement.p95 }} ms</label>
+                    }
+                  </div>
+                </fieldset>
+                <div class="entwicklung-outcome" role="status">
+                  @if (outcome(); as result) {
+                    <p>Empfehlung anhand der Messung: <strong>{{ result.title }}.</strong></p>
+                    <p>Ihr verantwortet den Betrieb. Prüft zusätzlich die Rückmeldungen des Supports.</p>
+                    <div class="entwicklung-decisions">
+                      <button type="button" (click)="decision.set(result.action)">{{ result.title }} bestätigen</button>
+                      <button type="button" (click)="decision.set('Die nächste Gruppe bleibt gesperrt. Der Betrieb prüft die offenen Fragen mit dem Support und dokumentiert den Grund im Release-Eintrag.')">Rollout stoppen und prüfen</button>
+                    </div>
+                    @if (decision()) { <p><strong>Euer Entscheid im Beispiel</strong><br>{{ decision() }}</p> }
+                  }
+                </div>
+              }
+            </div>
+          </details>
+        }
+      </div>
+    </div>
+
+    <div class="entwicklung-artifacts" aria-labelledby="entwicklung-artifacts-title" role="group">
+      <h3 id="entwicklung-artifacts-title">Verknüpfte Beispielartefakte</h3>
+      <ol class="entwicklung-grid" role="list">
+        @for (phase of phases; track phase.id) {
+          <li class="entwicklung-card" [id]="'entwicklung-' + phase.id" tabindex="-1">
+            <h4>{{ phase.artifact }}</h4>
+            <p>{{ phase.evidence }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="614" viewBox="0 0 680 614" role="img" aria-label="Unified Operating Model Framework (UOMF)">
+  <desc>Vocabulary Layer, Domain Template Layer, drei Kerndimensionen mit je fünf Zeilen, Canonical Core und Data Layer bilden eine senkrechte Abfolge.</desc>
+  <style>
+    .fokus { pointer-events: none; }
+    g:is(:target, .aktiv) .spur { stroke: #476554; }
+    g:is(:target, .aktiv) .ziel { fill: #c6dbc9; stroke: #476554; }
+    g:is(:target, .aktiv) .spalte { stroke: #5d7968; }
+    @media (prefers-reduced-motion: no-preference) {
+      g:is(:target, .aktiv) .spur { stroke-dasharray: 1; animation: linie .44s ease-out both; }
+      g:is(:target, .aktiv) .ziel { animation: auftritt .72s .42s ease-out both; }
+      g:is(:target, .aktiv) .spalte { animation: auftritt .36s ease-out both; }
+      g:is(:target, .aktiv) .work { animation-delay: .48s; }
+      g:is(:target, .aktiv) .organization { animation-delay: .66s; }
+      g:is(:target, .aktiv) .process { animation-delay: .84s; }
+      g:is(:target, .aktiv) > .beschriftung { animation: einsetzen .86s .28s ease-out both; }
+      g:is(:target, .aktiv) > .spalteninhalt { animation: einsetzen .44s ease-out both; }
+      g:is(:target, .aktiv) > .work-inhalt { animation-delay: .40s; }
+      g:is(:target, .aktiv) > .organization-inhalt { animation-delay: .58s; }
+      g:is(:target, .aktiv) > .process-inhalt { animation-delay: .76s; }
+    }
+    @keyframes linie { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes einsetzen {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes auftritt {
+      0% { opacity: 0; }
+      55% { opacity: 1; stroke-width: 4; }
+      100% { opacity: 1; stroke-width: 2; }
+    }
+  </style>
+
+  <rect width="680" height="614" rx="16" fill="#faf9f6"/>
+  <g stroke="#8c9c91" stroke-width="1.5" fill="none">
+    <path d="M340 13V26 M340 82V107 M340 163V188 M340 416V441 M340 497V522"/>
+  </g>
+  <path d="M335 99h10l-5 8z M335 180h10l-5 8z M335 433h10l-5 8z M335 514h10l-5 8z" fill="#56665c"/>
+
+  <g font-family="Helvetica, Arial, sans-serif" fill="#26382e" text-anchor="middle">
+    <g id="schritt-1">
+      <path class="fokus spur" d="M340 13V26" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect x="84" y="26" width="512" height="56" rx="10" fill="#e8eee5" stroke="#a5b5a5"/>
+      <rect class="fokus ziel" x="84" y="26" width="512" height="56" rx="10" fill="none" stroke="none" stroke-width="2"/>
+      <g class="beschriftung">
+        <text x="340" y="49" font-size="18" font-weight="bold">Vocabulary Layer</text>
+        <text x="340" y="69" font-size="15" fill="#43554a">Begriffe, Sprache, Oberfläche (pro Branche)</text>
+      </g>
+    </g>
+
+    <g id="schritt-2">
+      <path class="fokus spur" d="M340 82V107" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect x="84" y="107" width="512" height="56" rx="10" fill="#e2ebf0" stroke="#a1b3bd"/>
+      <rect class="fokus ziel" x="84" y="107" width="512" height="56" rx="10" fill="none" stroke="none" stroke-width="2"/>
+      <g class="beschriftung">
+        <text x="340" y="130" font-size="18" font-weight="bold">Domain Template Layer</text>
+        <text x="340" y="150" font-size="15" fill="#43554a">Mappings, Felder, Workflows je Branche</text>
+      </g>
+    </g>
+
+    <g id="schritt-3">
+      <path class="fokus spur" d="M340 163V188" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect x="26" y="188" width="628" height="228" rx="13" fill="#dce8dd" stroke="#96aa99"/>
+      <rect class="fokus ziel" x="26" y="188" width="628" height="228" rx="13" fill="none" stroke="none" stroke-width="2"/>
+      <text class="beschriftung" x="340" y="214" font-size="16" font-weight="bold">DREI DIMENSIONEN (KERN)</text>
+
+      <rect x="42" y="229" width="596" height="173" rx="8" fill="#f6f8f3" stroke="#acbaad"/>
+      <path d="M42 262H638 M42 290H638 M42 318H638 M42 346H638 M42 374H638 M235 229V402 M445 229V402" fill="none" stroke="#c8d3c8"/>
+      <rect class="fokus spalte work" x="42" y="229" width="193" height="173" rx="7" fill="none" stroke="none" stroke-width="2"/>
+      <rect class="fokus spalte organization" x="235" y="229" width="210" height="173" rx="7" fill="none" stroke="none" stroke-width="2"/>
+      <rect class="fokus spalte process" x="445" y="229" width="193" height="173" rx="7" fill="none" stroke="none" stroke-width="2"/>
+
+      <g class="spalteninhalt work-inhalt" font-size="16">
+        <text x="138.5" y="252" font-size="17" font-weight="bold">Work — Was?</text>
+        <text x="138.5" y="282">goal</text>
+        <text x="138.5" y="310">program</text>
+        <text x="138.5" y="338">deliverable</text>
+        <text x="138.5" y="366">work_package</text>
+        <text x="138.5" y="394">action</text>
+      </g>
+      <g class="spalteninhalt organization-inhalt" font-size="16">
+        <text x="340" y="252" font-size="17" font-weight="bold">Organization — Wer?</text>
+        <text x="340" y="282">OrgUnit</text>
+        <text x="340" y="310">Role</text>
+        <text x="340" y="338">Actor</text>
+        <text x="340" y="366">Assignment</text>
+        <text x="340" y="394" fill="#56665c">—</text>
+      </g>
+      <g class="spalteninhalt process-inhalt" font-size="16">
+        <text x="541.5" y="252" font-size="17" font-weight="bold">Process — Wie?</text>
+        <text x="541.5" y="282">Process</text>
+        <text x="541.5" y="310">ProcessStep</text>
+        <text x="541.5" y="338">Workflow</text>
+        <text x="541.5" y="366">Stage</text>
+        <text x="541.5" y="394">Policy</text>
+      </g>
+    </g>
+
+    <g id="schritt-4">
+      <path class="fokus spur" d="M340 416V441" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect x="84" y="441" width="512" height="56" rx="10" fill="#e2ebf0" stroke="#a1b3bd"/>
+      <rect class="fokus ziel" x="84" y="441" width="512" height="56" rx="10" fill="none" stroke="none" stroke-width="2"/>
+      <g class="beschriftung">
+        <text x="340" y="464" font-size="18" font-weight="bold">Canonical Core</text>
+        <text x="340" y="484" font-size="15" fill="#43554a">stabile Entitäten, Relationen, Typen</text>
+      </g>
+    </g>
+
+    <g id="schritt-5">
+      <path class="fokus spur" d="M340 497V522" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect x="84" y="522" width="512" height="56" rx="10" fill="#e8eee5" stroke="#a5b5a5"/>
+      <rect class="fokus ziel" x="84" y="522" width="512" height="56" rx="10" fill="none" stroke="none" stroke-width="2"/>
+      <g class="beschriftung">
+        <text x="340" y="545" font-size="18" font-weight="bold">Data Layer</text>
+        <text x="340" y="565" font-size="15" fill="#43554a">Datenbank mit flexiblen Attributen</text>
+      </g>
+    </g>
+  </g>
+</svg>

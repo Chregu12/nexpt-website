@@ -1,0 +1,86 @@
+<footer class="site-footer">
+  @if (!hideContact()) {
+    <div class="footer-contact-band">
+      <div class="footer-contact-inner">
+        <section class="footer-contact-card" aria-labelledby="footer-contact-title">
+          <div class="footer-portraits">
+            <img
+              src="/assets/raphael-heusser.webp"
+              width="104"
+              height="104"
+              loading="lazy"
+              decoding="async"
+              alt="Raphael Heusser"
+            /><img
+              src="/assets/christian-heusser.webp"
+              width="104"
+              height="104"
+              loading="lazy"
+              decoding="async"
+              alt="Christian Heusser"
+            />
+          </div>
+          <div class="footer-contact-copy">
+            <p class="eyebrow">Direkt mit den Gründern</p>
+            <h2 id="footer-contact-title">Sprechen wir über<br />euren Arbeitsalltag.</h2>
+            <p class="footer-contact-names">
+              <strong>Raphael &amp; Christian Heusser</strong><span>Die Gründer von Nexpt</span>
+            </p>
+          </div>
+          <div class="footer-contact-actions">
+            <a class="button" routerLink="/work/kontakt"
+              >Mit uns sprechen <span aria-hidden="true">↗</span></a
+            ><a class="text-link" routerLink="/work/wer-wir-sind">Uns kennenlernen</a>
+          </div>
+        </section>
+        <div class="footer-service">
+          <h2>Nexpt kennenlernen.</h2>
+          <div>
+            <p>
+              Entdecke, wie Nexpt Work Projektarbeit, laufenden Betrieb und Verbesserungen in einen
+              nachvollziehbaren Arbeitsfluss einordnet.
+            </p>
+            <a class="text-link" routerLink="/work/kontakt"
+              ><span aria-hidden="true">→</span> Zum Kontakt</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" routerLink="/work">nexpt<span>.</span></a>
+      <p>Das Arbeitsinstrument für Projekte, Menschen und Wissen.</p>
+    </div>
+    <nav aria-label="Produkte">
+      <h2>Produkte</h2>
+      <a routerLink="/work">Nexpt Work</a><a routerLink="/work/hr">Nexpt HR</a
+      ><a routerLink="/work/outline">Nexpt Outline</a>
+    </nav>
+    <nav aria-label="Arbeitsweisen">
+      <h2>Arbeitsweisen</h2>
+      <a routerLink="/work/funktionen">Arbeitsmodell</a
+      ><a routerLink="/work/funktionen" fragment="work-modes">Projekt und Betrieb</a
+      ><a routerLink="/work/einsatzbereiche">Einsatzbereiche</a
+      ><a routerLink="/work/integration">Integration &amp; End-to-End</a>
+    </nav>
+    <nav aria-label="Über Nexpt">
+      <h2>Über Nexpt</h2>
+      <a routerLink="/work/wer-wir-sind">Wer wir sind</a
+      ><a routerLink="/work/wer-wir-sind" fragment="film-title">Unser Film</a
+      ><a routerLink="/work/faq">Häufige Fragen</a>
+    </nav>
+    <div class="footer-invitation">
+      <h2>Im Gespräch bleiben</h2>
+      <p>Fragen, Ideen oder ein konkreter Ablauf? Wir freuen uns darauf.</p>
+      <a class="footer-contact-link" routerLink="/work/kontakt"
+        >Kontakt aufnehmen <span aria-hidden="true">↗</span></a
+      >
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nexpt</span><span>Arbeit. Menschen. Wissen.</span
+    ><a [routerLink]="[]" fragment="main">Nach oben <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>

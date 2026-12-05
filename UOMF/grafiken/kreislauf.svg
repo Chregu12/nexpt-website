@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="330" viewBox="0 0 680 330" role="img" aria-labelledby="title desc">
+  <title id="title">Der Weg vom Projekt in den Betrieb</title>
+  <desc id="desc">Links verläuft die Übergabe vom Projekt in den Betrieb linear. Im UOMF-Kreislauf entwickelt das Projekt eine Änderung. Der Betrieb setzt sie ein und sammelt Nachweise zur Wirkung. Die verantwortliche Person entscheidet anhand der Nachweise über eine Verbesserung oder ein neues Vorhaben. Der Entscheid fliesst ins Projekt zurück.</desc>
+  <style>
+    .fokus { pointer-events: none; }
+    g:is(:target, .aktiv) .spur { stroke: #415f50; }
+    g:is(:target, .aktiv) .ziel { stroke: #415f50; }
+    @media (prefers-reduced-motion: no-preference) {
+      g:is(:target, .aktiv) .spur { stroke-dasharray: 1; animation: zeichnen .64s ease-out both; }
+      g:is(:target, .aktiv) .ziel { animation: ankommen .36s .58s ease-out both; }
+    }
+    @keyframes zeichnen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes ankommen { 0% { opacity: 0; } 55% { opacity: 1; stroke-width: 5; } 100% { opacity: 1; stroke-width: 2.5; } }
+  </style>
+  <rect width="680" height="330" rx="16" fill="#faf9f6"/>
+  <path d="M220 24V306" stroke="#d7ddd5" fill="none"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#26382e">
+    <g font-size="17" font-weight="bold">
+      <text x="27" y="37">Linear</text>
+      <text x="251" y="37">UOMF-Kreislauf</text>
+    </g>
+
+    <path d="M106 98V253" stroke="#788980" stroke-width="1.5" fill="none"/>
+    <g id="schritt-1">
+      <path class="fokus spur" d="M106 98V253" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <circle cx="106" cy="98" r="6" fill="#718774"/>
+      <circle cx="106" cy="176" r="6" fill="#718774"/>
+      <path d="M101 131l5 7 5-7z M101 209l5 7 5-7z" fill="#56665c"/>
+      <circle cx="106" cy="254" r="7" fill="#dce8ee" stroke="#657d89" stroke-width="1.5"/>
+      <circle class="fokus ziel" cx="106" cy="254" r="11" fill="none" stroke="none" stroke-width="2.5"/>
+      <g font-size="16" text-anchor="end">
+        <text x="88" y="104">Projekt</text>
+        <text x="88" y="182">Übergabe</text>
+        <text x="88" y="260">Betrieb</text>
+      </g>
+    </g>
+
+    <g fill="none" stroke="#788980" stroke-width="1.5">
+      <path d="M514 83C563 83 578 106 578 149"/>
+      <path d="M578 207C578 243 561 269 534 269"/>
+      <path d="M350 269C280.25 269 257.188 164.375 298.953 112.062C312.875 94.625 334 83 363 83"/>
+    </g>
+    <path d="M573 140l5 9 5-9z M543 264l-9 5 9 5z M354 78l9 5-9 5z" fill="#56665c"/>
+    <g font-size="14" fill="#56665c">
+      <text x="626" y="110" text-anchor="middle">Änderung</text>
+      <text x="626" y="127" text-anchor="middle">übergeben</text>
+      <text x="591" y="244">Nachweise</text>
+      <text x="302" y="179">Rückmeldung</text>
+    </g>
+
+    <g id="schritt-2">
+      <path class="fokus spur" d="M298.953 112.062C312.875 94.625 334 83 363 83" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect x="363" y="55" width="151" height="56" rx="12" fill="#e2eade" stroke="#8d9f8d"/>
+      <rect class="fokus ziel" x="363" y="55" width="151" height="56" rx="12" fill="none" stroke="none" stroke-width="2.5"/>
+      <text x="438.5" y="80" font-size="17" font-weight="bold" text-anchor="middle">Projekt</text>
+      <text x="438.5" y="99" font-size="14" text-anchor="middle">Änderung entwickeln</text>
+    </g>
+    <g id="schritt-3">
+      <path class="fokus spur" d="M514 83C563 83 578 106 578 149" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect x="506" y="149" width="144" height="58" rx="12" fill="#dce8ee" stroke="#8da2ad"/>
+      <rect class="fokus ziel" x="506" y="149" width="144" height="58" rx="12" fill="none" stroke="none" stroke-width="2.5"/>
+      <text x="578" y="174" font-size="17" font-weight="bold" text-anchor="middle">Betrieb</text>
+      <text x="578" y="194" font-size="14" text-anchor="middle">Wirkung erfassen</text>
+    </g>
+    <g id="schritt-4">
+      <path class="fokus spur" d="M578 207C578 243 561 269 534 269" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect x="350" y="238" width="184" height="62" rx="12" fill="#f2e1d4" stroke="#b99a82"/>
+      <rect class="fokus ziel" x="350" y="238" width="184" height="62" rx="12" fill="none" stroke="none" stroke-width="2.5"/>
+      <text x="442" y="262" font-size="16" font-weight="bold" text-anchor="middle">Person entscheidet</text>
+      <text x="442" y="283" font-size="14" text-anchor="middle">Verbessern / neu starten</text>
+    </g>
+    <g id="schritt-5">
+      <path class="fokus spur" d="M350 269C280.25 269 257.188 164.375 298.953 112.062C312.875 94.625 334 83 363 83" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect class="fokus ziel" x="363" y="55" width="151" height="56" rx="12" fill="none" stroke="none" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg>

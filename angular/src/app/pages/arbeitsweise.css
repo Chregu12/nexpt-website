@@ -1,0 +1,264 @@
+:host {
+  --rule: #ced8cb;
+  --copy: #344438;
+  --moss: #255338;
+  display: block;
+}
+.guide {
+  max-width: 1260px;
+  margin: auto;
+  padding: 28px clamp(18px, 3vw, 44px) 64px;
+  color: var(--ink);
+}
+.reading-layout,
+.phase,
+.modes {
+  display: grid;
+}
+.reading h2,
+.chapter-title {
+  text-wrap: balance;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: center;
+}
+.guide .text-link,
+.further a,
+.overview a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+figure {
+  margin: 20px 0;
+}
+.source {
+  font-size: 0.86rem;
+}
+.reading-layout {
+  border-top: 1px solid var(--rule);
+  padding-top: 42px;
+  grid-template-columns: minmax(170px, 0.63fr) minmax(0, 2fr);
+  gap: clamp(28px, 5vw, 74px);
+  align-items: start;
+}
+.contents {
+  position: sticky;
+  top: 104px;
+  padding-bottom: 18px;
+}
+.contents ol {
+  padding-left: 1.4em;
+  margin: 14px 0;
+}
+.contents li {
+  padding: 4px 0;
+  line-height: 1.5;
+}
+.contents li::marker {
+  color: var(--muted);
+}
+.contents > a {
+  display: block;
+  margin-top: 10px;
+}
+.contents a:hover {
+  text-decoration: underline;
+}
+.reading {
+  color: var(--copy);
+  font-size: 1rem;
+  line-height: 1.6;
+  min-width: 0;
+}
+.reading h2,
+.reading h3,
+dt {
+  color: var(--ink);
+}
+.reading h2 {
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  line-height: 1.14;
+  letter-spacing: -0.038em;
+  margin: 0 0 16px;
+}
+.reading h3,
+dt {
+  font-size: 1rem;
+  margin: 0 0 4px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.reading p,
+dd {
+  margin: 0 0 1em;
+}
+.reading p {
+  max-width: 70ch;
+}
+.overview {
+  margin: 38px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  text-align: left;
+}
+thead th {
+  background: #e7eee4;
+  color: var(--moss);
+}
+.overview tbody th {
+  font-weight: 600;
+}
+.overview td {
+  width: 40%;
+}
+.overview td b {
+  display: none;
+}
+.chapter, #architektur, #fachsprache { scroll-margin-top: 100px; }
+.chapter {
+  padding: 38px 0;
+  border-top: 1px solid var(--rule);
+}
+.phase {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: clamp(14px, 3vw, 34px);
+  padding: clamp(20px, 3vw, 38px);
+  border-radius: 16px;
+  color: #243e41;
+  background: #e0ecee;
+  margin-bottom: 24px;
+}
+.phase-number {
+  font-size: clamp(3rem, 6vw, 5.65rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+  color: #627c80;
+}
+.phase h2 {
+  color: #1d383c;
+  margin-bottom: 0.45rem;
+}
+.phase p,
+.modes dd,
+blockquote p,
+.worksheet dd {
+  margin: 0;
+}
+.reading .chapter-title {
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.24;
+}
+.modes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.modes div {
+  background: #f2efe8;
+  padding: 18px;
+  border-radius: 12px;
+}
+.modes div + div {
+  background: #e9f1e4;
+}
+.record strong {
+  font-weight: 650;
+  margin-right: 0.35em;
+}
+blockquote {
+  margin: 22px 0;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid #729367;
+}
+.worksheet dl > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.worksheet dl {
+  margin: 24px 0;
+}
+.source-label {
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--moss);
+}
+.guide :focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .reading-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .contents {
+    position: static;
+    border-bottom: 1px solid var(--rule);
+  }
+}
+@media (max-width: 600px) {
+  .modes {
+    grid-template-columns: 1fr;
+  }
+  .chapter {
+    padding: 24px 0;
+  }
+  .overview table,
+  .overview tbody,
+  .overview td,
+  .overview tbody th {
+    display: block;
+  }
+  .overview thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .overview tr {
+    display: block;
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0;
+  }
+  .overview td,
+  .overview tbody th {
+    width: auto;
+    border: 0;
+    padding: 4px 0;
+  }
+  .overview td b {
+    display: block;
+    color: var(--moss);
+    font-size: 0.8rem;
+  }
+}
+
+.diagram figcaption {
+  margin: 12px 0 0;
+  max-width: 70ch;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid #b3c3a9;
+  color: #47594a;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+.diagram figcaption small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8rem;
+}

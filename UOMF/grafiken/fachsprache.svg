@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="680" height="286" viewBox="0 0 680 286" role="img" aria-labelledby="titel inhalt">
+  <title id="titel">Eine Aufgabe, drei Fachsprachen</title>
+  <desc id="inhalt">Die Softwareentwicklung nennt eine Aufgabe Task, der Bau Auftrag und der IT-Betrieb Ticket. Im UOMF verwenden alle drei den Typ action. Der Arbeitsmodus wird separat erfasst.</desc>
+  <style>
+    g:is(:target, .aktiv) .fokus { display: inline; }
+    .zweig:is(:target, .aktiv) > rect { fill: #315540; }
+    .zweig:is(:target, .aktiv) > text { fill: white; }
+    @media (prefers-reduced-motion: no-preference) {
+      g:is(:target, .aktiv) .spur { stroke-dasharray: 1; animation: zeichnen 1.1s ease-in-out both; }
+      g:is(:target, .aktiv) .laeufer {
+        display: inline; stroke-dasharray: .001 2; stroke-linecap: round;
+        animation: wandern 1.1s ease-in-out both;
+      }
+      g:is(:target, .aktiv) .schreibmaske {
+        display: inline; transform-box: fill-box; transform-origin: right;
+        animation: schreiben .9s steps(6, end) both;
+      }
+      .zweig:is(:target, .aktiv) > rect { animation: empfangen .32s .94s ease-out backwards; }
+      .zweig:is(:target, .aktiv) > text { animation: beschriften .32s .94s ease-out backwards; }
+      @keyframes zeichnen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes wandern {
+        0% { stroke-dashoffset: 0; opacity: 1; }
+        90% { opacity: 1; }
+        100% { stroke-dashoffset: -1; opacity: 0; }
+      }
+      @keyframes schreiben { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+      @keyframes empfangen { from { fill: #e2eada; } to { fill: #315540; } }
+      @keyframes beschriften { from { fill: #26382e; } to { fill: white; } }
+    }
+  </style>
+  <rect width="680" height="286" fill="#faf9f6"/>
+  <g fill="none" stroke="#829087" stroke-width="1.7">
+    <path id="linie-2" d="M202 143 C263 143 261 56 344 56" pathLength="1"/>
+    <path id="linie-3" d="M202 143 H344" pathLength="1"/>
+    <path id="linie-4" d="M202 143 C263 143 261 230 344 230" pathLength="1"/>
+  </g>
+  <g fill="#829087">
+    <path d="M340 52l8 4-8 4z"/>
+    <path d="M340 139l8 4-8 4z"/>
+    <path d="M340 226l8 4-8 4z"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#26382e">
+    <g id="schritt-1">
+      <rect x="34" y="107" width="169" height="72" rx="7" fill="#26382e"/>
+      <text x="51" y="132" fill="#dce7db" font-size="15">UOMF-Typ</text>
+      <text x="50" y="163" fill="#ffffff" font-family="Courier, monospace" font-size="31">action</text>
+      <g class="fokus" display="none">
+        <rect class="schreibmaske" display="none" x="49" y="136" width="113" height="33" fill="#26382e"/>
+      </g>
+      <path class="fokus spur" display="none" d="M203 143 V172 Q203 179 196 179 H41 Q34 179 34 172 V114 Q34 107 41 107 H196 Q203 107 203 114 Z"
+            pathLength="1" stroke="#7e9d66" stroke-width="4" fill="none"/>
+    </g>
+    <g id="schritt-2" class="zweig">
+      <rect x="350" y="18" width="292" height="76" rx="7" fill="#e2eada"/>
+      <text x="367" y="47" font-size="22" fill="#4d6052">Softwareentwicklung</text>
+      <text x="366" y="78" font-size="30">Task</text>
+      <g class="fokus" display="none" stroke="#386145" fill="none" stroke-width="2.6">
+        <use class="spur" xlink:href="#linie-2"/>
+        <use class="laeufer" display="none" xlink:href="#linie-2" stroke="#497930" stroke-width="13"/>
+        <rect class="ziel" x="350" y="18" width="292" height="76" rx="7"/>
+      </g>
+    </g>
+    <g id="schritt-3" class="zweig">
+      <rect x="350" y="105" width="292" height="76" rx="7" fill="#e2eada"/>
+      <text x="367" y="134" font-size="22" fill="#4d6052">Bau</text>
+      <text x="366" y="165" font-size="30">Auftrag</text>
+      <g class="fokus" display="none" stroke="#386145" fill="none" stroke-width="2.6">
+        <use class="spur" xlink:href="#linie-3"/>
+        <use class="laeufer" display="none" xlink:href="#linie-3" stroke="#497930" stroke-width="13"/>
+        <rect class="ziel" x="350" y="105" width="292" height="76" rx="7"/>
+      </g>
+    </g>
+    <g id="schritt-4" class="zweig">
+      <rect x="350" y="192" width="292" height="76" rx="7" fill="#e2eada"/>
+      <text x="367" y="221" font-size="22" fill="#4d6052">IT-Betrieb</text>
+      <text x="366" y="252" font-size="30">Ticket</text>
+      <g class="fokus" display="none" stroke="#386145" fill="none" stroke-width="2.6">
+        <use class="spur" xlink:href="#linie-4"/>
+        <use class="laeufer" display="none" xlink:href="#linie-4" stroke="#497930" stroke-width="13"/>
+        <rect class="ziel" x="350" y="192" width="292" height="76" rx="7"/>
+      </g>
+    </g>
+  </g>
+</svg>

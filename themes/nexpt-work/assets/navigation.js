@@ -55,7 +55,7 @@
   document.addEventListener('nexpt:searchopen', () => { closeMenus(); closeMobile(); });
   closeMobile();
 
-  // Product context changes the information card; opening the dropdown stays click/keyboard controlled.
+  // Keep the information card tied to the page so hovering or focusing links cannot resize the menu.
   const productsMenu = nav.querySelector('.products-disclosure');
   const feature = productsMenu?.querySelector('[data-product-feature]');
   const productLinks = productsMenu ? [...productsMenu.querySelectorAll('.nav-product[data-menu-product]')] : [];
@@ -102,13 +102,6 @@
       productLinks.forEach(link => { link.dataset.contextSelected = String(link.dataset.menuProduct === key); });
       if (announce && announcement) announcement.textContent = context.product + ': ' + context.title + '.';
     };
-    const selectFromEvent = event => {
-      const option = event.target.closest('[data-menu-product]');
-      if (option && productsMenu.contains(option)) selectProduct(option.dataset.menuProduct, event.type === 'focusin');
-    };
-    productsMenu.addEventListener('pointerover', selectFromEvent);
-    productsMenu.addEventListener('focusin', selectFromEvent);
-    productsMenu.addEventListener('click', selectFromEvent);
     const routeProduct = productLinks
       .map(link => ({ key: link.dataset.menuProduct, path: new URL(link.href).pathname.replace(/\/$/, '') }))
       .filter(item => location.pathname === item.path || location.pathname.startsWith(item.path + '/'))

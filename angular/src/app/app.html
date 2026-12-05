@@ -1,0 +1,6 @@
+<nexpt-header (openSearch)="search.open()" (menuOpenChange)="menuOpen.set($event)" />
+<div class="page-content" [inert]="menuOpen()">
+  <router-outlet />
+  <nexpt-footer [hideContact]="contact()" />
+</div>
+<nexpt-search #search />

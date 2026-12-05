@@ -29,3 +29,8 @@ backups/
 # Python theme preview
 __pycache__/
 *.pyc
+
+# Local research archive and working captures
+/local-reference/
+/UOMF/quellen/
+/UOMF/Paper-Notizen.md

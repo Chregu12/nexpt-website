@@ -1,0 +1,23 @@
+app-root, nexpt-header, nexpt-footer { display: contents; }
+.page-content { display: block; }
+
+:root {
+  --preview-caption: #53624c;
+}
+
+.wf-overview-copy, .wf-caption > p, .wf-preview-label, .wf-task-type, .wf-task-owner, .wf-column h4 > span,
+.wf-overview-owner, .wf-board-footnote, .wf-overview-footnote, .wf-disclaimer,
+.nexpt-story-disclaimer, .nexpt-story-motion-note, .nexpt-story-noscript {
+  color: var(--preview-caption);
+}
+
+@media (max-width: 620px) {
+  .nexpt-story-visual { aspect-ratio: 16 / 9; }
+  .nexpt-story-visual .nexpt-motion svg { width: 100%; margin-left: 0; }
+}
+
+@media (scripting: enabled) {
+  .nexpt-story-noscript { display: none; }
+}
+
+html:has(.playbook-gallery[open]) { overflow: hidden; scrollbar-gutter: auto; }

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="330" viewBox="0 0 680 330" role="img" aria-labelledby="title desc">
+  <title id="title">Vom Nachweis zum Entscheid</title>
+  <desc id="desc">Auftrag, Regel und Messwert sind verknüpfte Quellen. Die KI ordnet die Nachweise und markiert offene Punkte. Die zuständige Person prüft die Angaben an der Quelle und entscheidet. Der Betrieb prüft die Wirkung und gibt Rückmeldung.</desc>
+  <style>
+    .fokus { pointer-events: none; }
+    g:is(:target, .aktiv) .spur { stroke: #415f50; }
+    g:is(:target, .aktiv) .ziel { stroke: #415f50; }
+    @media (prefers-reduced-motion: no-preference) {
+      g:is(:target, .aktiv) .spur { stroke-dasharray: 1; animation: zeichnen .64s ease-out both; }
+      g:is(:target, .aktiv) .ziel { animation: ankommen .36s .58s ease-out both; }
+    }
+    @keyframes zeichnen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes ankommen { 0% { opacity: 0; } 55% { opacity: 1; stroke-width: 5; } 100% { opacity: 1; stroke-width: 2.5; } }
+  </style>
+  <rect width="680" height="330" rx="16" fill="#faf9f6"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#26382e">
+    <g font-size="15" font-weight="bold" fill="#56665c">
+      <text x="26" y="48">Verknüpfte Quellen</text>
+    </g>
+    <g fill="none" stroke="#788980" stroke-width="1.5">
+      <path d="M180 98C214 98 200 165 230 165H242"/>
+      <path d="M180 165H230"/>
+      <path d="M180 234C214 234 200 165 230 165"/>
+      <path d="M369 165H389 M508 165H528"/>
+    </g>
+    <circle cx="221" cy="165" r="3.5" fill="#56665c"/>
+    <path d="M234 160l8 5-8 5z M381 160l8 5-8 5z M520 160l8 5-8 5z" fill="#56665c"/>
+
+    <g font-size="16" font-weight="bold">
+      <rect x="26" y="71" width="154" height="53" rx="10" fill="#e2eade" stroke="#8d9f8d"/>
+      <text x="40" y="94">Auftrag</text>
+      <rect x="26" y="208" width="154" height="53" rx="10" fill="#e2eade" stroke="#8d9f8d"/>
+      <text x="40" y="231">Messwert</text>
+    </g>
+    <g font-size="14">
+      <text x="40" y="113">Soll und Frist</text>
+      <text x="40" y="250">Beobachtetes Ist</text>
+    </g>
+
+    <g id="schritt-1">
+      <rect x="26" y="132" width="154" height="67" rx="10" fill="#dce8ee" stroke="#8da2ad"/>
+      <path class="fokus spur" d="M40 186H158" pathLength="1" stroke="none" stroke-width="2.5" fill="none"/>
+      <rect class="fokus ziel" x="26" y="132" width="154" height="67" rx="10" fill="none" stroke="none" stroke-width="2.5"/>
+      <text x="40" y="159" font-size="16" font-weight="bold">Regel</text>
+      <text x="40" y="180" font-size="14">Gültige Vorgabe</text>
+    </g>
+
+    <g id="schritt-2">
+      <path class="fokus spur" d="M180 98C214 98 200 165 230 165H242 M180 165H242 M180 234C214 234 200 165 230 165H242" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect x="242" y="125" width="127" height="80" rx="11" fill="#dce8ee" stroke="#8da2ad"/>
+      <rect class="fokus ziel" x="242" y="125" width="127" height="80" rx="11" fill="none" stroke="none" stroke-width="2.5"/>
+      <text x="305.5" y="151" font-size="14" text-anchor="middle" font-weight="bold">KI ordnet Belege</text>
+      <text x="254" y="174" font-size="14">Markiert</text>
+      <text x="254" y="191" font-size="14">offene Punkte</text>
+    </g>
+    <g id="schritt-3">
+      <path class="fokus spur" d="M369 165H389" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect x="389" y="125" width="119" height="80" rx="11" fill="#f2e1d4" stroke="#b99a82"/>
+      <rect class="fokus ziel" x="389" y="125" width="119" height="80" rx="11" fill="none" stroke="none" stroke-width="2.5"/>
+      <text x="448.5" y="151" font-size="16" text-anchor="middle" font-weight="bold">Fachperson</text>
+      <text x="448.5" y="174" font-size="14" text-anchor="middle">prüft Quelle</text>
+      <text x="448.5" y="191" font-size="14" text-anchor="middle">und entscheidet</text>
+    </g>
+    <g id="schritt-4">
+      <path class="fokus spur" d="M508 165H528" pathLength="1" stroke="none" stroke-width="3" fill="none"/>
+      <rect x="528" y="125" width="126" height="80" rx="11" fill="#e2eade" stroke="#8d9f8d"/>
+      <rect class="fokus ziel" x="528" y="125" width="126" height="80" rx="11" fill="none" stroke="none" stroke-width="2.5"/>
+      <text x="540" y="151" font-size="16" font-weight="bold">Betrieb</text>
+      <text x="540" y="174" font-size="14">Wirkung prüfen,</text>
+      <text x="540" y="191" font-size="14">Rückmeldung</text>
+    </g>
+  </g>
+</svg>

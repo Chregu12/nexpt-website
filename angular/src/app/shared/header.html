@@ -1,0 +1,282 @@
+<a class="skip-link" href="#main">Zum Inhalt</a>
+<header class="site-header nav-ready" [attr.data-nav-open]="mobileOpen() ? 'true' : null">
+  <div class="header-inner">
+    <a
+      class="brand"
+      routerLink="/work"
+      routerLinkActive="is-current"
+      [routerLinkActiveOptions]="exactPage"
+      ariaCurrentWhenActive="page"
+      aria-label="Nexpt Startseite"
+      >nexpt<span>.</span></a
+    >
+    <div class="header-actions">
+      <button
+        class="site-search-open"
+        #searchButton
+        (click)="requestSearch(searchButton)"
+        type="button"
+        data-search-open
+        aria-haspopup="dialog"
+        aria-controls="site-search"
+        aria-label="Website durchsuchen"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 5 5" /></svg
+        ><span>Suche</span>
+      </button>
+      <button
+        class="mobile-nav-toggle"
+        #menuButton
+        (click)="toggleMobile(menuButton)"
+        type="button"
+        [attr.aria-expanded]="mobileOpen()"
+        aria-controls="main-navigation"
+        [attr.aria-label]="mobileOpen() ? 'Menü schliessen' : 'Menü öffnen'"
+      >
+        <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <nav
+      class="nav"
+      id="main-navigation"
+      [inert]="isMobile() && !mobileOpen()"
+      [attr.aria-hidden]="isMobile() && !mobileOpen() ? 'true' : null"
+      aria-label="Hauptnavigation"
+    >
+      <details
+        #disclosure
+        (toggle)="onToggle(disclosure)"
+        routerLinkActive="is-current"
+        [routerLinkActiveOptions]="exactPage"
+        class="nav-disclosure products-disclosure"
+      >
+        <summary>
+          <span>Produkte</span
+          ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+        </summary>
+        <div class="mega-panel">
+          <div class="mega-grid">
+            <section class="mega-column" data-menu-product="work">
+              <h2>Arbeit &amp; Überblick</h2>
+              <p>Vorhaben, Teams und den laufenden Alltag im Zusammenhang sehen.</p>
+              <a
+                class="nav-product"
+                data-menu-product="work"
+                [attr.data-context-selected]="product() === 'work'"
+                routerLink="/work"
+                routerLinkActive="is-current"
+                [routerLinkActiveOptions]="exactPage"
+                ariaCurrentWhenActive="page"
+                ><span class="product-symbol symbol-work"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="3" />
+                    <path d="M3 9h18M9 9v11M15 9v11" /></svg></span
+                ><span>Nexpt Work<small>Projekt, Betrieb und Verbesserung</small></span></a
+              >
+              <a
+                class="mega-text-link"
+                routerLink="/work/funktionen"
+                routerLinkActive="is-current"
+                [routerLinkActiveOptions]="exactPage"
+                ariaCurrentWhenActive="page"
+                >Das Arbeitsmodell entdecken <span aria-hidden="true">↗</span></a
+              >
+              <a
+                class="mega-text-link"
+                routerLink="/work/einsatzbereiche"
+                routerLinkActive="is-current"
+                [routerLinkActiveOptions]="exactPage"
+                ariaCurrentWhenActive="page"
+                >Einsatzbereiche ansehen <span aria-hidden="true">↗</span></a
+              >
+            </section>
+            <section class="mega-column" data-menu-product="hr">
+              <h2>Menschen &amp; Organisation</h2>
+              <p>Personalprozesse begleiten und Mitarbeitenden den Alltag erleichtern.</p>
+              <a
+                class="nav-product"
+                data-menu-product="hr"
+                [attr.data-context-selected]="product() === 'hr'"
+                routerLink="/work/hr"
+                routerLinkActive="is-current"
+                [routerLinkActiveOptions]="exactPage"
+                ariaCurrentWhenActive="page"
+                ><span class="product-symbol symbol-hr"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="8" r="3" />
+                    <path
+                      d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"
+                    /></svg></span
+                ><span>Nexpt HR<small>HR und Mitarbeitenden-Self-Service</small></span></a
+              >
+              <a class="mega-text-link" routerLink="/work/hr" fragment="hr-portale"
+                >HR-Portal und persönlicher Bereich <span aria-hidden="true">↗</span></a
+              >
+              <a
+                class="mega-text-link"
+                routerLink="/work/integration"
+                routerLinkActive="is-current"
+                [routerLinkActiveOptions]="exactPage"
+                ariaCurrentWhenActive="page"
+                >Volle Integration · der End-to-End-Prozess <span aria-hidden="true">↗</span></a
+              >
+            </section>
+            <section class="mega-column" data-menu-product="outline">
+              <h2>Wissen &amp; Dokumentation</h2>
+              <p>Wissen gemeinsam pflegen und dort verankern, wo es gebraucht wird.</p>
+              <a
+                class="nav-product"
+                data-menu-product="outline"
+                [attr.data-context-selected]="product() === 'outline'"
+                routerLink="/work/outline"
+                routerLinkActive="is-current"
+                [routerLinkActiveOptions]="exactPage"
+                ariaCurrentWhenActive="page"
+                ><span class="product-symbol symbol-outline"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 6c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v15M6 9h3M6 13h3M15 9h3M15 13h3"
+                    /></svg></span
+                ><span>Nexpt Outline<small>Dokumente, Sammlungen und Kontext</small></span></a
+              >
+              <a class="mega-text-link" routerLink="/work/outline" fragment="outline-views"
+                >Ansichten für euer Wissen <span aria-hidden="true">↗</span></a
+              >
+            </section>
+          </div>
+          <a
+            class="mega-feature"
+            data-product-feature
+            [attr.data-product]="product()"
+            [routerLink]="featureLink()"
+          >
+            <span
+              class="product-symbol mega-feature-symbol"
+              [class]="'symbol-' + product()"
+              data-feature-symbol
+              aria-hidden="true"
+            >
+              <svg
+                data-context-icon="work"
+                viewBox="0 0 24 24"
+                [attr.hidden]="product() !== 'work' ? '' : null"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <path d="M3 9h18M9 9v11M15 9v11" />
+              </svg>
+              <svg
+                data-context-icon="hr"
+                viewBox="0 0 24 24"
+                [attr.hidden]="product() !== 'hr' ? '' : null"
+              >
+                <circle cx="9" cy="8" r="3" />
+                <path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1" />
+              </svg>
+              <svg
+                data-context-icon="outline"
+                viewBox="0 0 24 24"
+                [attr.hidden]="product() !== 'outline' ? '' : null"
+              >
+                <path
+                  d="M12 6c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v15M6 9h3M6 13h3M15 9h3M15 13h3"
+                />
+              </svg>
+            </span>
+            <span class="mega-feature-heading"
+              ><span class="mega-feature-kicker" data-feature-product>{{ feature().name }}</span
+              ><strong class="mega-feature-label" data-feature-title>{{
+                feature().title
+              }}</strong></span
+            >
+            <span class="mega-feature-description" data-feature-description>{{
+              feature().description
+            }}</span>
+            <span class="mega-feature-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </details>
+      <a
+        class="nav-link"
+        routerLink="/work/funktionen"
+        routerLinkActive="is-current"
+        [routerLinkActiveOptions]="exactPage"
+        ariaCurrentWhenActive="page"
+        >Arbeitsmodell</a
+      >
+      <a
+        class="nav-link"
+        routerLink="/work/einsatzbereiche"
+        routerLinkActive="is-current"
+        [routerLinkActiveOptions]="exactPage"
+        ariaCurrentWhenActive="page"
+        >Einsatzbereiche</a
+      >
+      <a
+        class="nav-link"
+        routerLink="/work/integration"
+        routerLinkActive="is-current"
+        [routerLinkActiveOptions]="exactPage"
+        ariaCurrentWhenActive="page"
+        >Integration</a
+      >
+      <details
+        #disclosure
+        (toggle)="onToggle(disclosure)"
+        routerLinkActive="is-current"
+        [routerLinkActiveOptions]="exactPage"
+        class="nav-disclosure about-disclosure"
+      >
+        <summary>
+          <span>Über Nexpt</span
+          ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+        </summary>
+        <div class="mega-panel about-panel">
+          <div class="about-menu-intro">
+            <span class="eyebrow">Die Idee hinter Nexpt</span>
+            <h2>Mehr Raum für<br />die eigentliche Arbeit.</h2>
+            <p>Raphael und Christian Heusser über Nexpt und den gemeinsamen Überblick.</p>
+          </div>
+          <div class="about-menu-links">
+            <a
+              routerLink="/work/wer-wir-sind"
+              routerLinkActive="is-current"
+              [routerLinkActiveOptions]="exactPage"
+              ariaCurrentWhenActive="page"
+              >Wer wir sind <span aria-hidden="true">↗</span></a
+            ><a routerLink="/work/wer-wir-sind" fragment="film-title"
+              >Unser Film in 50 Sekunden <span aria-hidden="true">↗</span></a
+            ><a
+              routerLink="/work/arbeitsweise"
+              routerLinkActive="is-current"
+              [routerLinkActiveOptions]="exactPage"
+              ariaCurrentWhenActive="page"
+              >UOMF mit KI in Projekt und Betrieb <span aria-hidden="true">↗</span></a
+            ><a
+              routerLink="/work/faq"
+              routerLinkActive="is-current"
+              [routerLinkActiveOptions]="exactPage"
+              ariaCurrentWhenActive="page"
+              >Häufige Fragen <span aria-hidden="true">↗</span></a
+            ><a
+              routerLink="/work/kontakt"
+              routerLinkActive="is-current"
+              [routerLinkActiveOptions]="exactPage"
+              ariaCurrentWhenActive="page"
+              >Mit uns sprechen <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+      </details>
+      <a
+        class="nav-cta"
+        routerLink="/work/kontakt"
+        routerLinkActive="is-current"
+        [routerLinkActiveOptions]="exactPage"
+        ariaCurrentWhenActive="page"
+        >Kontakt aufnehmen <span aria-hidden="true">↗</span></a
+      >
+    </nav>
+  </div>
+</header>

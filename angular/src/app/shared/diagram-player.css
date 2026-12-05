@@ -1,0 +1,149 @@
+:host {
+  --paper: #faf9f6;
+  --ink: #26382e;
+  display: block;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #dbded5;
+  border-radius: 10px;
+}
+
+.diagram-title {
+  margin: 0;
+  padding: clamp(16px, 3vw, 28px) clamp(16px, 4%, 34px) 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+.diagram-canvas {
+  overflow: hidden;
+}
+
+.diagram-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:host([diagram='architektur']) .diagram-image {
+  max-height: 64svh;
+  object-fit: contain;
+}
+
+object.diagram-image {
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 2px clamp(6px, 2%, 18px);
+  border-top: 1px solid #dbded5;
+  background: #fff;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.controls :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 0 0.45rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.controls a {
+  margin-inline-start: auto;
+}
+
+.controls svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.controls button:hover:enabled,
+.controls a:hover {
+  background: #eff2eb;
+}
+
+.controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.controls :focus-visible {
+  outline: 2px solid #386145;
+  outline-offset: -2px;
+}
+
+.controls .back {
+  width: 44px;
+}
+
+.position {
+  color: #56665c;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-note p {
+  margin: 0;
+  padding: 0.65rem clamp(14px, 4%, 34px) 1rem;
+  background: #fff;
+  font-size: max(15px, 0.9375rem);
+  line-height: 1.55;
+}
+
+@media (max-width: 480px) {
+  .diagram-image {
+    transform-origin: var(--focus, 50% 50%);
+  }
+  :host(:not([diagram='fachsprache']):not([diagram='architektur']))
+    .diagram-canvas.focused
+    .diagram-image {
+    transform: scale(1.6);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .diagram-image {
+      transition:
+        transform 360ms ease-out,
+        transform-origin 360ms ease-out;
+    }
+  }
+  .controls.with-step a span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .controls.with-step a {
+    width: 44px;
+  }
+}
+
+@media print {
+  .controls,
+  .step-note {
+    display: none;
+  }
+}

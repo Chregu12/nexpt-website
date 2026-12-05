@@ -1,0 +1,108 @@
+<dialog
+  #modal
+  class="playbook-gallery"
+  aria-label="Bildgalerie zum Playbook"
+  (keydown)="keydown($event)"
+  (close)="closed()"
+  (pointerdown)="pointerDown($event)"
+  (click)="clickBackdrop($event)"
+>
+  <div class="viewer">
+    <div class="gallery-tools">
+      <span class="slide-number">{{ index() + 1 }} / {{ items.length }}</span>
+      <button
+        type="button"
+        class="zoom"
+        (click)="toggleZoom()"
+        [attr.aria-pressed]="zoomed()"
+        [attr.aria-label]="zoomed() ? 'Bild einpassen' : 'Bild zoomen'"
+        [title]="zoomed() ? 'Bild einpassen' : 'Bild zoomen'"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 6 6 M7 10h6" />
+          @if (!zoomed()) {
+            <path d="M10 7v6" />
+          }
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="close"
+        (click)="close()"
+        aria-label="Galerie schliessen"
+        autofocus
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12 M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div class="stage">
+      <button type="button" class="arrow" aria-label="Vorheriges Bild" (click)="move(-1)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+      </button>
+      <div
+        #viewport
+        class="viewport"
+        [class.zoomed]="zoomed()"
+        tabindex="-1"
+        role="region"
+        aria-label="Bildvorschau"
+        (pointerdown)="startSwipe($event)"
+        (pointerup)="endSwipe($event)"
+      >
+        @if (showing()) {
+          @let entry = item();
+          @if (entry.id !== 'titel' && step() > 0) {
+            <object
+              [diagramStep]="entry.id"
+              [step]="step()"
+              width="680"
+              [attr.height]="diagram()?.height"
+              [attr.aria-label]="entry.alt"
+            >
+              <img [src]="entry.src" [alt]="entry.alt" />
+            </object>
+          } @else {
+            <img [src]="entry.src" [alt]="entry.alt" draggable="false" />
+          }
+        }
+      </div>
+      <button type="button" class="arrow" aria-label="Nächstes Bild" (click)="move(1)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+      </button>
+    </div>
+    <div class="gallery-caption">
+      <div class="caption-copy" aria-live="polite" aria-atomic="true">
+        <h2>{{ diagram()?.title ?? item().label }}</h2>
+        @let id = item().id;
+        @if (id !== 'titel') {
+          <p>{{ activeStep()?.description ?? captions[id] }}</p>
+        }
+      </div>
+      @if (diagram(); as currentDiagram) {
+        <select #stepPicker aria-label="Schritt auswählen" (change)="selectStep(+stepPicker.value)">
+          <option value="0" [selected]="step() === 0">Übersicht</option>
+          @for (entry of currentDiagram.steps; track entry.title; let n = $index) {
+            <option [value]="n + 1" [selected]="step() === n + 1">{{ entry.title }}</option>
+          }
+        </select>
+      }
+    </div>
+    <nav class="filmstrip" aria-label="Bilder auswählen">
+      @if (showing()) {
+        @for (entry of items; track entry.id; let n = $index) {
+          <button
+            type="button"
+            class="thumb"
+            [attr.aria-current]="index() === n ? 'true' : null"
+            [attr.aria-label]="entry.label"
+            [title]="entry.label"
+            (click)="select(n)"
+          >
+            <img [src]="entry.src" alt="" draggable="false" />
+          </button>
+        }
+      }
+    </nav>
+  </div>
+</dialog>

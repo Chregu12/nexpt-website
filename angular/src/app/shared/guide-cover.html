@@ -1,0 +1,90 @@
+<section aria-labelledby="guide-title">
+  <div class="article-lead">
+    <div class="lead-copy">
+      <h1 id="guide-title">
+        @for (line of titleLines; track $index) {
+          @if (!$first) {
+            <span class="title-separator"> – </span>
+          }
+          <span class="title-line">{{ line }}</span>
+        }
+      </h1>
+      <p>{{ article.description }}</p>
+      <div class="actions">
+        <a class="button" href="/playbook/uomf-playbook.pdf" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          Playbook als PDF
+        </a>
+        <a class="read" routerLink="/work/arbeitsweise" fragment="leitfaden"
+          >Online lesen
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
+      </div>
+    </div>
+    <a
+      class="cover-image"
+      href="/playbook/titel.webp"
+      aria-label="Titelbild vergrössern"
+      (click)="preview.emit($event)"
+    >
+      <img
+        src="/playbook/titel.webp"
+        width="1600"
+        height="800"
+        fetchpriority="high"
+        alt="Zwei Personen in einem Betonatrium mit grünen Geländern, eine auf der Brücke und eine im Durchgang darunter."
+      />
+      <span class="enlarge" aria-hidden="true"
+        ><svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6" /></svg
+      ></span>
+    </a>
+  </div>
+  <dl class="article-meta">
+    <div>
+      <dt>Kategorie</dt>
+      <dd>{{ article.category }}</dd>
+    </div>
+    <div>
+      <dt>Produkt</dt>
+      <dd>{{ article.product }}</dd>
+    </div>
+    <div>
+      <dt>Tags</dt>
+      <dd>{{ article.tags.join(' · ') }}</dd>
+    </div>
+    <div>
+      <dt>Autor</dt>
+      <dd>{{ article.author }}</dd>
+    </div>
+    <div>
+      <dt>Datum</dt>
+      <dd>
+        <time [attr.datetime]="article.date">{{ displayDate }}</time>
+      </dd>
+    </div>
+    <div>
+      <dt>Lesezeit</dt>
+      <dd>ca. {{ minutes }} Min.</dd>
+    </div>
+    <div>
+      <dt>Teilen</dt>
+      <dd>
+        @if (ready()) {
+          <button type="button" (click)="copyLink()">
+            <span aria-live="polite">{{ copied() ? 'Link kopiert' : 'Link kopieren' }}</span>
+          </button>
+        } @else {
+          <a href="/work/arbeitsweise/">Link zum Artikel</a>
+        }
+      </dd>
+    </div>
+  </dl>
+  @if (manualLink(); as link) {
+    <label class="manual"
+      >Link zum manuellen Kopieren
+      <input #url type="text" readonly [value]="link" (focus)="url.select()" />
+    </label>
+  }
+</section>

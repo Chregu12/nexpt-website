@@ -1,0 +1,52 @@
+<dialog
+  #dialog
+  class="site-search"
+  id="site-search"
+  aria-labelledby="site-search-title"
+  (keydown)="trapFocus($event, close)"
+  (pointerdown)="onPointerDown($event)"
+  (click)="onDialogClick($event)"
+  (close)="restoreFocus()"
+>
+  <div class="search-heading">
+    <h2 id="site-search-title">Was möchtest du entdecken?</h2>
+    <form method="dialog">
+      <button #close class="search-close" aria-label="Suche schliessen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+    </form>
+  </div>
+  <div role="search">
+    <label for="site-search-input">Nexpt durchsuchen</label>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m16 16 5 5" />
+      </svg>
+      <input
+        #input
+        id="site-search-input"
+        type="search"
+        placeholder="Produkte, Funktionen, Fragen …"
+        autocomplete="off"
+        enterkeyhint="search"
+        aria-controls="search-results"
+        autofocus
+        [value]="query()"
+        (input)="query.set(input.value)"
+        (keydown)="onInputKeydown($event)"
+      />
+    </div>
+  </div>
+  <p class="search-status" role="status" aria-live="polite">{{ status() }}</p>
+  <ul #resultsList class="search-results" id="search-results">
+    @for (result of results(); track result.url) {
+      <li>
+        <a [routerLink]="result.target" (click)="onResultClick($event)">
+          <strong>{{ result.title }}</strong>
+          <span>{{ result.text }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</dialog>

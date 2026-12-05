@@ -1,0 +1,109 @@
+.entwicklung-page {
+  line-height: 1.65;
+}
+
+.entwicklung-page p, .entwicklung-page dd { color: var(--muted); }
+.entwicklung-page p { margin: 0; }
+.entwicklung-page .eyebrow { margin-bottom: 12px; color: var(--green); }
+.entwicklung-page .text-link { text-decoration: underline; }
+.entwicklung-page :focus-visible { outline: 3px solid #52743e; outline-offset: 4px; }
+
+.entwicklung-section {
+  padding-block: clamp(32px, 5vw, 60px);
+  border-top: 1px solid var(--line);
+}
+
+.entwicklung-section[id], .entwicklung-artifacts li[id] { scroll-margin-top: 24px; }
+.entwicklung-section h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.entwicklung-section h3, .entwicklung-section h4 { margin: 0 0 10px; font-weight: 650; line-height: 1.35; }
+.entwicklung-section h3 { font-size: 1.2rem; letter-spacing: -.02em; }
+.entwicklung-section h4 { font-size: 1rem; }
+.entwicklung-heading { max-width: 720px; margin-bottom: 26px; }
+
+.entwicklung-grid, .entwicklung-practice, .entwicklung-exceptions, .entwicklung-walkthrough {
+  display: grid;
+  gap: 16px;
+}
+
+.entwicklung-grid, .entwicklung-practice { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.entwicklung-grid { margin: 0; padding: 0; list-style: none; }
+.entwicklung-card {
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #f8faf6;
+}
+
+.entwicklung-card p + p { margin-top: 10px; }
+.entwicklung-card strong, .entwicklung-outcome strong { color: var(--ink); }
+.entwicklung-practice { margin-top: 28px; }
+.entwicklung-practice article { padding: 16px 0 0; border-top: 1px solid var(--line); }
+
+.entwicklung-tools, .entwicklung-pilot { margin: 0; }
+.entwicklung-tools div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 6px 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.entwicklung-tools dt, .entwicklung-pilot dt { font-weight: 650; }
+.entwicklung-tools dd, .entwicklung-pilot dd { margin: 0; }
+.entwicklung-exceptions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.entwicklung-walkthrough {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  align-items: start;
+  padding: clamp(14px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #f3f6ef;
+}
+
+.entwicklung-walkthrough aside { padding: 12px; }
+.entwicklung-pilot { display: grid; gap: 10px; }
+.entwicklung-pilot + p { margin-top: 14px; font-size: .92rem; }
+.entwicklung-walkthrough details {
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.entwicklung-walkthrough details:last-child { margin-bottom: 0; }
+.entwicklung-walkthrough summary { padding: 12px 16px; border-radius: 12px; font-weight: 650; cursor: pointer; }
+.entwicklung-walkthrough summary:hover, .entwicklung-walkthrough details[open] > summary { color: #3c5b2b; background: #edf3e8; }
+.entwicklung-step { padding: 14px 16px 16px; }
+.entwicklung-step > p { margin-bottom: 8px; }
+.entwicklung-step fieldset { min-inline-size: 0; margin: 16px 0 0; padding: 0; border: 0; }
+.entwicklung-step legend { padding: 0; font-weight: 650; }
+.entwicklung-options { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.entwicklung-options label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
+.entwicklung-options input { accent-color: #4d713a; }
+.entwicklung-outcome p { padding: 12px 14px; border-radius: 8px; background: #edf3e8; }
+.entwicklung-artifacts { margin-top: 34px; }
+.entwicklung-artifacts :target { border-color: #52743e; }
+
+@media (max-width: 840px) {
+  .entwicklung-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .entwicklung-grid, .entwicklung-practice, .entwicklung-exceptions, .entwicklung-tools div,
+  .entwicklung-walkthrough { grid-template-columns: minmax(0, 1fr); }
+}
+
+.entwicklung-decisions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
+.entwicklung-decisions button {
+  padding: .65rem 1rem; min-height: 44px; font: inherit; color: var(--ink);
+  background: white; border: 1px solid currentColor; border-radius: .6rem; cursor: pointer;
+}
+.entwicklung-decisions button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
