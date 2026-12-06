@@ -1,0 +1,102 @@
+name: Deploy Nexpt Angular
+
+on:
+  pull_request:
+    paths:
+      - 'angular/**'
+      - 'themes/nexpt-work/assets/**'
+      - 'UOMF/**'
+      - 'deploy/nexpt-angular-release.sh'
+      - '.github/workflows/deploy-angular.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: angular/package-lock.json
+      - name: Build and test Angular
+        working-directory: angular
+        run: |
+          npm ci
+          npm run build
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Package the tested release
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        run: tar -czf nexpt-angular.tar.gz -C angular/dist/nexpt-angular/browser .
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          name: nexpt-angular
+          path: nexpt-angular.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://nexpt.ch/work/
+    concurrency:
+      group: nexpt-angular-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexpt-angular
+      - name: Upload and activate the release
+        env:
+          NEXPT_DEPLOY_HOST: ${{ vars.NEXPT_DEPLOY_HOST }}
+          NEXPT_DEPLOY_USER: ${{ vars.NEXPT_DEPLOY_USER }}
+          NEXPT_DEPLOY_PORT: ${{ vars.NEXPT_DEPLOY_PORT }}
+          NEXPT_DEPLOY_SSH_KEY: ${{ secrets.NEXPT_DEPLOY_SSH_KEY }}
+          NEXPT_DEPLOY_KNOWN_HOSTS: ${{ secrets.NEXPT_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${NEXPT_DEPLOY_HOST:?Set NEXPT_DEPLOY_HOST in the production environment}"
+          : "${NEXPT_DEPLOY_USER:?Set NEXPT_DEPLOY_USER in the production environment}"
+          : "${NEXPT_DEPLOY_SSH_KEY:?Set NEXPT_DEPLOY_SSH_KEY in the production environment}"
+          : "${NEXPT_DEPLOY_KNOWN_HOSTS:?Set NEXPT_DEPLOY_KNOWN_HOSTS in the production environment}"
+
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          (umask 077
+           printf '%s\n' "$NEXPT_DEPLOY_SSH_KEY" > "$ssh_dir/deploy_key"
+           printf '%s\n' "$NEXPT_DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts")
+          ssh_options=(
+            -i "$ssh_dir/deploy_key"
+            -o BatchMode=yes
+            -o IdentitiesOnly=yes
+            -o StrictHostKeyChecking=yes
+            -o "UserKnownHostsFile=$ssh_dir/known_hosts"
+            -o "Port=${NEXPT_DEPLOY_PORT:-22}"
+            -o ConnectTimeout=15
+          )
+
+          release_id="$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          archive_checksum=$(sha256sum nexpt-angular.tar.gz)
+          archive_checksum=${archive_checksum%% *}
+          destination="$NEXPT_DEPLOY_USER@$NEXPT_DEPLOY_HOST"
+          remote_archive="/var/www/nexpt-angular/.upload-$release_id.tar.gz"
+
+          scp "${ssh_options[@]}" -- nexpt-angular.tar.gz "$destination:$remote_archive"
+          ssh "${ssh_options[@]}" -T -- "$destination" \
+            "bash -s -- '$release_id' '$archive_checksum'" < deploy/nexpt-angular-release.sh
