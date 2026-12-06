@@ -4,17 +4,18 @@
     ><span aria-current="page">Arbeitsmodell</span>
   </nav>
   <section class="subpage-hero scene">
-    <div class="eyebrow">Nexpt Work · das gemeinsame Arbeitsmodell</div>
-    <h1>Ein Modell.<br /><em>Viele Arbeitsweisen.</em></h1>
+    <div class="eyebrow">Nexpt Work · Unified Operating Model Framework</div>
+    <h1>Ein Arbeitsmodell<br /><em>für verschiedene Teams</em></h1>
     <p class="subpage-lead">
-      Jedes Team bringt eigene Begriffe und Abläufe mit. Nexpt Work ist darauf ausgelegt, diese
-      Vielfalt in einem verständlichen Überblick zusammenzuführen – vom Ziel bis zur nächsten
-      Aktion.
+      Das UOMF verbindet die Ziele eines Vorhabens mit den konkreten Aufgaben, den zuständigen
+      Rollen und den Regeln für die Ausführung. Teams behalten ihre Fachsprache und ihren Ablauf.
+      Über Teamgrenzen hinweg bleibt sichtbar, welches Ergebnis ansteht und wer es liefert.
     </p>
     <div class="hero-actions">
       <a class="button" [routerLink]="[]" fragment="work-modes"
         >Arbeitsmodi entdecken <span aria-hidden="true">↓</span></a
       >
+      <a class="text-link" [routerLink]="[]" fragment="agentic-ai">Agentic AI im UOMF</a>
       <a class="text-link" routerLink="/work/kontakt"
         >Über Nexpt sprechen <span aria-hidden="true">↗</span></a
       >
@@ -26,9 +27,9 @@
       <div class="eyebrow">Begriffe je Fachbereich</div>
       <h2 id="model-example-title">Drei Fachsprachen.<br /><em>Ein Arbeitskontext.</em></h2>
       <p>
-        Ein Softwareteam sagt vielleicht „Story“, der Betrieb „Ticket“ und ein Bauprojekt
-        „Bauabschnitt“. Nexpt trennt die Funktion eines Arbeitsschritts von seinem Fachbegriff,
-        damit sich Abläufe passend zum Team beschreiben lassen.
+        Ein Softwareteam arbeitet mit «Stories», der Betrieb mit «Tickets» und der Bau mit
+        «Bauabschnitten». Jeder Bereich nutzt seine Fachsprache und zeigt anderen Teams, wer
+        zuständig ist und wie weit die Arbeit fortgeschritten ist.
       </p>
       <div class="domain-examples">
         <span><small>SOFTWARE</small><strong>Story</strong></span
@@ -201,6 +202,46 @@
       <li><small>04</small><strong>Arbeitspaket</strong></li>
       <li><small>05</small><strong>Aktion</strong></li>
     </ol>
+  </section>
+
+  <section class="model-hierarchy" id="agentic-ai" aria-labelledby="agentic-ai-title">
+    <h2 id="agentic-ai-title">Agentic AI im UOMF</h2>
+    <p>
+      Das UOMF beschreibt, wie KI-Agenten in Projekt- und Betriebsabläufe eingebunden werden.
+      Ein Agent kann einen Auftrag in mehreren Schritten bearbeiten, freigegebene Werkzeuge
+      einsetzen und je nach Ergebnis den nächsten erlaubten Schritt wählen.
+    </p>
+    <div class="subpage-grid">
+      <article class="subpage-card">
+        <h3>Aufträge und Zuständigkeiten</h3>
+        <p>
+          Der Agent erhält die Aufgabe mit Ziel, Kontext und Prüfkriterien. Die zugewiesene
+          Person verantwortet das Ergebnis und übernimmt, wenn der Agent Klärung braucht.
+        </p>
+      </article>
+      <article class="subpage-card">
+        <h3>Werkzeuge und Regeln</h3>
+        <p>
+          Prozessregeln legen fest, welche Daten der Agent lesen und welche Aktionen er
+          ausführen darf. Das Arbeitsprofil (Operating Profile) definiert Auslöser, Fristen
+          und Eskalationswege.
+        </p>
+      </article>
+      <article class="subpage-card">
+        <h3>Nachweise und Freigaben</h3>
+        <p>
+          Der Agent hält Quellen, ausgeführte Schritte und Prüfergebnisse am Auftrag fest.
+          Für freigabepflichtige Schritte entscheidet die dafür zuständige Person.
+        </p>
+      </article>
+    </div>
+    <h3>Beispiel im Betrieb</h3>
+    <p>
+      Nach einer Korrektur am Störungsportal kann ein Agent den Meldeweg mit einem freigegebenen
+      Test prüfen und das Protokoll am Ticket hinterlegen. Schlägt der Test fehl, übergibt er
+      den Fall mit den vorhandenen Belegen an den Bereitschaftsdienst. Die betriebsverantwortliche
+      Person entscheidet, ob das Ticket geschlossen wird.
+    </p>
   </section>
 
   <section class="subpage-grid" aria-label="Funktionen von Nexpt Work">

@@ -4,7 +4,7 @@
     "meta": [
       {
         "name": "description",
-        "content": "Nexpt Work verbindet Projektmanagement, laufenden Betrieb und Teamarbeit. Entdeckt flexible Workflows, klare Zuständigkeiten und den gemeinsamen Überblick."
+        "content": "Nexpt Work zeigt, was in Projekten und im Betrieb ansteht, wer zuständig ist und wie Aufgaben zusammenhängen. Teams behalten ihre Begriffe und Abläufe."
       },
       {
         "name": "robots",
@@ -28,7 +28,7 @@
       },
       {
         "property": "og:description",
-        "content": "Nexpt Work verbindet Projektmanagement, laufenden Betrieb und Teamarbeit. Entdeckt flexible Workflows, klare Zuständigkeiten und den gemeinsamen Überblick."
+        "content": "Nexpt Work zeigt, was in Projekten und im Betrieb ansteht, wer zuständig ist und wie Aufgaben zusammenhängen. Teams behalten ihre Begriffe und Abläufe."
       },
       {
         "property": "og:url",
@@ -60,7 +60,7 @@
       },
       {
         "name": "twitter:description",
-        "content": "Nexpt Work verbindet Projektmanagement, laufenden Betrieb und Teamarbeit. Entdeckt flexible Workflows, klare Zuständigkeiten und den gemeinsamen Überblick."
+        "content": "Nexpt Work zeigt, was in Projekten und im Betrieb ansteht, wer zuständig ist und wie Aufgaben zusammenhängen. Teams behalten ihre Begriffe und Abläufe."
       },
       {
         "name": "twitter:image",
@@ -119,7 +119,7 @@
           "@id": "https://nexpt.ch/work/#webpage",
           "url": "https://nexpt.ch/work/",
           "name": "Nexpt Work – Projekte, Betrieb und Teams im Überblick",
-          "description": "Nexpt Work verbindet Projektmanagement, laufenden Betrieb und Teamarbeit. Entdeckt flexible Workflows, klare Zuständigkeiten und den gemeinsamen Überblick.",
+          "description": "Nexpt Work zeigt, was in Projekten und im Betrieb ansteht, wer zuständig ist und wie Aufgaben zusammenhängen. Teams behalten ihre Begriffe und Abläufe.",
           "inLanguage": "de-CH",
           "isPartOf": {
             "@id": "https://nexpt.ch/#website"
@@ -151,7 +151,7 @@
           "@id": "https://nexpt.ch/work/#application",
           "name": "Nexpt Work",
           "url": "https://nexpt.ch/work/",
-          "description": "Nexpt Work verbindet Projektmanagement, laufenden Betrieb und Teamarbeit. Entdeckt flexible Workflows, klare Zuständigkeiten und den gemeinsamen Überblick.",
+          "description": "Nexpt Work zeigt, was in Projekten und im Betrieb ansteht, wer zuständig ist und wie Aufgaben zusammenhängen. Teams behalten ihre Begriffe und Abläufe.",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web",
           "publisher": {
@@ -655,7 +655,7 @@
     "meta": [
       {
         "name": "description",
-        "content": "Das Nexpt-Arbeitsmodell verbindet Ziele, Planung, Aufgaben und Releases. Eigene Begriffe und Workflows für Projektarbeit, Betrieb und Verbesserungen."
+        "content": "Das UOMF verbindet Aufgaben, Rollen und Abläufe in Projekt und Betrieb. Es beschreibt, wie Teams KI-Agenten mit klaren Aufträgen, Regeln und Freigaben einsetzen."
       },
       {
         "name": "robots",
@@ -679,7 +679,7 @@
       },
       {
         "property": "og:description",
-        "content": "Das Nexpt-Arbeitsmodell verbindet Ziele, Planung, Aufgaben und Releases. Eigene Begriffe und Workflows für Projektarbeit, Betrieb und Verbesserungen."
+        "content": "Das UOMF verbindet Aufgaben, Rollen und Abläufe in Projekt und Betrieb. Es beschreibt, wie Teams KI-Agenten mit klaren Aufträgen, Regeln und Freigaben einsetzen."
       },
       {
         "property": "og:url",
@@ -711,7 +711,7 @@
       },
       {
         "name": "twitter:description",
-        "content": "Das Nexpt-Arbeitsmodell verbindet Ziele, Planung, Aufgaben und Releases. Eigene Begriffe und Workflows für Projektarbeit, Betrieb und Verbesserungen."
+        "content": "Das UOMF verbindet Aufgaben, Rollen und Abläufe in Projekt und Betrieb. Es beschreibt, wie Teams KI-Agenten mit klaren Aufträgen, Regeln und Freigaben einsetzen."
       },
       {
         "name": "twitter:image",
@@ -770,7 +770,7 @@
           "@id": "https://nexpt.ch/work/funktionen/#webpage",
           "url": "https://nexpt.ch/work/funktionen/",
           "name": "Arbeitsmodell für Projekte und Betrieb | Nexpt Work",
-          "description": "Das Nexpt-Arbeitsmodell verbindet Ziele, Planung, Aufgaben und Releases. Eigene Begriffe und Workflows für Projektarbeit, Betrieb und Verbesserungen.",
+          "description": "Das UOMF verbindet Aufgaben, Rollen und Abläufe in Projekt und Betrieb. Es beschreibt, wie Teams KI-Agenten mit klaren Aufträgen, Regeln und Freigaben einsetzen.",
           "inLanguage": "de-CH",
           "isPartOf": {
             "@id": "https://nexpt.ch/#website"
