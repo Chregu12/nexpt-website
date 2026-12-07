@@ -46,13 +46,37 @@ liegen zusätzlich in `/var/www/nexpt-angular/bundles/`, damit offene Browser-Ta
 Module auch nach einem Update laden können. Die gemeinsamen Medien unter `/assets/`
 kommen aus dem Ghost-Theme. Änderungen an diesen Medien müssen dort ebenfalls bereitstehen.
 
-Nach Build und Browsertests die Dateien in ein neues Release-Verzeichnis übertragen und
-per Prüfsumme vergleichen. Zuerst die neuen Bundles ergänzen, dann den Link `current`
-atomar auf dieses Release setzen. Der [Nginx-Include](../deploy/nexpt-angular.nginx.conf)
-gehört in den bestehenden HTTPS-Server für nexpt.ch. Bei Änderungen an der Routingliste
-auch die Marketing-Pfade im Include anpassen. Nach einer Konfigurationsänderung `nginx -t`
-vor dem Reload ausführen. Öffentlich die HTML-Seiten, Diagramme, das PDF und
-`/api/contact/status` prüfen.
+### Deployment über GitHub Actions
+
+[Deploy Nexpt Angular](../.github/workflows/deploy-angular.yml) baut Angular und führt die
+Browsertests bei Änderungen in einem Pull Request aus. Sobald der Workflow auf `main`
+liegt, lässt sich das Produktionsrelease unter **Actions → Deploy Nexpt Angular → Run workflow**
+auf `main` starten.
+
+Im GitHub-Environment `production` benötigt der Workflow folgende Angaben.
+
+| Einstellung | Typ | Inhalt |
+| --- | --- | --- |
+| `NEXPT_DEPLOY_HOST` | Variable | SSH-Hostname oder IP des Webservers |
+| `NEXPT_DEPLOY_USER` | Variable | SSH-Benutzer für das Angular-Deployment |
+| `NEXPT_DEPLOY_PORT` | Variable | SSH-Port, falls er von 22 abweicht |
+| `NEXPT_DEPLOY_SSH_KEY` | Secret | Privater SSH-Schlüssel des Deploy-Benutzers |
+| `NEXPT_DEPLOY_KNOWN_HOSTS` | Secret | Auf dem Server verifizierter öffentlicher Host-Key im OpenSSH-Format |
+
+Der öffentliche Deploy-Schlüssel muss beim SSH-Benutzer auf dem Webserver in
+`~/.ssh/authorized_keys` eingetragen sein. Der Benutzer braucht Schreibzugriff auf
+`/var/www/nexpt-angular`, `releases/` und `bundles/`. Der GitHub-Runner muss den SSH-Port
+erreichen können. Der Webserver muss die öffentlichen HTTPS-Seiten von nexpt.ch erreichen
+können, damit der Release-Check die ausgelieferte Version vergleichen kann.
+
+Das [Release-Skript](../deploy/nexpt-angular-release.sh) prüft das übertragene Archiv,
+ergänzt die Bundles und schaltet `current` atomar auf das neue Release um. Es vergleicht
+die ausgelieferten Work-Seiten, das PDF sowie die Einstiegspunkte für JavaScript und CSS
+mit dem Build. Schlägt diese Prüfung fehl, stellt das Skript den vorherigen Link wieder her.
+
+Der [Nginx-Include](../deploy/nexpt-angular.nginx.conf) gehört in den bestehenden HTTPS-Server
+für nexpt.ch. Bei Änderungen an der Routingliste auch die Marketing-Pfade im Include anpassen.
+Nach einer Konfigurationsänderung `nginx -t` vor dem Reload ausführen.
 
 Für einen Rückwechsel den Link wieder auf das vorige Release setzen. Für die erste
 Umschaltung von Ghost enthält die gesicherte VHost-Datei die frühere Routenverteilung.
