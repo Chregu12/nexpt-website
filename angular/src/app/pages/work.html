@@ -3,9 +3,9 @@
     <div class="eyebrow">Nexpt Work</div>
     <h1 id="nexpt-hero-title">
       Projekte und Betrieb<br /><em
-        >im
+        >gemeinsam
         <span class="pencil-word"
-          >Überblick<svg
+          >steuern<svg
             class="pencil-art circle blue"
             viewBox="0 0 270 100"
             preserveAspectRatio="none"
@@ -23,8 +23,9 @@
       ></em>
     </h1>
     <p>
-      Mit Nexpt Work seht ihr, was in Projekten und im täglichen Betrieb ansteht, wer zuständig
-      ist und wo Aufgaben voneinander abhängen. Jedes Team behält seine Begriffe und Abläufe.
+      Plant Projekte und koordiniert laufende Aufgaben in Nexpt Work. Ihr seht, wer zuständig
+      ist, wie weit die Arbeit fortgeschritten ist und welche Aufgaben voneinander abhängen. Jedes Team
+      behält seine Begriffe und Abläufe.
     </p>
     <div class="hero-actions">
       <a class="button" [routerLink]="[]" fragment="nexpt-workflow"
@@ -42,13 +43,10 @@
     aria-labelledby="wf-showcase-title"
   >
     <div class="wf-section-heading">
-      <p class="wf-eyebrow">Beispiele für den gemeinsamen Überblick</p>
-      <h2 id="wf-showcase-title">
-        Jedes Team arbeitet<br /><em>mit seinen eigenen Abläufen</em>
-      </h2>
+      <h2 id="wf-showcase-title">Teamabläufe im Vergleich</h2>
       <p>
-        Das Produktteam bearbeitet Stories, die IT löst Tickets und HR organisiert Eintritte.
-        Im gemeinsamen Überblick sehen alle Teams, was offen ist und wer den nächsten Schritt übernimmt.
+        Das Produktteam bearbeitet Stories, die IT löst Tickets und HR koordiniert Eintritte.
+        Die gemeinsame Übersicht zeigt, welche Aufgaben offen, in Arbeit oder erledigt sind.
       </p>
     </div>
     <div class="wf-stage">
@@ -99,8 +97,8 @@
           aria-describedby="wf-caption"
           tabindex="0"
           data-workflow-panel="product"
-          data-caption-title="Von «In Umsetzung» zu «In Arbeit»"
-          data-caption-copy="Das Produktteam arbeitet an der Story «Suche umsetzen». Andere Teams sehen den Fortschritt als «In Arbeit» und wissen, wer zuständig ist."
+          data-caption-title="«In Umsetzung» erscheint als «In Arbeit»"
+          data-caption-copy="Das Produktteam arbeitet an der Story «Suche umsetzen»."
         >
           <div class="wf-visual">
             <div class="wf-board-shell">
@@ -110,36 +108,32 @@
               </div>
               <div class="wf-board-heading">
                 <p class="wf-department">Produktteam</p>
-                <h3>Vom Backlog zum Release.</h3>
-                <p>Stories, Umsetzung und Abnahme im Team.</p>
+                <h3>Vom Backlog bis zur Abnahme</h3>
               </div>
               <div class="wf-columns" aria-label="Beispielhafter Ablauf für Produktteam">
                 <div class="wf-column">
-                  <h4>Backlog<span aria-hidden="true">01</span></h4>
+                  <h4>Backlog</h4>
                   <div class="wf-task">
                     <span class="wf-task-type">Story</span><strong>Feedback bündeln</strong
                     ><span class="wf-task-owner">Produktteam</span>
                   </div>
                 </div>
                 <div class="wf-column">
-                  <h4>In Umsetzung<span aria-hidden="true">01</span></h4>
+                  <h4>In Umsetzung</h4>
                   <div class="wf-task is-highlighted">
                     <span class="wf-task-type">Story</span><strong>Suche umsetzen</strong
                     ><span class="wf-task-owner">Produktteam</span
-                    ><span class="wf-task-context">Im Überblick ↗</span>
+                    ><span class="wf-task-context">Im Überblick</span>
                   </div>
                 </div>
                 <div class="wf-column">
-                  <h4>Abgenommen<span aria-hidden="true">01</span></h4>
+                  <h4>Abgenommen</h4>
                   <div class="wf-task">
                     <span class="wf-task-type">Story</span><strong>Release freigeben</strong
                     ><span class="wf-task-owner">Produktteam</span>
                   </div>
                 </div>
               </div>
-              <p class="wf-board-footnote">
-                Die Fachsprache und der Ablauf gehören zum jeweiligen Team.
-              </p>
             </div>
             <div class="wf-bridge" aria-hidden="true">
               <svg viewBox="0 0 28 28"><path d="M3 14h21M16 6l8 8-8 8" /></svg>
@@ -182,9 +176,6 @@
                   <span class="wf-shared-status wf-status-done">Erledigt</span>
                 </li>
               </ul>
-              <p class="wf-overview-footnote">
-                Unterschiedliche Begriffe. Gemeinsam lesbare Phasen.
-              </p>
             </aside>
           </div>
         </div>
@@ -196,8 +187,8 @@
           aria-describedby="wf-caption"
           tabindex="0"
           data-workflow-panel="it"
-          data-caption-title="Von «Eingang» zu «Offen»"
-          data-caption-copy="Eine neue Anfrage liegt beim IT-Support. Im gemeinsamen Überblick erscheint sie als «Offen»."
+          data-caption-title="«Eingang» erscheint als «Offen»"
+          data-caption-copy="Für das Ticket «Anfrage klären» ist der IT-Support zuständig."
           hidden
         >
           <div class="wf-visual">
@@ -208,36 +199,32 @@
               </div>
               <div class="wf-board-heading">
                 <p class="wf-department">IT &amp; Betrieb</p>
-                <h3>Vom Eingang zur Lösung.</h3>
-                <p>Anfragen und laufende Arbeit nachvollziehbar einordnen.</p>
+                <h3>Vom Eingang bis zur Lösung</h3>
               </div>
               <div class="wf-columns" aria-label="Beispielhafter Ablauf für IT &amp; Betrieb">
                 <div class="wf-column">
-                  <h4>Eingang<span aria-hidden="true">01</span></h4>
+                  <h4>Eingang</h4>
                   <div class="wf-task is-highlighted">
                     <span class="wf-task-type">Ticket</span><strong>Anfrage klären</strong
                     ><span class="wf-task-owner">IT-Support</span
-                    ><span class="wf-task-context">Im Überblick ↗</span>
+                    ><span class="wf-task-context">Im Überblick</span>
                   </div>
                 </div>
                 <div class="wf-column">
-                  <h4>In Bearbeitung<span aria-hidden="true">01</span></h4>
+                  <h4>In Bearbeitung</h4>
                   <div class="wf-task">
                     <span class="wf-task-type">Ticket</span><strong>Wartung planen</strong
                     ><span class="wf-task-owner">IT-Support</span>
                   </div>
                 </div>
                 <div class="wf-column">
-                  <h4>Gelöst<span aria-hidden="true">01</span></h4>
+                  <h4>Gelöst</h4>
                   <div class="wf-task">
                     <span class="wf-task-type">Ticket</span><strong>Übergabe sichern</strong
                     ><span class="wf-task-owner">IT-Support</span>
                   </div>
                 </div>
               </div>
-              <p class="wf-board-footnote">
-                Die Fachsprache und der Ablauf gehören zum jeweiligen Team.
-              </p>
             </div>
             <div class="wf-bridge" aria-hidden="true">
               <svg viewBox="0 0 28 28"><path d="M3 14h21M16 6l8 8-8 8" /></svg>
@@ -280,9 +267,6 @@
                   <span class="wf-shared-status wf-status-done">Erledigt</span>
                 </li>
               </ul>
-              <p class="wf-overview-footnote">
-                Unterschiedliche Begriffe. Gemeinsam lesbare Phasen.
-              </p>
             </aside>
           </div>
         </div>
@@ -294,8 +278,8 @@
           aria-describedby="wf-caption"
           tabindex="0"
           data-workflow-panel="hr"
-          data-caption-title="Von «Bereit» zu «Erledigt»"
-          data-caption-copy="HR hat die Zugänge übergeben. Im gemeinsamen Überblick erscheint diese Aufgabe als «Erledigt»."
+          data-caption-title="«Bereit» erscheint als «Erledigt»"
+          data-caption-copy="Das HR-Team hat die Zugänge übergeben."
           hidden
         >
           <div class="wf-visual">
@@ -306,36 +290,32 @@
               </div>
               <div class="wf-board-heading">
                 <p class="wf-department">HR</p>
-                <h3>Vom Eintritt zum Start.</h3>
-                <p>Vorbereitung und Übergabe Schritt für Schritt begleiten.</p>
+                <h3>Den Eintritt vorbereiten</h3>
               </div>
               <div class="wf-columns" aria-label="Beispielhafter Ablauf für HR">
                 <div class="wf-column">
-                  <h4>Geplant<span aria-hidden="true">01</span></h4>
+                  <h4>Geplant</h4>
                   <div class="wf-task">
                     <span class="wf-task-type">Onboarding</span><strong>Eintritt abstimmen</strong
                     ><span class="wf-task-owner">HR-Team</span>
                   </div>
                 </div>
                 <div class="wf-column">
-                  <h4>Vorbereitung<span aria-hidden="true">01</span></h4>
+                  <h4>Vorbereitung</h4>
                   <div class="wf-task">
                     <span class="wf-task-type">Onboarding</span><strong>Ausrüstung planen</strong
                     ><span class="wf-task-owner">HR-Team</span>
                   </div>
                 </div>
                 <div class="wf-column">
-                  <h4>Bereit<span aria-hidden="true">01</span></h4>
+                  <h4>Bereit</h4>
                   <div class="wf-task is-highlighted">
                     <span class="wf-task-type">Onboarding</span><strong>Zugänge übergeben</strong
                     ><span class="wf-task-owner">HR-Team</span
-                    ><span class="wf-task-context">Im Überblick ↗</span>
+                    ><span class="wf-task-context">Im Überblick</span>
                   </div>
                 </div>
               </div>
-              <p class="wf-board-footnote">
-                Die Fachsprache und der Ablauf gehören zum jeweiligen Team.
-              </p>
             </div>
             <div class="wf-bridge" aria-hidden="true">
               <svg viewBox="0 0 28 28"><path d="M3 14h21M16 6l8 8-8 8" /></svg>
@@ -378,21 +358,17 @@
                   <span class="wf-shared-status wf-status-done">Erledigt</span>
                 </li>
               </ul>
-              <p class="wf-overview-footnote">
-                Unterschiedliche Begriffe. Gemeinsam lesbare Phasen.
-              </p>
             </aside>
           </div>
         </div>
       </div>
       <div class="wf-caption" id="wf-caption" aria-live="polite" aria-atomic="true">
-        <strong data-workflow-caption-title>Von «In Umsetzung» zu «In Arbeit»</strong>
+        <strong data-workflow-caption-title>«In Umsetzung» erscheint als «In Arbeit»</strong>
         <p data-workflow-caption-copy>
-          Das Produktteam arbeitet an der Story «Suche umsetzen». Andere Teams sehen den Fortschritt
-          als «In Arbeit» und wissen, wer zuständig ist.
+          Das Produktteam arbeitet an der Story «Suche umsetzen».
         </p>
       </div>
-      <p class="wf-disclaimer">Illustrative Ansicht · keine Live-Projektdaten</p>
+      <p class="wf-disclaimer">Beispieldaten</p>
     </div>
   </section>
 
@@ -481,7 +457,7 @@
               <text x="1116" y="85" class="motion-fine" text-anchor="end">Beispielansicht</text>
               <path d="M55 108h1090" stroke="#e5e9e1" />
               <text x="90" y="153" class="motion-kicker">TEAM WEBSITE</text>
-              <text x="90" y="196" class="motion-title">Vom Vorhaben zum nächsten Schritt.</text>
+              <text x="90" y="196" class="motion-title">Website-Projekt im Team</text>
               <rect x="886" y="135" width="220" height="66" rx="12" fill="#f4f6f0" />
               <text x="903" y="158" class="motion-fine">Gemeinsamer Fortschritt</text>
               <rect x="903" y="174" width="186" height="7" rx="3" fill="#dfe6d7" />
@@ -530,7 +506,7 @@
                 <text x="366" y="392" class="motion-avatar" text-anchor="middle">PT</text>
               </g>
               <text x="90" y="598" class="motion-fine">
-                Eigene Abläufe. Gemeinsame Orientierung.
+                Aufgabenstatus und Zuständigkeiten
               </text>
               <g data-motion="work-done" opacity="0">
                 <circle cx="1090" cy="594" r="13" fill="#56763f" />
@@ -549,11 +525,11 @@
           <p class="nexpt-story-product">Nexpt Work</p>
           <h3>Aufgaben und Übergaben planen</h3>
           <p>
-            Verbindet Aufgaben und Zuständigkeiten mit dem Ziel, auf das ihr hinarbeitet.
-            So bleiben Übergaben zwischen Projekten und Betrieb sichtbar.
+            Verknüpft Aufgaben mit Zielen und Zuständigkeiten. Bei einer Übergabe sieht der
+            Betrieb, welche Arbeit abgeschlossen ist und was er übernimmt.
           </p>
           <a class="nexpt-story-link" routerLink="/work/funktionen"
-            >Work entdecken <span aria-hidden="true">↗</span></a
+            >Nexpt Work ansehen</a
           >
         </div>
       </article>
@@ -586,7 +562,7 @@
               <text x="1116" y="85" class="motion-fine" text-anchor="end">Beispielansicht</text>
               <path d="M55 108h1090" stroke="#e5e9e1" />
               <text x="90" y="154" class="motion-kicker">EIN ANLIEGEN · ZWEI PERSPEKTIVEN</text>
-              <text x="90" y="196" class="motion-title">Eine Anfrage. Ein klarer Ablauf.</text>
+              <text x="90" y="196" class="motion-title">Abwesenheit beantragen und freigeben</text>
               <rect x="90" y="233" width="474" height="332" rx="14" fill="#f6f8fa" />
               <rect x="636" y="233" width="474" height="332" rx="14" fill="#f6f8fa" />
               <rect x="112" y="255" width="38" height="38" rx="19" fill="#dbe7ef" />
@@ -672,7 +648,7 @@
             Abwesenheiten und verfolgen den Stand im persönlichen Bereich.
           </p>
           <a class="nexpt-story-link" routerLink="/work/hr"
-            >HR entdecken <span aria-hidden="true">↗</span></a
+            >Nexpt HR ansehen</a
           >
         </div>
       </article>
@@ -713,12 +689,12 @@
               <text x="86" y="329" class="motion-fine">Anleitungen</text>
               <text x="86" y="372" class="motion-fine">Projektnotizen</text>
               <text x="305" y="153" class="motion-kicker">TEAMWISSEN / ÜBERGABEN</text>
-              <text x="305" y="199" class="motion-title">Vom Wissen ins Weiterarbeiten.</text>
+              <text x="305" y="199" class="motion-title">Übergabe dokumentieren</text>
               <text x="305" y="251" class="motion-doc-title">Release-Übergabe</text>
               <text x="305" y="283" class="motion-fine">Gemeinsam gepflegt · Beispiel</text>
               <path d="M305 304h480" stroke="#e5e1eb" />
               <text x="305" y="346" class="motion-task">
-                Was ist bereit für den nächsten Schritt?
+                Stand der Übergabe
               </text>
               <rect
                 x="300"
@@ -788,7 +764,7 @@
             Aufgaben, bei denen das Team sie braucht.
           </p>
           <a class="nexpt-story-link" routerLink="/work/outline"
-            >Outline entdecken <span aria-hidden="true">↗</span></a
+            >Nexpt Outline ansehen</a
           >
         </div>
       </article>
@@ -844,8 +820,7 @@
       Nexpt Work · 1 von 3
     </p>
     <p class="nexpt-story-disclaimer">
-      Illustrative Abläufe mit Beispieldaten. Zugang und aktuelle Verfügbarkeit klären wir gern im
-      Gespräch.
+      Die Ansichten zeigen Beispieldaten. Zugang und Verfügbarkeit klären wir gerne im Gespräch.
     </p>
     <p class="nexpt-story-noscript">
         Weitere Perspektiven: <a routerLink="/work/hr">Nexpt HR</a> und
@@ -856,9 +831,9 @@
   <section class="nexpt-hero" aria-labelledby="work-uomf-title">
     <h2 id="work-uomf-title">UOMF für Teams und KI-Agenten</h2>
     <p>
-      Das Unified Operating Model Framework (UOMF) verbindet Aufgaben, Rollen und Abläufe.
-      Damit können Teams Arbeitsschritte an KI-Agenten delegieren und festlegen, welche Werkzeuge
-      ein Agent nutzen darf, welche Nachweise er liefert und wann eine Person entscheidet.
+      Das Unified Operating Model Framework (UOMF) verbindet Aufgaben, Rollen und
+      Ausführungsregeln. Darin lässt sich festlegen, welche Schritte ein KI-Agent übernehmen darf,
+      welche Nachweise er festhält und wann eine Person entscheidet.
     </p>
     <div class="hero-actions">
       <a class="text-link" routerLink="/work/funktionen" fragment="agentic-ai"
@@ -870,10 +845,10 @@
   <section class="nexpt-benefits" data-nexpt-benefits aria-labelledby="nexpt-benefits-title">
     <div class="nexpt-benefit-heading">
       <div>
-        <h2 id="nexpt-benefits-title">So unterstützt Nexpt eure Teams</h2>
+        <h2 id="nexpt-benefits-title">Funktionen für eure Teams</h2>
       </div>
       <a class="nexpt-story-link" routerLink="/work/funktionen"
-        >Das Arbeitsmodell entdecken <span aria-hidden="true">↗</span></a
+        >Arbeitsmodell ansehen</a
       >
     </div>
     <div
@@ -889,8 +864,8 @@
             <path d="M5 7h13v10H9l-4 4Zm22 5h-6v8h2l4 4Z" />
             <path d="M9 11h5M9 14h3" />
           </svg>
-          <h3 id="benefit-card-sprache">Eure Sprache.<br />Euer Workflow.</h3>
-          <p>Arbeit so beschreiben, wie sie im Team verstanden wird.</p>
+          <h3 id="benefit-card-sprache">Eigene Workflows</h3>
+          <p>Bildet die Status und Übergänge eures Teams ab.</p>
           <span class="nexpt-benefit-expand" aria-hidden="true"
             ><svg viewBox="0 0 20 20">
               <path d="M5 10h10" />
@@ -901,7 +876,7 @@
             data-benefit-open="benefit-sprache"
             aria-haspopup="dialog"
             aria-controls="benefit-sprache"
-            aria-label="Mehr erfahren: Eure Sprache. Euer Workflow."
+            aria-label="Eigene Workflows ansehen"
           ></button>
         </div>
       </article>
@@ -912,8 +887,8 @@
             <circle cx="16" cy="16" r="6" />
             <path d="m16 16 9-9M20 7h5v5" />
           </svg>
-          <h3 id="benefit-card-ziele">Ein Ziel.<br />Klare nächste Schritte.</h3>
-          <p>Einzelne Aufgaben im grösseren Vorhaben einordnen.</p>
+          <h3 id="benefit-card-ziele">Ziele und Aufgaben</h3>
+          <p>Verknüpft Aufgaben mit dem Ergebnis, zu dem sie beitragen.</p>
           <span class="nexpt-benefit-expand" aria-hidden="true"
             ><svg viewBox="0 0 20 20">
               <path d="M5 10h10" />
@@ -924,7 +899,7 @@
             data-benefit-open="benefit-ziele"
             aria-haspopup="dialog"
             aria-controls="benefit-ziele"
-            aria-label="Mehr erfahren: Ein Ziel. Klare nächste Schritte."
+            aria-label="Ziele und Aufgaben ansehen"
           ></button>
         </div>
       </article>
@@ -933,8 +908,8 @@
           <svg class="nexpt-benefit-icon" viewBox="0 0 32 32" aria-hidden="true">
             <path d="M25 13a10 10 0 0 0-17-4L5 12M5 6v6h6M7 19a10 10 0 0 0 17 4l3-3M27 26v-6h-6" />
           </svg>
-          <h3 id="benefit-card-alltag">Auch der Alltag<br />gehört dazu.</h3>
-          <p>Vorhaben und laufende Arbeit im Arbeitsmodell berücksichtigen.</p>
+          <h3 id="benefit-card-alltag">Projekt und Betrieb</h3>
+          <p>Ordnet Vorhaben und laufende Arbeit im selben Modell ein.</p>
           <span class="nexpt-benefit-expand" aria-hidden="true"
             ><svg viewBox="0 0 20 20">
               <path d="M5 10h10" />
@@ -945,7 +920,7 @@
             data-benefit-open="benefit-alltag"
             aria-haspopup="dialog"
             aria-controls="benefit-alltag"
-            aria-label="Mehr erfahren: Auch der Alltag gehört dazu."
+            aria-label="Projekt und Betrieb ansehen"
           ></button>
         </div>
       </article>
@@ -956,8 +931,8 @@
               d="M16 7c-4-3-8-3-12-1v20c4-2 8-2 12 1 4-3 8-3 12-1V6c-4-2-8-2-12 1Zm0 0v20M8 11h4M8 16h4M20 11h4M20 16h4"
             />
           </svg>
-          <h3 id="benefit-card-wissen">Wissen bleibt<br />im Kontext.</h3>
-          <p>Entscheidungen, Anleitungen und Arbeit zusammen betrachten.</p>
+          <h3 id="benefit-card-wissen">Wissen am Arbeitsschritt</h3>
+          <p>Findet Entscheide und Anleitungen direkt bei der Aufgabe.</p>
           <span class="nexpt-benefit-expand" aria-hidden="true"
             ><svg viewBox="0 0 20 20">
               <path d="M5 10h10" />
@@ -968,7 +943,7 @@
             data-benefit-open="benefit-wissen"
             aria-haspopup="dialog"
             aria-controls="benefit-wissen"
-            aria-label="Mehr erfahren: Wissen bleibt im Kontext."
+            aria-label="Wissen am Arbeitsschritt ansehen"
           ></button>
         </div>
       </article>
@@ -978,8 +953,8 @@
             <circle cx="12" cy="10" r="4" />
             <path d="M4 27v-3a8 8 0 0 1 16 0v3M22 6a4 4 0 0 1 0 8M24 19a7 7 0 0 1 4 6v2" />
           </svg>
-          <h3 id="benefit-card-menschen">Menschen.<br />Und ihre Perspektive.</h3>
-          <p>HR und Mitarbeitende am gleichen Personalprozess begleiten.</p>
+          <h3 id="benefit-card-menschen">Personalvorgänge und Freigaben</h3>
+          <p>Verfolgt Anliegen aus Sicht von HR und Mitarbeitenden.</p>
           <span class="nexpt-benefit-expand" aria-hidden="true"
             ><svg viewBox="0 0 20 20">
               <path d="M5 10h10" />
@@ -990,7 +965,7 @@
             data-benefit-open="benefit-menschen"
             aria-haspopup="dialog"
             aria-controls="benefit-menschen"
-            aria-label="Mehr erfahren: Menschen. Und ihre Perspektive."
+            aria-label="Personalvorgänge und Freigaben ansehen"
           ></button>
         </div>
       </article>
@@ -1017,25 +992,23 @@
         </button>
       </form>
       <div class="nexpt-modal-content">
-        <p class="nexpt-story-kicker">Die Idee hinter Nexpt</p>
-        <h2 id="benefit-title-sprache">Eure Sprache.<br />Euer Workflow.</h2>
+        <h2 id="benefit-title-sprache">Eigene Workflows</h2>
         <div class="nexpt-modal-copy">
           <p>
-            Teams können mit Kanban, Scrum oder eigenen Abläufen arbeiten. Wenn ein Team «In
-            Umsetzung» sagt und ein anderes «In Bearbeitung», lässt sich beides als «In Arbeit»
-            im gemeinsamen Überblick anzeigen.
+            Teams können mit Kanban, Scrum oder eigenen Abläufen arbeiten. Ein Produktteam kann
+            «In Umsetzung» verwenden und der IT-Support «In Bearbeitung». Für andere Teams
+            erscheinen beide Status als «In Arbeit».
           </p>
           <a class="nexpt-story-link" routerLink="/work/funktionen"
-            >Arbeitsweisen ansehen <span aria-hidden="true">↗</span></a
+            >Arbeitsmodell ansehen</a
           >
         </div>
         <div class="nexpt-modal-example">
-          <p>So könnte es im Team aussehen.</p>
+          <p>Beispiel für zwei Teamabläufe</p>
           <div><span>Produktteam</span><strong>Story → In Umsetzung → Abgenommen</strong></div>
           <span class="nexpt-modal-connector" aria-hidden="true">↓</span>
           <div><span>IT &amp; Betrieb</span><strong>Ticket → In Bearbeitung → Gelöst</strong></div>
         </div>
-        <p class="nexpt-modal-note">Illustratives Beispiel des Nexpt-Arbeitsmodells.</p>
       </div>
     </div>
   </dialog>
@@ -1052,30 +1025,24 @@
         </button>
       </form>
       <div class="nexpt-modal-content">
-        <p class="nexpt-story-kicker">Die Idee hinter Nexpt</p>
-        <h2 id="benefit-title-ziele">Ein Ziel.<br />Klare nächste Schritte.</h2>
+        <h2 id="benefit-title-ziele">Ziele und Aufgaben</h2>
         <div class="nexpt-modal-copy">
           <p>
-            Verknüpft Vorhaben, Arbeitspakete und nächste Schritte. So bleibt sichtbar, welches
-            Ziel eine Aufgabe unterstützt und wer sie weiterführt.
+            Das UOMF verbindet Aktionen über Arbeitspakete mit den Lieferobjekten. So seht
+            ihr, welches Ergebnis eine Aufgabe vorbereitet und zu welchem Vorhaben sie gehört.
           </p>
-          <p>
-            Das UOMF ordnet Arbeit vom Ziel über Programm und Lieferobjekt bis zu
-            Arbeitspaket und Aktion.
-          </p>
-          <a class="nexpt-story-link" routerLink="/work/funktionen"
-            >Zusammenhänge entdecken <span aria-hidden="true">↗</span></a
+          <a class="nexpt-story-link" routerLink="/work/funktionen" fragment="work-hierarchy"
+            >Arbeitsebenen ansehen</a
           >
         </div>
         <div class="nexpt-modal-example">
-          <p>Vom Warum zum Was.</p>
-          <div><span>Ziel</span><strong>Ein besserer Einstieg für unsere Kunden</strong></div>
+          <p>Beispiel für Ziel und Aufgabe</p>
+          <div><span>Ziel</span><strong>Den Einstieg auf der Website vereinfachen</strong></div>
           <span class="nexpt-modal-connector" aria-hidden="true">↓</span>
           <div>
             <span>Nächster Schritt</span><strong>Die neue Navigation gemeinsam testen</strong>
           </div>
         </div>
-        <p class="nexpt-modal-note">Illustratives Beispiel des Nexpt-Arbeitsmodells.</p>
       </div>
     </div>
   </dialog>
@@ -1092,30 +1059,26 @@
         </button>
       </form>
       <div class="nexpt-modal-content">
-        <p class="nexpt-story-kicker">Die Idee hinter Nexpt</p>
-        <h2 id="benefit-title-alltag">Auch der Alltag<br />gehört dazu.</h2>
+        <h2 id="benefit-title-alltag">Projekt und Betrieb</h2>
         <div class="nexpt-modal-copy">
           <p>
-            Vom Vorhaben über die Planung bis zur laufenden Arbeit: Teams ordnen Aufgaben ihren
-            Abläufen zu und erkennen Fortschritt übergreifend.
-          </p>
-          <p>
-            Das Modell unterscheidet Veränderung, Betrieb, Wartung, Compliance und Verbesserung.
+            Das Projektteam richtet einen neuen Service ein und übergibt ihn an den Betrieb. Dort
+            bearbeitet das zuständige Team Anfragen und pflegt den Service weiter. Das UOMF
+            bildet beide Arbeitsweisen ab.
           </p>
           <a class="nexpt-story-link" routerLink="/work/funktionen" fragment="work-modes"
-            >Arbeitsmodi kennenlernen <span aria-hidden="true">↗</span></a
+            >Arbeitsmodi ansehen</a
           >
         </div>
         <div class="nexpt-modal-example">
-          <p>Arbeit hat unterschiedliche Rhythmen.</p>
+          <p>Beispiel für eine Serviceübergabe</p>
           <div><span>Vorhaben</span><strong>Einen neuen Service einführen</strong></div>
           <span class="nexpt-modal-connector" aria-hidden="true">↓</span>
           <div>
-            <span>Laufender Alltag</span
+            <span>Betrieb</span
             ><strong>Anfragen bearbeiten und den Service verbessern</strong>
           </div>
         </div>
-        <p class="nexpt-modal-note">Illustratives Beispiel des Nexpt-Arbeitsmodells.</p>
       </div>
     </div>
   </dialog>
@@ -1132,25 +1095,23 @@
         </button>
       </form>
       <div class="nexpt-modal-content">
-        <p class="nexpt-story-kicker">Die Idee hinter Nexpt</p>
-        <h2 id="benefit-title-wissen">Wissen bleibt<br />im Kontext.</h2>
+        <h2 id="benefit-title-wissen">Wissen am Arbeitsschritt</h2>
         <div class="nexpt-modal-copy">
           <p>
-            Nexpt Outline organisiert Dokumente in Sammlungen und Unterseiten. Kommentare,
-            Vorschläge und Versionen unterstützen das gemeinsame Pflegen der Inhalte.
+            Organisiert Dokumente in Sammlungen und Unterseiten. Kommentare,
+            Änderungsvorschläge und Versionen helfen euch, Anleitungen gemeinsam zu pflegen.
           </p>
-          <p>Verweise zu Nexpt Work halten Wissen und den passenden Arbeitsschritt zusammen.</p>
+          <p>Die Verknüpfung mit Nexpt Work führt vom Arbeitsschritt zum passenden Dokument.</p>
           <a class="nexpt-story-link" routerLink="/work/outline"
-            >Outline kennenlernen <span aria-hidden="true">↗</span></a
+            >Nexpt Outline ansehen</a
           >
         </div>
         <div class="nexpt-modal-example">
-          <p>Die Übergabe bleibt nachvollziehbar.</p>
-          <div><span>Dokument</span><strong>Anleitung und Entscheidung im Teamwissen</strong></div>
+          <p>Beispiel für eine Release-Übergabe</p>
+          <div><span>Dokument</span><strong>Anleitung und Freigabe im Teamwissen</strong></div>
           <span class="nexpt-modal-connector" aria-hidden="true">↓</span>
           <div><span>Verknüpfte Arbeit</span><strong>Release-Übergabe vorbereiten</strong></div>
         </div>
-        <p class="nexpt-modal-note">Illustratives Beispiel des Nexpt-Arbeitsmodells.</p>
       </div>
     </div>
   </dialog>
@@ -1167,27 +1128,24 @@
         </button>
       </form>
       <div class="nexpt-modal-content">
-        <p class="nexpt-story-kicker">Die Idee hinter Nexpt</p>
-        <h2 id="benefit-title-menschen">Menschen.<br />Und ihre Perspektive.</h2>
+        <h2 id="benefit-title-menschen">Personalvorgänge und Freigaben</h2>
         <div class="nexpt-modal-copy">
           <p>
-            Das HR-Portal bündelt Organisation, Personalvorgänge und Freigaben. Im persönlichen
-            Bereich finden Mitarbeitende ihre eigenen Themen wie Zeit, Abwesenheiten, Dokumente und
-            Anliegen.
+            HR verwaltet Organisation, Personalvorgänge und Freigaben. Mitarbeitende finden im
+            persönlichen Bereich ihre Zeiten, Abwesenheiten, Dokumente und Anliegen.
           </p>
           <a class="nexpt-story-link" routerLink="/work/hr"
-            >HR kennenlernen <span aria-hidden="true">↗</span></a
+            >Nexpt HR ansehen</a
           >
         </div>
         <div class="nexpt-modal-example">
-          <p>Zwei Perspektiven auf dasselbe Anliegen.</p>
+          <p>Beispiel für eine Abwesenheit</p>
           <div>
-            <span>Mitarbeitende</span><strong>Abwesenheit einreichen und den Stand sehen</strong>
+            <span>Mitarbeitende</span><strong>Abwesenheit beantragen und den Stand verfolgen</strong>
           </div>
           <span class="nexpt-modal-connector" aria-hidden="true">↓</span>
-          <div><span>HR</span><strong>Anfrage prüfen und Freigabe nachvollziehen</strong></div>
+          <div><span>HR</span><strong>Antrag prüfen und freigeben</strong></div>
         </div>
-        <p class="nexpt-modal-note">Illustratives Beispiel des Nexpt-Arbeitsmodells.</p>
       </div>
     </div>
   </dialog>

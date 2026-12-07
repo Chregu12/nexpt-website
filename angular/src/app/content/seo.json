@@ -1,10 +1,10 @@
 {
   "work": {
-    "title": "Nexpt Work – Projekte, Betrieb und Teams im Überblick",
+    "title": "Nexpt Work – Projekte und Betrieb gemeinsam steuern",
     "meta": [
       {
         "name": "description",
-        "content": "Nexpt Work zeigt, was in Projekten und im Betrieb ansteht, wer zuständig ist und wie Aufgaben zusammenhängen. Teams behalten ihre Begriffe und Abläufe."
+        "content": "Mit Nexpt Work plant ihr Projekte und koordiniert den laufenden Betrieb. Teams behalten ihre Abläufe und sehen Zuständigkeiten und Abhängigkeiten."
       },
       {
         "name": "robots",
@@ -24,11 +24,11 @@
       },
       {
         "property": "og:title",
-        "content": "Nexpt Work – Projekte, Betrieb und Teams im Überblick"
+        "content": "Nexpt Work – Projekte und Betrieb gemeinsam steuern"
       },
       {
         "property": "og:description",
-        "content": "Nexpt Work zeigt, was in Projekten und im Betrieb ansteht, wer zuständig ist und wie Aufgaben zusammenhängen. Teams behalten ihre Begriffe und Abläufe."
+        "content": "Mit Nexpt Work plant ihr Projekte und koordiniert den laufenden Betrieb. Teams behalten ihre Abläufe und sehen Zuständigkeiten und Abhängigkeiten."
       },
       {
         "property": "og:url",
@@ -56,11 +56,11 @@
       },
       {
         "name": "twitter:title",
-        "content": "Nexpt Work – Projekte, Betrieb und Teams im Überblick"
+        "content": "Nexpt Work – Projekte und Betrieb gemeinsam steuern"
       },
       {
         "name": "twitter:description",
-        "content": "Nexpt Work zeigt, was in Projekten und im Betrieb ansteht, wer zuständig ist und wie Aufgaben zusammenhängen. Teams behalten ihre Begriffe und Abläufe."
+        "content": "Mit Nexpt Work plant ihr Projekte und koordiniert den laufenden Betrieb. Teams behalten ihre Abläufe und sehen Zuständigkeiten und Abhängigkeiten."
       },
       {
         "name": "twitter:image",
@@ -118,8 +118,8 @@
           "@type": "WebPage",
           "@id": "https://nexpt.ch/work/#webpage",
           "url": "https://nexpt.ch/work/",
-          "name": "Nexpt Work – Projekte, Betrieb und Teams im Überblick",
-          "description": "Nexpt Work zeigt, was in Projekten und im Betrieb ansteht, wer zuständig ist und wie Aufgaben zusammenhängen. Teams behalten ihre Begriffe und Abläufe.",
+          "name": "Nexpt Work – Projekte und Betrieb gemeinsam steuern",
+          "description": "Mit Nexpt Work plant ihr Projekte und koordiniert den laufenden Betrieb. Teams behalten ihre Abläufe und sehen Zuständigkeiten und Abhängigkeiten.",
           "inLanguage": "de-CH",
           "isPartOf": {
             "@id": "https://nexpt.ch/#website"
@@ -151,7 +151,7 @@
           "@id": "https://nexpt.ch/work/#application",
           "name": "Nexpt Work",
           "url": "https://nexpt.ch/work/",
-          "description": "Nexpt Work zeigt, was in Projekten und im Betrieb ansteht, wer zuständig ist und wie Aufgaben zusammenhängen. Teams behalten ihre Begriffe und Abläufe.",
+          "description": "Mit Nexpt Work plant ihr Projekte und koordiniert den laufenden Betrieb. Teams behalten ihre Abläufe und sehen Zuständigkeiten und Abhängigkeiten.",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web",
           "publisher": {
@@ -651,11 +651,11 @@
     }
   },
   "funktionen": {
-    "title": "Arbeitsmodell für Projekte und Betrieb | Nexpt Work",
+    "title": "UOMF für Projekte, Betrieb und Agentic AI | Nexpt Work",
     "meta": [
       {
         "name": "description",
-        "content": "Das UOMF verbindet Aufgaben, Rollen und Abläufe in Projekt und Betrieb. Es beschreibt, wie Teams KI-Agenten mit klaren Aufträgen, Regeln und Freigaben einsetzen."
+        "content": "Das Unified Operating Model Framework verbindet Ziele, Aufgaben und Zuständigkeiten. Es beschreibt, wie KI-Agenten Aufträge im Arbeitsablauf ausführen."
       },
       {
         "name": "robots",
@@ -675,11 +675,11 @@
       },
       {
         "property": "og:title",
-        "content": "Arbeitsmodell für Projekte und Betrieb | Nexpt Work"
+        "content": "UOMF für Projekte, Betrieb und Agentic AI | Nexpt Work"
       },
       {
         "property": "og:description",
-        "content": "Das UOMF verbindet Aufgaben, Rollen und Abläufe in Projekt und Betrieb. Es beschreibt, wie Teams KI-Agenten mit klaren Aufträgen, Regeln und Freigaben einsetzen."
+        "content": "Das Unified Operating Model Framework verbindet Ziele, Aufgaben und Zuständigkeiten. Es beschreibt, wie KI-Agenten Aufträge im Arbeitsablauf ausführen."
       },
       {
         "property": "og:url",
@@ -707,11 +707,11 @@
       },
       {
         "name": "twitter:title",
-        "content": "Arbeitsmodell für Projekte und Betrieb | Nexpt Work"
+        "content": "UOMF für Projekte, Betrieb und Agentic AI | Nexpt Work"
       },
       {
         "name": "twitter:description",
-        "content": "Das UOMF verbindet Aufgaben, Rollen und Abläufe in Projekt und Betrieb. Es beschreibt, wie Teams KI-Agenten mit klaren Aufträgen, Regeln und Freigaben einsetzen."
+        "content": "Das Unified Operating Model Framework verbindet Ziele, Aufgaben und Zuständigkeiten. Es beschreibt, wie KI-Agenten Aufträge im Arbeitsablauf ausführen."
       },
       {
         "name": "twitter:image",
@@ -769,8 +769,8 @@
           "@type": "WebPage",
           "@id": "https://nexpt.ch/work/funktionen/#webpage",
           "url": "https://nexpt.ch/work/funktionen/",
-          "name": "Arbeitsmodell für Projekte und Betrieb | Nexpt Work",
-          "description": "Das UOMF verbindet Aufgaben, Rollen und Abläufe in Projekt und Betrieb. Es beschreibt, wie Teams KI-Agenten mit klaren Aufträgen, Regeln und Freigaben einsetzen.",
+          "name": "UOMF für Projekte, Betrieb und Agentic AI | Nexpt Work",
+          "description": "Das Unified Operating Model Framework verbindet Ziele, Aufgaben und Zuständigkeiten. Es beschreibt, wie KI-Agenten Aufträge im Arbeitsablauf ausführen.",
           "inLanguage": "de-CH",
           "isPartOf": {
             "@id": "https://nexpt.ch/#website"
