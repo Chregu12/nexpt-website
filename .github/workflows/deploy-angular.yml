@@ -6,6 +6,8 @@ on:
       - 'angular/**'
       - 'themes/nexpt-work/assets/**'
       - 'UOMF/**'
+      - 'scripts/build-angular-discovery.py'
+      - 'scripts/build-uomf-playbook.py'
       - 'deploy/nexpt-angular-release.sh'
       - '.github/workflows/deploy-angular.yml'
   workflow_dispatch:

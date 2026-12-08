@@ -71,6 +71,11 @@
                 "glob": "altcha.min.js",
                 "input": "theme-assets",
                 "output": "assets"
+              },
+              {
+                "glob": "search-index.json",
+                "input": "src/app/content",
+                "output": "/"
               }
             ],
             "styles": [

@@ -1,16 +1,22 @@
 <main class="guide" id="main">
   <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
-    <a routerLink="/work">Nexpt Work</a><span aria-hidden="true">/</span
-    ><span aria-current="page">AI UOM Framework</span>
+    <a routerLink="/home">Nexpt Work</a><span aria-hidden="true">/</span
+    ><span aria-current="page">UOMF-Architektur und Praxis</span>
   </nav>
   <app-guide-cover (preview)="gallery.open($event, 'titel')" />
 
   <div class="reading-layout" id="leitfaden">
     <nav class="contents" aria-label="Kapitel im Playbook">
       <strong>In diesem Playbook</strong>
-      <a class="text-link" routerLink="/work/arbeitsweise" fragment="architektur">UOMF-Architektur</a>
-      <a class="text-link" routerLink="/work/arbeitsweise" fragment="arbeitsmodi">Projektarbeit und Betrieb</a>
-      <a class="text-link" routerLink="/work/arbeitsweise" fragment="ausfuehrung">Arbeitsmuster und Profile</a>
+      <a class="text-link" routerLink="/work/arbeitsweise" fragment="architektur"
+        >UOMF-Architektur</a
+      >
+      <a class="text-link" routerLink="/work/arbeitsweise" fragment="arbeitsmodi"
+        >Projektarbeit und Betrieb</a
+      >
+      <a class="text-link" routerLink="/work/arbeitsweise" fragment="ausfuehrung"
+        >Arbeitsmuster und Profile</a
+      >
       <ol>
         @for (chapter of book.chapters; track chapter.id) {
           <li>
@@ -29,15 +35,16 @@
     <article class="reading">
       <div class="opening">
         <h2>{{ book.openingTitle }}</h2>
-        <p>
-          Das <strong>Unified Operating Model Framework (UOMF)</strong> {{ book.modelText }}
-        </p>
+        <p>Das <strong>Unified Operating Model Framework (UOMF)</strong> {{ book.modelText }}</p>
         <h3>{{ book.methodTitle }}</h3>
         <p>{{ book.intro }}</p>
       </div>
       <section class="architecture" id="architektur" aria-label="Architektur des UOMF">
         <figure class="diagram">
-          <app-diagram-player diagram="architektur" (preview)="gallery.open($event.event, $event.id, $event.step)" />
+          <app-diagram-player
+            diagram="architektur"
+            (preview)="gallery.open($event.event, $event.id, $event.step)"
+          />
           <figcaption>
             {{ book.captions.architektur }}
             <small>Abbildung 1 · Business Case NEXPT, Version 4.0.</small>
@@ -45,9 +52,13 @@
         </figure>
         <details class="architecture-text">
           <summary>
-            <svg class="text-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8m-8 3h8m-8 3h5"/></svg>
+            <svg class="text-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5h14v14H5zM8 9h8m-8 3h8m-8 3h5" />
+            </svg>
             Architektur als Text lesen
-            <span class="chevron" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></span>
+            <span class="chevron" aria-hidden="true"
+              ><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" /></svg
+            ></span>
           </summary>
           <ol>
             <li><strong>Vocabulary Layer</strong> · Begriffe, Sprache, Oberfläche (pro Branche)</li>
@@ -55,13 +66,39 @@
             <li>
               <strong>Drei Dimensionen (Kern)</strong>
               <table aria-label="Entitäten der drei Dimensionen">
-                <thead><tr><th scope="col">Work<span class="dimension-question"> — Was?</span></th><th scope="col">Organization<span class="dimension-question"> — Wer?</span></th><th scope="col">Process<span class="dimension-question"> — Wie?</span></th></tr></thead>
+                <thead>
+                  <tr>
+                    <th scope="col">Work<span class="dimension-question"> — Was?</span></th>
+                    <th scope="col">Organization<span class="dimension-question"> — Wer?</span></th>
+                    <th scope="col">Process<span class="dimension-question"> — Wie?</span></th>
+                  </tr>
+                </thead>
                 <tbody>
-                  <tr><td>goal</td><td>OrgUnit</td><td>Process</td></tr>
-                  <tr><td>program</td><td>Role</td><td>ProcessStep</td></tr>
-                  <tr><td>deliverable</td><td>Actor</td><td>Workflow</td></tr>
-                  <tr><td>work_<wbr />package</td><td>Assignment</td><td>Stage</td></tr>
-                  <tr><td>action</td><td>—</td><td>Policy</td></tr>
+                  <tr>
+                    <td>goal</td>
+                    <td>OrgUnit</td>
+                    <td>Process</td>
+                  </tr>
+                  <tr>
+                    <td>program</td>
+                    <td>Role</td>
+                    <td>ProcessStep</td>
+                  </tr>
+                  <tr>
+                    <td>deliverable</td>
+                    <td>Actor</td>
+                    <td>Workflow</td>
+                  </tr>
+                  <tr>
+                    <td>work_<wbr />package</td>
+                    <td>Assignment</td>
+                    <td>Stage</td>
+                  </tr>
+                  <tr>
+                    <td>action</td>
+                    <td>—</td>
+                    <td>Policy</td>
+                  </tr>
                 </tbody>
               </table>
             </li>
@@ -69,24 +106,72 @@
             <li><strong>Data Layer</strong> · Datenbank mit flexiblen Attributen</li>
           </ol>
         </details>
+        <table aria-label="Die vier Dimensionen des UOMF">
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col">Funktion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Work · Was?</th>
+              <td>Ziele, Programme, Lieferobjekte, Arbeitspakete und Aktionen verbinden.</td>
+            </tr>
+            <tr>
+              <th scope="row">Organisation · Wer?</th>
+              <td>
+                Organisationseinheiten, Rollen, beteiligte Personen oder Systeme und Zuständigkeiten
+                abbilden.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Prozess · Wie?</th>
+              <td>Arbeitsschritte, Workflow-Status und Prozessregeln beschreiben.</td>
+            </tr>
+            <tr>
+              <th scope="row">Operating · Unter welchen Bedingungen?</th>
+              <td>
+                Auslöser, Fristen, Nachweise und Eskalationen für den konkreten Ablauf festlegen.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Der gemeinsame Kern enthält die stabilen Entitäten und Beziehungen. Domänenvorlagen
+          beschreiben Felder, Mappings und Workflows für fachliche Kontexte. Die Sprachebene stellt
+          die Begriffe des jeweiligen Teams dar. Die Datenebene hält die Informationen und
+          ergänzenden Attribute bereit.
+        </p>
       </section>
       <section class="chapter" id="arbeitsmodi" aria-labelledby="arbeitsmodi-titel">
         <h2 id="arbeitsmodi-titel">{{ book.workModes.title }}</h2>
         <dl class="modes">
-          <div><dt>Projektarbeit</dt><dd>{{ book.workModes.project }}</dd></div>
-          <div><dt>Laufender Betrieb</dt><dd>{{ book.workModes.operations }}</dd></div>
+          <div>
+            <dt>Projektarbeit</dt>
+            <dd>{{ book.workModes.project }}</dd>
+          </div>
+          <div>
+            <dt>Laufender Betrieb</dt>
+            <dd>{{ book.workModes.operations }}</dd>
+          </div>
         </dl>
         <p>{{ book.workModes.handover }}</p>
       </section>
       <figure class="diagram" id="kreislauf">
-        <app-diagram-player diagram="kreislauf" (preview)="gallery.open($event.event, $event.id, $event.step)" />
+        <app-diagram-player
+          diagram="kreislauf"
+          (preview)="gallery.open($event.event, $event.id, $event.step)"
+        />
         <figcaption>{{ book.captions.kreislauf }}</figcaption>
       </figure>
       <section class="chapter" id="ausfuehrung" aria-labelledby="ausfuehrung-titel">
         <h2 id="ausfuehrung-titel">{{ book.execution.title }}</h2>
         <p>{{ book.execution.intro }}</p>
         <h3>{{ book.execution.patternTitle }}</h3>
-        <p><strong>{{ book.execution.pattern }}</strong></p>
+        <p>
+          <strong>{{ book.execution.pattern }}</strong>
+        </p>
         <p>{{ book.execution.example }}</p>
         <h3>{{ book.execution.controlTitle }}</h3>
         <p>{{ book.execution.control }}</p>
@@ -105,14 +190,23 @@
               @for (row of book.execution.rows; track row.label) {
                 <tr>
                   <th scope="row">{{ row.label }}</th>
-                  <td><b aria-hidden="true">{{ book.execution.software }}</b>{{ row.software }}</td>
-                  <td><b aria-hidden="true">{{ book.execution.trust }}</b>{{ row.trust }}</td>
+                  <td>
+                    <b aria-hidden="true">{{ book.execution.software }}</b
+                    >{{ row.software }}
+                  </td>
+                  <td>
+                    <b aria-hidden="true">{{ book.execution.trust }}</b
+                    >{{ row.trust }}
+                  </td>
                 </tr>
               }
             </tbody>
           </table>
         </div>
         <p class="source">{{ book.execution.source }}</p>
+        <a class="text-link" routerLink="/work/funktionen" fragment="agentic-ai"
+          >Agentic AI im UOMF <span aria-hidden="true">↗</span></a
+        >
       </section>
       <section class="overview" aria-labelledby="vergleich">
         <h2 id="vergleich">Sechs Phasen im Vergleich</h2>
@@ -182,7 +276,10 @@
       }
       <section class="chapter worksheet" id="beispieleintrag">
         <figure class="diagram">
-          <app-diagram-player diagram="entscheid" (preview)="gallery.open($event.event, $event.id, $event.step)" />
+          <app-diagram-player
+            diagram="entscheid"
+            (preview)="gallery.open($event.event, $event.id, $event.step)"
+          />
           <figcaption>{{ book.captions.entscheid }}</figcaption>
         </figure>
         <h3>{{ book.example.title }}</h3>
@@ -197,7 +294,10 @@
         <h3>Der Architekturentscheid</h3>
         <p>{{ book.pilot.decision }}</p>
         <figure class="diagram" id="fachsprache">
-          <app-diagram-player diagram="fachsprache" (preview)="gallery.open($event.event, $event.id, $event.step)" />
+          <app-diagram-player
+            diagram="fachsprache"
+            (preview)="gallery.open($event.event, $event.id, $event.step)"
+          />
           <figcaption>{{ book.captions.fachsprache }}</figcaption>
         </figure>
         <p>{{ book.pilot.application }}</p>
@@ -221,15 +321,24 @@
       <section class="chapter further">
         <h2>Fachliche Grundlagen</h2>
         <p>
-          Das Nexpt-Manuskript <cite>Unified Operating Model Framework (UOMF) — Platform-Oriented
-          Revision</cite> beschreibt die Beziehungen zwischen Arbeit, Rollen und Abläufen. Der
-          FHNW-Bericht dokumentiert, wie Erfahrungen aus dem Pilot in das Modell eingeflossen sind.
-          Für den Vergleich mit der Softwareentwicklung erläutert IBM den Entwicklungszyklus.
-          Anthropic zeigt, wie Teams KI in diesen Phasen einsetzen können.
+          Das Nexpt-Manuskript
+          <cite>Unified Operating Model Framework (UOMF) — Platform-Oriented Revision</cite>
+          beschreibt die Beziehungen zwischen Arbeit, Rollen und Abläufen. Der FHNW-Bericht
+          dokumentiert, wie Erfahrungen aus dem Pilot in das Modell eingeflossen sind. Für den
+          Vergleich mit der Softwareentwicklung erläutert IBM den Entwicklungszyklus. Anthropic
+          zeigt, wie Teams KI in diesen Phasen einsetzen können.
         </p>
         <ul>
-          <li><a href="https://www.hermes.admin.ch/de/projektmanagement/phasen.html">HERMES – Phasen im Projektmanagement</a></li>
-          <li><a href="https://scrumguides.org/scrum-guide.html" hreflang="en">Der Scrum Guide (Englisch)</a></li>
+          <li>
+            <a href="https://www.hermes.admin.ch/de/projektmanagement/phasen.html"
+              >HERMES – Phasen im Projektmanagement</a
+            >
+          </li>
+          <li>
+            <a href="https://scrumguides.org/scrum-guide.html" hreflang="en"
+              >Der Scrum Guide (Englisch)</a
+            >
+          </li>
           <li>
             <a href="https://www.ibm.com/de-de/think/topics/sdlc"
               >IBM Think – Software Development Lifecycle</a

@@ -23,10 +23,32 @@
       ></em>
     </h1>
     <p>
-      Plant Projekte und koordiniert laufende Aufgaben in Nexpt Work. Ihr seht, wer zuständig
-      ist, wie weit die Arbeit fortgeschritten ist und welche Aufgaben voneinander abhängen. Jedes Team
+      Plant Projekte und koordiniert laufende Aufgaben in Nexpt Work. Ihr seht, wer zuständig ist,
+      wie weit die Arbeit fortgeschritten ist und welche Aufgaben voneinander abhängen. Jedes Team
       behält seine Begriffe und Abläufe.
     </p>
+    <nav class="suite-link-grid home-entries" aria-label="Die vier Hauptbereiche">
+      <a routerLink="/home"
+        >Work<span
+          >Projekte planen, den laufenden Betrieb koordinieren und Zuständigkeiten klären.</span
+        ><b aria-hidden="true">↗</b></a
+      ><a routerLink="/work/hr"
+        >HR<span
+          >Personalprozesse, Abwesenheiten und Freigaben im HR-Portal und Self-Service
+          bearbeiten.</span
+        ><b aria-hidden="true">↗</b></a
+      ><a routerLink="/work/outline"
+        >Outline<span
+          >Anleitungen, Entscheide und Teamwissen gemeinsam pflegen und mit Aufgaben
+          verknüpfen.</span
+        ><b aria-hidden="true">↗</b></a
+      ><a routerLink="/work/integration"
+        >Suite<span
+          >Seht, wie HR, Work, Outline und OpenDirectory Personalprozesse, Aufgaben, Wissen und
+          Zugänge verbinden.</span
+        ><b aria-hidden="true">↗</b></a
+      >
+    </nav>
     <div class="hero-actions">
       <a class="button" [routerLink]="[]" fragment="nexpt-workflow"
         >Beispiele ansehen <span aria-hidden="true">↓</span></a
@@ -45,8 +67,8 @@
     <div class="wf-section-heading">
       <h2 id="wf-showcase-title">Teamabläufe im Vergleich</h2>
       <p>
-        Das Produktteam bearbeitet Stories, die IT löst Tickets und HR koordiniert Eintritte.
-        Die gemeinsame Übersicht zeigt, welche Aufgaben offen, in Arbeit oder erledigt sind.
+        Das Produktteam bearbeitet Stories, die IT löst Tickets und HR koordiniert Eintritte. Die
+        gemeinsame Übersicht zeigt, welche Aufgaben offen, in Arbeit oder erledigt sind.
       </p>
     </div>
     <div class="wf-stage">
@@ -364,9 +386,7 @@
       </div>
       <div class="wf-caption" id="wf-caption" aria-live="polite" aria-atomic="true">
         <strong data-workflow-caption-title>«In Umsetzung» erscheint als «In Arbeit»</strong>
-        <p data-workflow-caption-copy>
-          Das Produktteam arbeitet an der Story «Suche umsetzen».
-        </p>
+        <p data-workflow-caption-copy>Das Produktteam arbeitet an der Story «Suche umsetzen».</p>
       </div>
       <p class="wf-disclaimer">Beispieldaten</p>
     </div>
@@ -382,9 +402,12 @@
       <p class="nexpt-story-kicker">Die Nexpt Suite</p>
       <h2 id="showcase-title">Arbeit, Personal und Wissen</h2>
       <p>
-        Nexpt Work verbindet Aufgaben mit Personalprozessen aus Nexpt HR und Dokumenten aus
-        Nexpt Outline.
+        In der Nexpt Suite verbindet Work Aufgaben mit Personalprozessen aus Nexpt HR und Dokumenten
+        aus Nexpt Outline. OpenDirectory ergänzt die Suite um Identitäts- und Zugangsverwaltung.
       </p>
+      <a class="text-link" routerLink="/work/integration"
+        >Nexpt Suite und Integration ansehen <span aria-hidden="true">↗</span></a
+      >
     </div>
 
     <div
@@ -505,9 +528,7 @@
                 <rect x="351" y="371" width="31" height="30" rx="15" fill="#fff" />
                 <text x="366" y="392" class="motion-avatar" text-anchor="middle">PT</text>
               </g>
-              <text x="90" y="598" class="motion-fine">
-                Aufgabenstatus und Zuständigkeiten
-              </text>
+              <text x="90" y="598" class="motion-fine">Aufgabenstatus und Zuständigkeiten</text>
               <g data-motion="work-done" opacity="0">
                 <circle cx="1090" cy="594" r="13" fill="#56763f" />
                 <path
@@ -525,12 +546,10 @@
           <p class="nexpt-story-product">Nexpt Work</p>
           <h3>Aufgaben und Übergaben planen</h3>
           <p>
-            Verknüpft Aufgaben mit Zielen und Zuständigkeiten. Bei einer Übergabe sieht der
-            Betrieb, welche Arbeit abgeschlossen ist und was er übernimmt.
+            Verknüpft Aufgaben mit Zielen und Zuständigkeiten. Bei einer Übergabe sieht der Betrieb,
+            welche Arbeit abgeschlossen ist und was er übernimmt.
           </p>
-          <a class="nexpt-story-link" routerLink="/work/funktionen"
-            >Nexpt Work ansehen</a
-          >
+          <a class="nexpt-story-link" routerLink="/work/funktionen">Nexpt Work ansehen</a>
         </div>
       </article>
       <article
@@ -647,9 +666,7 @@
             HR bearbeitet Personalvorgänge und Freigaben. Mitarbeitende beantragen zum Beispiel
             Abwesenheiten und verfolgen den Stand im persönlichen Bereich.
           </p>
-          <a class="nexpt-story-link" routerLink="/work/hr"
-            >Nexpt HR ansehen</a
-          >
+          <a class="nexpt-story-link" routerLink="/work/hr">Nexpt HR ansehen</a>
         </div>
       </article>
       <article
@@ -693,9 +710,7 @@
               <text x="305" y="251" class="motion-doc-title">Release-Übergabe</text>
               <text x="305" y="283" class="motion-fine">Gemeinsam gepflegt · Beispiel</text>
               <path d="M305 304h480" stroke="#e5e1eb" />
-              <text x="305" y="346" class="motion-task">
-                Stand der Übergabe
-              </text>
+              <text x="305" y="346" class="motion-task">Stand der Übergabe</text>
               <rect
                 x="300"
                 y="368"
@@ -763,9 +778,7 @@
             Pflegt Anleitungen und Entscheide gemeinsam in Dokumenten. Verknüpft sie mit den
             Aufgaben, bei denen das Team sie braucht.
           </p>
-          <a class="nexpt-story-link" routerLink="/work/outline"
-            >Nexpt Outline ansehen</a
-          >
+          <a class="nexpt-story-link" routerLink="/work/outline">Nexpt Outline ansehen</a>
         </div>
       </article>
     </div>
@@ -823,17 +836,17 @@
       Die Ansichten zeigen Beispieldaten. Zugang und Verfügbarkeit klären wir gerne im Gespräch.
     </p>
     <p class="nexpt-story-noscript">
-        Weitere Perspektiven: <a routerLink="/work/hr">Nexpt HR</a> und
-        <a routerLink="/work/outline">Nexpt Outline</a>.
-      </p>
+      Weitere Perspektiven: <a routerLink="/work/hr">Nexpt HR</a> und
+      <a routerLink="/work/outline">Nexpt Outline</a>.
+    </p>
   </section>
 
   <section class="nexpt-hero" aria-labelledby="work-uomf-title">
     <h2 id="work-uomf-title">UOMF für Teams und KI-Agenten</h2>
     <p>
-      Das Unified Operating Model Framework (UOMF) verbindet Aufgaben, Rollen und
-      Ausführungsregeln. Darin lässt sich festlegen, welche Schritte ein KI-Agent übernehmen darf,
-      welche Nachweise er festhält und wann eine Person entscheidet.
+      Das Unified Operating Model Framework (UOMF) verbindet Aufgaben, Rollen und Ausführungsregeln.
+      Darin lässt sich festlegen, welche Schritte ein KI-Agent übernehmen darf, welche Nachweise er
+      festhält und wann eine Person entscheidet.
     </p>
     <div class="hero-actions">
       <a class="text-link" routerLink="/work/funktionen" fragment="agentic-ai"
@@ -847,9 +860,7 @@
       <div>
         <h2 id="nexpt-benefits-title">Funktionen für eure Teams</h2>
       </div>
-      <a class="nexpt-story-link" routerLink="/work/funktionen"
-        >Arbeitsmodell ansehen</a
-      >
+      <a class="nexpt-story-link" routerLink="/work/funktionen">Arbeitsmodell ansehen</a>
     </div>
     <div
       class="nexpt-benefit-track"
@@ -995,13 +1006,11 @@
         <h2 id="benefit-title-sprache">Eigene Workflows</h2>
         <div class="nexpt-modal-copy">
           <p>
-            Teams können mit Kanban, Scrum oder eigenen Abläufen arbeiten. Ein Produktteam kann
-            «In Umsetzung» verwenden und der IT-Support «In Bearbeitung». Für andere Teams
-            erscheinen beide Status als «In Arbeit».
+            Teams können mit Kanban, Scrum oder eigenen Abläufen arbeiten. Ein Produktteam kann «In
+            Umsetzung» verwenden und der IT-Support «In Bearbeitung». Für andere Teams erscheinen
+            beide Status als «In Arbeit».
           </p>
-          <a class="nexpt-story-link" routerLink="/work/funktionen"
-            >Arbeitsmodell ansehen</a
-          >
+          <a class="nexpt-story-link" routerLink="/work/funktionen">Arbeitsmodell ansehen</a>
         </div>
         <div class="nexpt-modal-example">
           <p>Beispiel für zwei Teamabläufe</p>
@@ -1028,8 +1037,8 @@
         <h2 id="benefit-title-ziele">Ziele und Aufgaben</h2>
         <div class="nexpt-modal-copy">
           <p>
-            Das UOMF verbindet Aktionen über Arbeitspakete mit den Lieferobjekten. So seht
-            ihr, welches Ergebnis eine Aufgabe vorbereitet und zu welchem Vorhaben sie gehört.
+            Das UOMF verbindet Aktionen über Arbeitspakete mit den Lieferobjekten. So seht ihr,
+            welches Ergebnis eine Aufgabe vorbereitet und zu welchem Vorhaben sie gehört.
           </p>
           <a class="nexpt-story-link" routerLink="/work/funktionen" fragment="work-hierarchy"
             >Arbeitsebenen ansehen</a
@@ -1063,8 +1072,8 @@
         <div class="nexpt-modal-copy">
           <p>
             Das Projektteam richtet einen neuen Service ein und übergibt ihn an den Betrieb. Dort
-            bearbeitet das zuständige Team Anfragen und pflegt den Service weiter. Das UOMF
-            bildet beide Arbeitsweisen ab.
+            bearbeitet das zuständige Team Anfragen und pflegt den Service weiter. Das UOMF bildet
+            beide Arbeitsweisen ab.
           </p>
           <a class="nexpt-story-link" routerLink="/work/funktionen" fragment="work-modes"
             >Arbeitsmodi ansehen</a
@@ -1075,8 +1084,7 @@
           <div><span>Vorhaben</span><strong>Einen neuen Service einführen</strong></div>
           <span class="nexpt-modal-connector" aria-hidden="true">↓</span>
           <div>
-            <span>Betrieb</span
-            ><strong>Anfragen bearbeiten und den Service verbessern</strong>
+            <span>Betrieb</span><strong>Anfragen bearbeiten und den Service verbessern</strong>
           </div>
         </div>
       </div>
@@ -1098,13 +1106,11 @@
         <h2 id="benefit-title-wissen">Wissen am Arbeitsschritt</h2>
         <div class="nexpt-modal-copy">
           <p>
-            Organisiert Dokumente in Sammlungen und Unterseiten. Kommentare,
-            Änderungsvorschläge und Versionen helfen euch, Anleitungen gemeinsam zu pflegen.
+            Organisiert Dokumente in Sammlungen und Unterseiten. Kommentare, Änderungsvorschläge und
+            Versionen helfen euch, Anleitungen gemeinsam zu pflegen.
           </p>
           <p>Die Verknüpfung mit Nexpt Work führt vom Arbeitsschritt zum passenden Dokument.</p>
-          <a class="nexpt-story-link" routerLink="/work/outline"
-            >Nexpt Outline ansehen</a
-          >
+          <a class="nexpt-story-link" routerLink="/work/outline">Nexpt Outline ansehen</a>
         </div>
         <div class="nexpt-modal-example">
           <p>Beispiel für eine Release-Übergabe</p>
@@ -1134,14 +1140,13 @@
             HR verwaltet Organisation, Personalvorgänge und Freigaben. Mitarbeitende finden im
             persönlichen Bereich ihre Zeiten, Abwesenheiten, Dokumente und Anliegen.
           </p>
-          <a class="nexpt-story-link" routerLink="/work/hr"
-            >Nexpt HR ansehen</a
-          >
+          <a class="nexpt-story-link" routerLink="/work/hr">Nexpt HR ansehen</a>
         </div>
         <div class="nexpt-modal-example">
           <p>Beispiel für eine Abwesenheit</p>
           <div>
-            <span>Mitarbeitende</span><strong>Abwesenheit beantragen und den Stand verfolgen</strong>
+            <span>Mitarbeitende</span
+            ><strong>Abwesenheit beantragen und den Stand verfolgen</strong>
           </div>
           <span class="nexpt-modal-connector" aria-hidden="true">↓</span>
           <div><span>HR</span><strong>Antrag prüfen und freigeben</strong></div>

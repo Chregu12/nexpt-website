@@ -106,9 +106,11 @@ function connectContactForm(form: HTMLFormElement, signal: AbortSignal) {
         count();
       } catch (error) {
         if (signal.aborted) return;
-        feedback.textContent =
-          (error instanceof Error && error.message) ||
-          'Der Versand konnte nicht bestätigt werden. Deine Eingaben bleiben erhalten.';
+        const reason =
+          error instanceof Error && error.message
+            ? error.message
+            : 'Der Versand konnte nicht bestätigt werden.';
+        feedback.textContent = reason + ' Deine Eingaben bleiben erhalten.';
         feedback.dataset['state'] = 'error';
       } finally {
         if (!signal.aborted) {

@@ -1,14 +1,17 @@
 <main class="subpage use-cases-page" id="main">
   <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
-    <a routerLink="/work">Nexpt</a><span aria-hidden="true">/</span
+    <a routerLink="/home">Nexpt</a><span aria-hidden="true">/</span
     ><span aria-current="page">Einsatzbereiche</span>
   </nav>
   <section class="subpage-hero scene">
     <div class="eyebrow">Nexpt · für Teams und Fachbereiche</div>
-    <h1>Arbeit ist vielfältig.<br /><em>Der Überblick bleibt.</em></h1>
+    <h1>
+      Nexpt im Alltag<br />
+      <em>verschiedener Teams</em>
+    </h1>
     <p class="subpage-lead">
-      Kampagnen, Produktentwicklung, Service, Personalprozesse und Wissen folgen eigenen Rhythmen.
-      Nexpt hilft, die passende Arbeitsweise abzubilden und den Zusammenhang sichtbar zu halten.
+      Nexpt bildet Aufgaben und Abläufe so ab, wie sie in den Teams verwendet werden. Die folgenden
+      Beispiele zeigen, welche Arbeit ihr im gemeinsamen Arbeitsmodell organisieren könnt.
     </p>
     <div class="hero-actions">
       <a class="button" routerLink="/work/funktionen"
@@ -19,79 +22,118 @@
   </section>
 
   <section class="use-case-grid" aria-label="Beispiele für Arbeitsbereiche">
-    <article class="use-case-card scene">
+    <article class="use-case-card scene" id="marketing">
       <div class="eyebrow">01 / Marketing und Kommunikation</div>
-      <h2>Von der Idee zur Kampagne.</h2>
+      <h2>Marketing · Kampagnen planen</h2>
       <p>
-        Ziele, Verantwortliche, Freigaben und nächste Schritte so ordnen, dass alle Beteiligten
-        wissen, woran es liegt.
+        Eine Kampagne verbindet Ziele, Inhalte, Zuständigkeiten und Freigaben. Das Marketingteam
+        sieht, welche Entwürfe noch offen sind, was abgenommen wurde und wann die Veröffentlichung
+        ansteht.
       </p>
-      <a routerLink="/work/funktionen">Nexpt Work ansehen <span aria-hidden="true">↗</span></a>
-    </article>
-    <article class="use-case-card scene">
-      <div class="eyebrow">02 / Produkt und Entwicklung</div>
-      <h2>Vom Ziel bis zur Lieferung.</h2>
       <p>
-        Roadmap, Planung, Teamarbeit und Release im Zusammenhang betrachten, damit Abhängigkeiten
-        früher sichtbar werden.
+        Verbindet Roadmap, Epics, Features und Aufgaben. Das Team erkennt Abhängigkeiten, plant die
+        Arbeit für einen Sprint und hält den Stand von Prüfung und Auslieferung am Vorhaben fest.
       </p>
-      <a routerLink="/work">Nexpt Work ansehen <span aria-hidden="true">↗</span></a>
-    </article>
-    <article class="use-case-card scene">
-      <div class="eyebrow">03 / IT und laufender Betrieb</div>
-      <h2>Auch der Alltag zählt.</h2>
-      <p>
-        Wiederkehrende Arbeit, Serviceanfragen, Wartung und Übergaben in den Arbeitsfluss aufnehmen.
-      </p>
-      <a routerLink="/work/funktionen"
-        >Das Arbeitsmodell ansehen <span aria-hidden="true">↗</span></a
+      <a class="text-link" routerLink="/work/funktionen" fragment="work-hierarchy"
+        >Aufgaben und Abhängigkeiten im Arbeitsmodell <span aria-hidden="true">↗</span></a
       >
     </article>
-    <article class="use-case-card scene">
+    <article class="use-case-card scene" id="produktentwicklung">
+      <div class="eyebrow">02 / Produkt und Entwicklung</div>
+      <h2>Produkt und Entwicklung · Vom Ziel bis zum Release</h2>
+      <p>
+        Ordnet Serviceanfragen, Wartung und Übergaben ein. Die IT sieht, welche Tickets offen sind,
+        wer sie bearbeitet und wann ein Fall an den Bereitschaftsdienst oder ein anderes Team geht.
+      </p>
+      <p>
+        Koordiniert Eintritte, Änderungen, Abwesenheiten und Freigaben. Mitarbeitende sehen den
+        Stand im persönlichen Bereich. HR und Führungskräfte bearbeiten die Aufgaben, die ihrer
+        Rolle zugewiesen sind.
+      </p>
+      <a class="text-link" routerLink="/work/entwicklung" fragment="entwicklung-beispiel"
+        >Softwareentwicklung mit Auftrag und Abnahme <span aria-hidden="true">↗</span></a
+      >
+    </article>
+    <article class="use-case-card scene" id="service">
+      <div class="eyebrow">03 / IT und laufender Betrieb</div>
+      <h2>IT und Service · Laufende Arbeit koordinieren</h2>
+      <p>
+        Pflegt Richtlinien, Anleitungen und Entscheide in Nexpt Outline. Verknüpft sie mit den
+        Aufgaben, in denen das Team sie braucht.
+      </p>
+      <p>
+        <strong>Beispiel</strong> · Eine Störung wird aufgenommen, geprüft und nach bestätigter
+        Behebung abgeschlossen.
+      </p>
+      <a class="text-link" routerLink="/work/funktionen" fragment="work-modes"
+        >Arbeitsmodi für Betrieb und Wartung <span aria-hidden="true">↗</span></a
+      >
+    </article>
+    <article class="use-case-card scene" id="personalprozesse">
       <div class="eyebrow">04 / HR</div>
-      <h2>Menschen und Prozesse begleiten.</h2>
+      <h2>HR · Personalvorgänge begleiten</h2>
       <p>
         Personalvorgänge, Zeit, Abwesenheiten und Mitarbeitenden-Self-Service in einem
         verständlichen HR-Alltag verbinden.
       </p>
-      <a routerLink="/work/hr">Nexpt HR entdecken <span aria-hidden="true">↗</span></a>
+      <p>
+        <strong>Beispiel</strong> · Ein bestätigter Eintritt löst bei eingerichteter Übergabe
+        Aufgaben für Arbeitsplatz und IT-Zugänge aus.
+      </p>
+      <a class="text-link" routerLink="/work/hr" fragment="hr-portale"
+        >Nexpt HR und Self-Service ansehen <span aria-hidden="true">↗</span></a
+      >
     </article>
-    <article class="use-case-card scene">
+    <article class="use-case-card scene" id="teamwissen">
       <div class="eyebrow">05 / Wissen und Dokumentation</div>
-      <h2>Das Richtige wiederfinden.</h2>
+      <h2>Teamwissen · Anleitungen und Entscheide wiederfinden</h2>
       <p>
         Entscheidungen, Richtlinien, Anleitungen und Projektwissen strukturieren und mit der Arbeit
         verknüpfen.
       </p>
-      <a routerLink="/work/outline">Nexpt Outline entdecken <span aria-hidden="true">↗</span></a>
+      <p>
+        <strong>Beispiel</strong> · Im Work-Ticket zur Release-Übergabe führt ein Link direkt zur
+        aktuellen Anleitung in Outline.
+      </p>
+      <a class="text-link" routerLink="/work/outline" fragment="outline-views"
+        >Ansichten und Sammlungen in Nexpt Outline <span aria-hidden="true">↗</span></a
+      >
     </article>
   </section>
 
   <section class="subpage-section scene">
-    <h2>Viele Arbeitsweisen.<br />Eine verständliche Sicht.</h2>
+    <h2>
+      Einen eigenen<br />
+      Ablauf besprechen
+    </h2>
     <div>
       <p>
-        Eine Abteilung soll nicht dieselben Status und Fachbegriffe nutzen wie jede andere. Im
-        Nexpt-Arbeitsmodell lassen sich teambezogene Abläufe auf gemeinsame Phasen beziehen, damit
-        Ziele, Zuständigkeit und Fortschritt im grösseren Zusammenhang verständlich bleiben.
+        Bringt eine Kampagne, einen Servicefall oder einen Personalvorgang mit. Wir zeigen euch
+        anhand der beteiligten Rollen, welche Schritte und Übergaben Nexpt dafür abbilden kann.
       </p>
       <div class="use-case-tags">
         <span>eigene Begriffe</span><span>passende Workflows</span><span>gemeinsame Ziele</span
         ><span>sichtbarer Fortschritt</span>
       </div>
     </div>
+    <a class="text-link" routerLink="/work/kontakt"
+      >Euren Ablauf besprechen <span aria-hidden="true">↗</span></a
+    >
   </section>
 
   <section class="suite-callout scene">
-    <div class="eyebrow">Eine Suite · drei Perspektiven</div>
+    <div class="eyebrow">Nexpt Suite · Vier Bausteine</div>
     <h2>Arbeit ordnen.<br />Menschen stärken. Wissen teilen.</h2>
     <div class="suite-link-grid">
-      <a routerLink="/work"
+      <a routerLink="/home"
         >Nexpt Work <span>Projekt, Betrieb und Verbesserung</span><b aria-hidden="true">↗</b></a
       ><a routerLink="/work/hr"
         >Nexpt HR <span>Menschen und Personalprozesse</span><b aria-hidden="true">↗</b></a
       ><a routerLink="/work/outline"
         >Nexpt Outline <span>Wissen und Dokumentation</span><b aria-hidden="true">↗</b></a
+      >
+      <a class="text-link" routerLink="/work/integration" fragment="identitaet"
+        >OpenDirectory und Nexpt Suite <span aria-hidden="true">↗</span></a
       >
     </div>
   </section>

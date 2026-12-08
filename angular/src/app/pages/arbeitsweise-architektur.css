@@ -3,6 +3,11 @@
   border: 1px solid var(--rule);
   border-radius: 12px;
 }
+#architektur > table {
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  margin-bottom: 24px;
+}
 .architecture-text summary {
   display: flex;
   align-items: center;

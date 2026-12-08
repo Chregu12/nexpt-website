@@ -1,15 +1,16 @@
 <main class="subpage product-page product-hr hr-marketing" id="main">
   <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
-    <a routerLink="/work">Nexpt</a><span aria-hidden="true">/</span
+    <a routerLink="/home">Nexpt</a><span aria-hidden="true">/</span
     ><span aria-current="page">Nexpt HR</span>
   </nav>
   <section class="hr-hero" aria-labelledby="hr-title">
     <div>
       <div class="eyebrow">Nexpt HR · Für Menschen und ihren Arbeitsalltag</div>
       <h1 id="hr-title">
-        HR, das den Alltag<br /><em
+        Personalprozesse und<br />
+        <em
           ><span class="pencil-word"
-            >leichter<svg
+            >Mitarbeitenden-Self-Service<svg
               class="pencil-art underline"
               viewBox="0 0 440 46"
               preserveAspectRatio="none"
@@ -26,22 +27,20 @@
                 class="pencil-stroke"
                 pathLength="1"
                 d="M27 34 C125 25 204 31 288 25 S364 27 415 22"
-              />
-            </svg>
-          </span>
-          macht.</em
-        >
+              /></svg></span
+        ></em>
       </h1>
       <p class="subpage-lead">
-        Nexpt HR ist die HR-Software der Nexpt Suite für Personalprozesse und
-        Mitarbeitenden-Self-Service. Ferien beantragen, Eintritte vorbereiten, Mitarbeitende
-        entwickeln: mit einem Arbeitsplatz für HR und einem persönlichen Bereich für Mitarbeitende.
+        Nexpt HR ist die HR-Software der Nexpt Suite. HR koordiniert Personalvorgänge und
+        Zuständigkeiten. Mitarbeitende beantragen Ferien, erfassen Arbeitszeit und verfolgen ihre
+        Anliegen im persönlichen Bereich. Führungskräfte begleiten die für ihr Team vorgesehenen
+        Freigaben.
       </p>
       <div class="hero-actions">
-        <a class="button" routerLink="/work/kontakt"
-          >Euren HR-Alltag besprechen <span aria-hidden="true">↗</span></a
-        ><a class="text-link" [routerLink]="[]" fragment="hr-bereiche"
-          >Möglichkeiten entdecken <span aria-hidden="true">↓</span></a
+        <a class="button" routerLink="/work/hr" fragment="hr-bereiche"
+          >Funktionen für Personalprozesse ansehen <span aria-hidden="true">↗</span></a
+        ><a class="text-link" routerLink="/work/kontakt"
+          >Einen HR-Ablauf besprechen <span aria-hidden="true">↗</span></a
         >
       </div>
     </div>
@@ -58,10 +57,19 @@
       </svg>
 
       <p class="eyebrow">Gemeinsam am selben Prozess</p>
-      <h2 id="hr-perspectives-title">Drei Perspektiven.<br />Ein klarer Ablauf.</h2>
+      <h2 id="hr-perspectives-title">
+        Rollen im<br />
+        <em>Personalprozess</em>
+      </h2>
       <div>
         <span class="hr-role-symbol" aria-hidden="true">HR</span>
-        <p><strong>HR</strong><span>Vorgänge koordinieren und nächste Schritte klären.</span></p>
+        <p>
+          <strong>HR</strong
+          ><span
+            >Führt Personen, Anstellungen und Organisation. Koordiniert Vorgänge und klärt, wer als
+            Nächstes übernimmt.</span
+          >
+        </p>
       </div>
       <div>
         <span class="hr-role-symbol" aria-hidden="true"
@@ -71,7 +79,10 @@
         ></span>
         <p>
           <strong>Führungskräfte</strong
-          ><span>Freigaben begleiten und das eigene Team im Blick behalten.</span>
+          ><span
+            >Sehen die für ihr Team relevanten Vorgänge und bearbeiten zugewiesene Aufgaben und
+            Freigaben.</span
+          >
         </p>
       </div>
       <div>
@@ -82,7 +93,10 @@
         ></span>
         <p>
           <strong>Mitarbeitende</strong
-          ><span>Eigene Anliegen erledigen und ihren Bearbeitungsstand sehen.</span>
+          ><span
+            >Verwalten ihre eigenen Angaben, stellen Anträge und sehen deren
+            Bearbeitungsstand.</span
+          >
         </p>
       </div>
     </aside>
@@ -119,7 +133,8 @@
     <div class="hr-section-heading">
       <p class="eyebrow">Ein Login · zwei Portale</p>
       <h2 id="hr-portale-title">
-        Für HR ein Arbeitsplatz.<br /><em>Für Mitarbeitende ihr Bereich.</em>
+        HR-Portal und<br />
+        <em>persönlicher Bereich</em>
       </h2>
       <p>
         Jede Rolle braucht die passende Sicht. HR organisiert die Personalprozesse. Mitarbeitende
@@ -131,8 +146,10 @@
         <p class="hr-card-label">HR-Portal</p>
         <h3>Aus einzelnen Vorgängen<br />wird ein Überblick.</h3>
         <p>
-          Welche Eintritte stehen an? Wo wartet eine Freigabe? Was braucht das Team als Nächstes?
-          Der HR-Arbeitsplatz bündelt die Themen, die weitergeführt werden müssen.
+          Im HR-Portal seht ihr bevorstehende Eintritte, offene Freigaben und Aufgaben für die
+          beteiligten Rollen. Dort ordnet ihr Personen, Anstellungen, Positionen und
+          Organisationseinheiten ein. Ihr könnt Anträge, Aufgaben und Freigaben bearbeiten sowie
+          Entwicklung und Auswertungen zusammen betrachten.
         </p>
         <ul>
           <li>Personen, Anstellungen und Organisation einordnen</li>
@@ -146,8 +163,9 @@
         <p class="hr-card-label">Mein Bereich</p>
         <h3>Persönliche Anliegen.<br />Ein verständlicher Weg.</h3>
         <p>
-          Eine neue Adresse, die nächsten Ferien oder ein Stundenzettel: Mitarbeitende finden ihre
-          Themen an einem Ort und sehen, wie es mit ihrem Anliegen weitergeht.
+          Mitarbeitende aktualisieren Profil- und Kontaktangaben, beantragen Abwesenheiten und
+          erfassen Arbeitszeit. Sie finden dort auch freigegebene Dokumente, Spesen, Schulungen und
+          zugeteilte Ausrüstung.
         </p>
         <ul>
           <li>Profil und Kontaktangaben pflegen</li>
@@ -163,7 +181,10 @@
   <section class="hr-section hr-journey" aria-labelledby="hr-journey-title">
     <div class="hr-section-heading">
       <p class="eyebrow">Die ganze Zusammenarbeit im Blick</p>
-      <h2 id="hr-journey-title">Vom ersten Kontakt<br /><em>bis zur guten Übergabe.</em></h2>
+      <h2 id="hr-journey-title">
+        Personalvorgänge entlang<br />
+        <em>der Zusammenarbeit</em>
+      </h2>
       <p>
         Personalprozesse beginnen vor dem ersten Arbeitstag und gehen über die tägliche
         Administration hinaus. Nexpt HR ordnet die Schritte entlang der Zusammenarbeit.
@@ -172,34 +193,34 @@
     <ol class="hr-journey-grid">
       <li>
         <span aria-hidden="true">01 / Gewinnen</span>
-        <h3>Passende Menschen finden.</h3>
+        <h3>Recruiting</h3>
         <p>
-          Stellen, Bewerbungen und Interviews im Recruiting zusammenführen. Eine Einstellung bildet
-          den Übergang in den Eintrittsprozess.
+          Ordnet Stellen und Bewerbungen, bereitet Interviews vor und übergebt die nötigen
+          Informationen in den Eintrittsprozess.
         </p>
       </li>
       <li>
         <span aria-hidden="true">02 / Ankommen</span>
-        <h3>Den Einstieg vorbereiten.</h3>
+        <h3>Eintritt</h3>
         <p>
-          Preboarding und Onboarding mit Aufgaben, Zuständigkeiten und Terminen strukturieren. HR,
-          Führungskraft und IT wirken am gleichen Einstieg mit.
+          Stimmt Aufgaben, Fristen und Zuständigkeiten für Preboarding und Onboarding ab. HR,
+          Führungskräfte und IT bearbeiten ihren Teil des Einstiegs.
         </p>
       </li>
       <li>
         <span aria-hidden="true">03 / Entwickeln</span>
-        <h3>Perspektiven weiterbringen.</h3>
+        <h3>Entwicklung</h3>
         <p>
-          Gespräche, Ziele, Kompetenzen und Weiterbildung miteinander verbinden. Entwicklung wird
-          als nächster Schritt besprechbar.
+          Verbindet Gespräche, Ziele, Kompetenzen und Weiterbildung. Haltet fest, welche Massnahmen
+          vereinbart wurden und wer sie weiterführt.
         </p>
       </li>
       <li>
         <span aria-hidden="true">04 / Übergeben</span>
-        <h3>Veränderungen begleiten.</h3>
+        <h3>Wechsel und Austritt</h3>
         <p>
-          Abteilungswechsel und Austritte nachvollziehbar einordnen. Aufgaben, Ausrüstung und
-          Übergaben bleiben Teil eines geordneten Ablaufs.
+          Erfasst interne Wechsel und Austritte mit den betroffenen Aufgaben, Rückgaben und
+          Übergaben. Klärt, welche Rolle die weiteren Schritte übernimmt.
         </p>
       </li>
     </ol>
@@ -226,7 +247,8 @@
     <div class="hr-section-heading">
       <p class="eyebrow">Die Themen von Nexpt HR</p>
       <h2 id="hr-bereiche-title">
-        Was euren HR-Alltag bewegt.<br /><em>Im Zusammenhang gedacht.</em>
+        Funktionen für<br />
+        <em>Personalprozesse</em>
       </h2>
       <p>
         Ein gemeinsamer Einstieg für die Fragen, die Mitarbeitende, Führungskräfte und HR täglich
@@ -235,66 +257,59 @@
     </div>
     <div class="hr-capabilities">
       <article>
-        <h3>Personal &amp; Organisation</h3>
+        <h3>Personal und Organisation</h3>
         <p>
-          Personen, Anstellungen, Positionen und Organisationseinheiten verbinden. Zuständigkeit und
-          Zuordnung verständlich einordnen.
+          Verbindet Personen, Anstellungen, Positionen und Organisationseinheiten. Ordnet
+          Zuständigkeiten den passenden Rollen zu.
         </p>
         <span>Personalstamm · Anstellungen · Organigramm</span>
       </article>
       <article>
-        <h3>Zeit &amp; Abwesenheiten</h3>
+        <h3>Zeit und Abwesenheiten</h3>
         <p>
-          Arbeitszeit erfassen, Stundenzettel einreichen und Abwesenheiten beantragen. Freigaben und
-          Bearbeitungsstand nachvollziehen.
+          Erfasst Arbeitszeit, reicht Stundenzettel ein und beantragt Abwesenheiten. Der
+          Bearbeitungsstand bleibt beim Anliegen sichtbar.
         </p>
         <span>Zeiterfassung · Ferien · Genehmigungen</span>
       </article>
       <article>
-        <h3>Eintritt &amp; Austritt</h3>
+        <h3>Eintritt und Austritt</h3>
         <p>
-          Preboarding, Onboarding und Offboarding mit Aufgaben und Vorlagen begleiten. Beteiligte
-          Abteilungen am Ablauf einbinden.
+          Nutzt Aufgaben und Prozessvorlagen für den Einstieg, die Übergabe und das Offboarding.
         </p>
         <span>Aufgaben · Termine · Übergaben</span>
       </article>
       <article>
         <h3>Recruiting</h3>
         <p>
-          Stellen und Bewerbungen ordnen, Interviews vorbereiten und den Weg von der Bewerbung zum
-          Eintritt begleiten.
+          Ordnet Stellen, Bewerbungen und Interviews. Führt bestätigte Einstellungen in den
+          Eintrittsprozess weiter.
         </p>
         <span>Stellen · Kandidaturen · Interviews</span>
       </article>
       <article>
-        <h3>Ziele &amp; Entwicklung</h3>
-        <p>
-          Gespräche, Kompetenzen und Entwicklungspläne zusammen betrachten. Weiterbildung mit dem
-          nächsten Entwicklungsschritt verbinden.
-        </p>
+        <h3>Ziele und Entwicklung</h3>
+        <p>Verbindet Gespräche, Kompetenzen, Entwicklungspläne und Weiterbildungen.</p>
         <span>Feedback · Kompetenzen · Weiterbildung</span>
       </article>
       <article>
-        <h3>Dossier &amp; Dokumente</h3>
+        <h3>Dossier und Dokumente</h3>
         <p>
-          Personalunterlagen im passenden Zusammenhang ablegen. Mitarbeitenden ihre freigegebenen
-          Dokumente im persönlichen Bereich zugänglich machen.
+          Ordnet Personalunterlagen ein und stellt Mitarbeitenden ihre freigegebenen Dokumente
+          bereit.
         </p>
         <span>Personaldossier · Dokumente · Berechtigungen</span>
       </article>
       <article>
-        <h3>Spesen &amp; Freigaben</h3>
-        <p>
-          Spesen mit Belegen einreichen und die Bearbeitung verfolgen. Prüfung und Freigabe als
-          nachvollziehbare Schritte führen.
-        </p>
+        <h3>Spesen und Freigaben</h3>
+        <p>Reicht Spesen mit Belegen ein. Die zuständige Rolle prüft und bestätigt den Antrag.</p>
         <span>Belege · Anträge · Freigabestand</span>
       </article>
       <article>
         <h3>Dienstplanung</h3>
         <p>
-          Schichten und Einsätze übersichtlich zusammenstellen. Die eigene Planung und Anfragen zum
-          Schichttausch im Blick behalten.
+          Plant Schichten und Einsätze. Mitarbeitende sehen ihre Einteilung und Anfragen zum
+          Schichttausch.
         </p>
         <span>Dienstplan · Schichten · Schichttausch</span>
       </article>
@@ -324,6 +339,11 @@
         </li>
       </ol>
     </div>
+    <ol class="hr-request-steps">
+      <li>Mitarbeitende stellen den Ferienantrag in ihrem persönlichen Bereich.</li>
+      <li>Die zuständige Rolle prüft den Antrag und trifft den Entscheid.</li>
+      <li>Der Bearbeitungsstand und der Entscheid erscheinen beim persönlichen Anliegen.</li>
+    </ol>
     <figure data-product-motion>
       <div
         class="nexpt-motion motion-hr"
@@ -437,9 +457,9 @@
       <p class="eyebrow">Teil des Nexpt-Arbeitsinstruments</p>
       <h2 id="hr-work-title">Personalprozesse treffen<br /><em>auf die Arbeit im Team.</em></h2>
       <p>
-        Ein Eintritt bringt Aufgaben für andere Abteilungen mit. Abwesenheiten beeinflussen die
-        Planung. Zeit gehört zu konkreter Arbeit. Nexpt ist darauf ausgelegt, diese Zusammenhänge
-        zwischen HR und Work sichtbar zu machen.
+        Ein Eintritt bringt Aufgaben für weitere Abteilungen mit. Nach Einrichtung der Übergabe kann
+        Nexpt HR IT-Aufgaben an Nexpt Work übergeben. Das zuständige Team verfolgt dort die Arbeit
+        mit Terminen und Verantwortlichen.
       </p>
     </div>
     <div class="hr-connections">
@@ -447,8 +467,8 @@
       ><span>Abwesenheit <b aria-hidden="true">→</b> Teamplanung</span
       ><span>Zeiteintrag <b aria-hidden="true">→</b> Arbeitselement</span>
     </div>
-    <a class="text-link" routerLink="/work/funktionen"
-      >Das gemeinsame Arbeitsmodell entdecken <span aria-hidden="true">↗</span></a
+    <a class="text-link" routerLink="/work/funktionen" fragment="work-onboarding"
+      >IT-Aufgaben beim Onboarding <span aria-hidden="true">↗</span></a
     >
   </section>
 
@@ -464,9 +484,8 @@
         </svg>
       </summary>
       <p>
-        Wir starten mit einem konkreten Ablauf aus eurem Unternehmen – etwa einem Eintritt oder
-        einem Ferienantrag. Gemeinsam schauen wir auf die beteiligten Rollen, Freigaben und den
-        aktuellen Funktionsumfang. <a routerLink="/work/kontakt">Ein Gespräch vereinbaren ↗</a>
+        Bringt einen Ablauf mit, beispielsweise einen Eintritt oder einen Ferienantrag. Wir
+        betrachten gemeinsam die Rollen, Freigaben und Funktionen, die ihr dafür braucht.
       </p>
     </details>
     <details>
@@ -476,9 +495,8 @@
         </svg>
       </summary>
       <p>
-        Vorlagen und Zuständigkeiten sollen zu eurem Unternehmen passen. Für Ein- und Austritte sind
-        Aufgaben und Prozessvorlagen im Produkt vorgesehen. Welche Schritte und Freigaben ihr
-        abbilden könnt, prüfen wir anhand eures konkreten Ablaufs.
+        Für Eintritte und Austritte sind Aufgaben und Prozessvorlagen vorgesehen. Welche Schritte
+        und Freigaben eure Organisation abbilden kann, klären wir anhand eures Ablaufs.
       </p>
     </details>
     <details>
@@ -488,14 +506,16 @@
         </svg>
       </summary>
       <p>
-        Nexpt HR stellt die Personalprozesse in den Mittelpunkt. Die Lohnabrechnung bleibt in eurer
-        dafür vorgesehenen Lösung. Welche Daten übergeben werden können und wie die Systeme
-        zusammenarbeiten, prüfen wir mit euch anhand der benötigten Schnittstellen.
+        Die Lohnabrechnung erfolgt in eurer dafür eingesetzten Lösung. Welche Daten zwischen den
+        Systemen übergeben werden können, hängt von den eingerichteten Schnittstellen ab.
       </p>
     </details>
   </section>
   <p class="availability-note">
-    Die gezeigten Ansichten und Abläufe sind illustrative Produktvorschauen. Welche Funktionen und
-    Anbindungen für euren Einsatz bereitstehen, klären wir im persönlichen Gespräch.
+    Die Ansichten zeigen Beispieldaten. Funktionsumfang und Anbindungen klären wir gerne im
+    Gespräch.
   </p>
+  <a class="text-link" routerLink="/work/kontakt"
+    >Nexpt HR besprechen <span aria-hidden="true">↗</span></a
+  >
 </main>

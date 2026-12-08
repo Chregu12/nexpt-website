@@ -12,7 +12,7 @@ export class EntwicklungPage {
   private readonly location = inject(PlatformLocation);
 
   protected fragment(id: string): string {
-    return `${this.location.pathname}${this.location.search}#entwicklung-${id}`;
+    return `${this.location.pathname.replace(/\/?$/, "/")}${this.location.search}#entwicklung-${id}`;
   }
 
   protected readonly phases = [

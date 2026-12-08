@@ -50,10 +50,25 @@ mkdir -- "$site_dir"
 tar -xzf "$archive" -C "$site_dir" --no-same-owner --no-same-permissions
 
 public_files=(
-  work/index.html
+  home/index.html
   work/funktionen/index.html
+  work/hr/index.html
+  work/outline/index.html
+  work/integration/index.html
+  work/einsatzbereiche/index.html
+  work/faq/index.html
+  work/wer-wir-sind/index.html
+  work/kontakt/index.html
+  work/kontakt/danke/index.html
   work/arbeitsweise/index.html
+  work/entwicklung/index.html
   playbook/uomf-playbook.pdf
+  llms.txt
+  llms-full.txt
+  sitemap-pages.xml
+  sitemap.xml
+  search-index.json
+  knowledge-base.json
 )
 for path in "${public_files[@]}"; do
   [[ -s "$site_dir/$path" ]] || fail "Release file missing: $path"
@@ -80,7 +95,9 @@ ln -s -- "$release_dir" "$stage_dir/next"
 mv -Tf -- "$stage_dir/next" "$current_link"
 
 for path in "${public_files[@]}" "${entry_scripts[@]##*/}" "${entry_styles[@]##*/}"; do
-  url="${site_url%/}/${path%index.html}?deploy=$release_id"
+  url_path=${path%index.html}
+  if [[ "$path" == home/index.html ]]; then url_path=home; fi
+  url="${site_url%/}/$url_path?deploy=$release_id"
   curl --fail --silent --show-error --compressed --max-time 10 --retry 2 \
     --header 'Cache-Control: no-cache' --output "$stage_dir/public-response" "$url"
   cmp -s -- "$release_dir/$path" "$stage_dir/public-response" || fail "Live content differs: $url"

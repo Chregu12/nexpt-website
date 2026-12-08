@@ -1,15 +1,16 @@
 <main class="subpage integration-page" id="main">
   <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
-    <a routerLink="/work">Nexpt</a><span aria-hidden="true">/</span
-    ><span aria-current="page">Integration</span>
+    <a routerLink="/home">Nexpt</a><span aria-hidden="true">/</span
+    ><span aria-current="page">Suite</span>
   </nav>
   <section class="subpage-hero integration-hero" aria-labelledby="integration-title">
-    <p class="eyebrow">Volle Integration · End-to-End-Prozess</p>
+    <p class="eyebrow">Nexpt Suite · Personal, Arbeit, Wissen und Identität</p>
     <h1 id="integration-title">
-      Ein Personalprozess.<br /><em
-        >Alles greift
+      Nexpt Suite für Personal,<br />
+      <em
+        >Arbeit, Wissen und
         <span class="pencil-word"
-          >ineinander.<svg
+          >Identität<svg
             class="pencil-art underline"
             viewBox="0 0 440 46"
             preserveAspectRatio="none"
@@ -26,20 +27,37 @@
               class="pencil-stroke"
               pathLength="1"
               d="M27 34 C125 25 204 31 288 25 S364 27 415 22"
-            />
-          </svg> </span
+            /></svg></span
       ></em>
     </h1>
     <p class="subpage-lead">
-      Ein Eintritt beginnt in HR. Daraus entstehen ein Zugang, Aufgaben für das Team und Wissen für
-      den ersten Tag. Nexpt ist darauf ausgelegt, diesen Weg mit OpenDirectory oder Microsoft Entra
-      ID, Work und Outline durchgängig zu verbinden.
+      Die Nexpt Suite umfasst Nexpt HR, Nexpt Work, Nexpt Outline und OpenDirectory. HR führt die
+      Personalprozesse, Work koordiniert Aufgaben und Outline stellt Teamwissen bereit.
+      OpenDirectory verwaltet Identitäten, Konten und Gruppen.
     </p>
     <div class="hero-actions">
-      <a class="button" [routerLink]="[]" fragment="end-to-end"
-        >Das Zusammenspiel entdecken <span aria-hidden="true">↓</span></a
+      <a class="button" routerLink="/work/integration" fragment="end-to-end"
+        >Zusammenspiel der Systeme ansehen <span aria-hidden="true">↗</span></a
       ><a class="text-link" routerLink="/work/kontakt"
-        >Euren Prozess besprechen <span aria-hidden="true">↗</span></a
+        >Eine Anbindung besprechen <span aria-hidden="true">↗</span></a
+      >
+    </div>
+    <h2>Personalprozesse, Zugänge und Aufgaben verbinden</h2>
+    <p class="section-lead">
+      Ein Eintritt beginnt in HR. Für den Einstieg braucht es ein Konto, Aufgaben für das zuständige
+      Team und Zugang zu den passenden Anleitungen. Nexpt beschreibt diesen Ablauf vom
+      Personalvorgang bis zu den freigegebenen Anwendungen. Welche Schritte automatisch erfolgen,
+      hängt von der eingerichteten Anbindung ab.
+    </p>
+    <div class="lifecycle-provider-links">
+      <a class="text-link" routerLink="/home"
+        >Nexpt Work ansehen <span aria-hidden="true">↗</span></a
+      ><a class="text-link" routerLink="/work/hr"
+        >Nexpt HR ansehen <span aria-hidden="true">↗</span></a
+      ><a class="text-link" routerLink="/work/outline"
+        >Nexpt Outline ansehen <span aria-hidden="true">↗</span></a
+      ><a class="text-link" routerLink="/work/integration" fragment="identitaet"
+        >OpenDirectory ansehen <span aria-hidden="true">↗</span></a
       >
     </div>
   </section>
@@ -59,7 +77,10 @@
   >
     <div class="hr-section-heading">
       <p class="eyebrow">Das Zusammenspiel im Überblick</p>
-      <h2 id="integration-flow-title">Vier Bausteine.<br /><em>Ein gemeinsamer Weg.</em></h2>
+      <h2 id="integration-flow-title">
+        So arbeiten die<br />
+        <em>Systeme zusammen</em>
+      </h2>
       <p>
         HR gibt den Personalprozess vor. Das gewählte Verzeichnis und Nexpt Single Sign-On verbinden
         ihn mit dem Zugang. Work und Outline begleiten die Arbeit und das Wissen im Team.
@@ -71,8 +92,8 @@
         <a class="lifecycle-card lifecycle-hr" routerLink="/work/hr" fragment="hr-portale"
           ><h3>Nexpt HR</h3>
           <p>
-            Person, Anstellung und Eintrittsdatum vorbereiten. Zuständigkeiten und nächste Schritte
-            klären.
+            Führt Person, Anstellung, Organisationseinheit und Wirksamkeitsdatum. Die zuständigen
+            Rollen bestätigen den Personalvorgang.
           </p>
           <span>Zum HR-Arbeitsplatz <b aria-hidden="true">↗</b></span></a
         >
@@ -82,8 +103,8 @@
         <a class="lifecycle-card lifecycle-directory" [routerLink]="[]" fragment="identitaet"
           ><h3>OpenDirectory<span>oder Microsoft Entra ID</span></h3>
           <p>
-            Konto, Gruppen und Anmeldung über den gewählten Verzeichnisweg einordnen. Freigegebene
-            Nexpt-Anwendungen über Single Sign-On erreichen.
+            Verwaltet Identitäten, Konten und Gruppen. Nexpt Single Sign-On führt bei eingerichteter
+            Anbindung zu den freigegebenen Anwendungen.
           </p>
           <span>Den Zugangsweg verstehen <b aria-hidden="true">↓</b></span></a
         >
@@ -95,33 +116,44 @@
           routerLink="/work/funktionen"
           fragment="work-onboarding"
           ><h3>Nexpt Work</h3>
-          <p>IT-Aufgaben, Verantwortliche und Termine im Team weiterführen.</p>
+          <p>
+            Führt Aufgaben für IT und weitere Teams mit Terminen, Zuständigkeiten und Status weiter.
+          </p>
           <span>Aufgaben verbinden <b aria-hidden="true">↗</b></span></a
         ><a
           class="lifecycle-card lifecycle-outline"
           routerLink="/work/outline"
           fragment="outline-onboarding"
           ><h3>Nexpt Outline</h3>
-          <p>Einarbeitung, Anleitungen und Übergabewissen gemeinsam pflegen.</p>
+          <p>Stellt freigegebene Anleitungen, Dokumente und Einarbeitungswissen bereit.</p>
           <span>Wissen bereitstellen <b aria-hidden="true">↗</b></span></a
         >
       </li>
     </ol>
     <p class="lifecycle-note">
-      Work und Outline sind parallele Anwendungen. IT-Aufgaben können zusätzlich direkt von HR an
-      Work übergeben werden; sie nehmen nicht den Weg über das Verzeichnis.
+      Die eingerichtete Aufgabenübergabe verbindet Nexpt HR direkt mit Nexpt Work. Ein
+      Work-Arbeitselement kann auf ein passendes Dokument in Outline verweisen. Die zuständigen
+      Rollen führen den Status ihrer jeweiligen Vorgänge und bestätigen deren Abschluss. Wenn ihr
+      bereits Microsoft Entra ID nutzt, lässt es sich nach Einrichtung als alternatives Verzeichnis
+      anbinden. Work und Outline sind parallele Anwendungen; die Identitäts- und Aufgabenübergaben
+      hängen von der Einrichtung ab.
     </p>
     <div class="lifecycle-identity" id="identitaet">
       <div>
         <p class="eyebrow">Ein Zugang · passende Freigaben</p>
-        <h3>Die Identität folgt<br />dem Personalprozess.</h3>
+        <h3>
+          OpenDirectory, Anmeldung<br />
+          und Berechtigungen
+        </h3>
       </div>
       <div>
         <p>
-          HR führt Person und Anstellung. Das angebundene Verzeichnis übernimmt Identität und
-          Anmeldung. Nexpt Single Sign-On führt zu den freigegebenen Anwendungen. Welche Aufgaben
-          oder Dokumente jemand sehen darf, bestimmen zusätzlich die Rechte in Work und Outline. Die
-          direkte Übergabe von IT-Aufgaben aus HR an Work wird ergänzend eingerichtet.
+          OpenDirectory ist der Verzeichnisdienst der Nexpt Suite. HR führt die Personalangaben. Das
+          konfigurierte Verzeichnis verwaltet die daraus abgeleiteten Identitäten, Konten und
+          Gruppen. Die Anmeldung führt über Nexpt Single Sign-On zu den freigegebenen Anwendungen.
+          Rollen in Work und Freigaben in Outline bestimmen, welche Aufgaben, Sammlungen oder
+          Dokumente die Person sieht. Wenn Microsoft Entra ID als alternatives Verzeichnis
+          angebunden ist, übernimmt Entra ID die dort eingerichteten Identitätsaufgaben.
         </p>
         <div class="lifecycle-provider-links">
           <a class="text-link" href="https://github.com/Chregu12/OpenDirectory"
@@ -139,49 +171,51 @@
   <section class="integration-process" id="eintritt" aria-labelledby="eintritt-title">
     <div class="integration-process-heading">
       <p class="eyebrow">01 / Eintritt · Joiner</p>
-      <h2 id="eintritt-title">Bereit, bevor<br /><em>der erste Tag beginnt.</em></h2>
+      <h2 id="eintritt-title">Eintritt · Joiner</h2>
       <p>
-        Ein neuer Mensch kommt ins Unternehmen. HR, IT und das Team stimmen ihren Teil des Einstiegs
-        aufeinander ab.
+        Ein neuer Mitarbeitender startet im Unternehmen. HR, IT und das Team koordinieren ihre
+        Schritte über das vereinbarte Eintrittsdatum.
       </p>
       <a class="text-link" routerLink="/work/hr"
         >Mit Nexpt HR beginnen <span aria-hidden="true">↗</span></a
+      >
+      <a class="text-link" routerLink="/work/funktionen" fragment="work-onboarding"
+        >IT-Aufgaben beim Onboarding <span aria-hidden="true">↗</span></a
+      ><a class="text-link" routerLink="/work/outline" fragment="outline-onboarding"
+        >Wissen für den ersten Arbeitstag <span aria-hidden="true">↗</span></a
       >
     </div>
     <ol class="integration-steps">
       <li>
         <span class="integration-owner">HR</span>
-        <h3>Den Eintritt vorbereiten.</h3>
+        <h3>Eintritt in HR vorbereiten</h3>
         <p>
-          Person, Anstellung, Team und Startdatum erfassen. Die zuständigen Rollen prüfen und
-          genehmigen den Eintritt. Diese Angaben sind der Ausgangspunkt für die weiteren Schritte.
+          Erfasst Person, Anstellung, Team und Startdatum. Die zuständigen Rollen prüfen den Vorgang
+          und bestätigen die Angaben für die nächsten Schritte.
         </p>
       </li>
       <li>
         <span class="integration-owner">Verzeichnis &amp; Single Sign-On</span>
-        <h3>Den passenden Zugang einrichten.</h3>
+        <h3>Zugang einrichten</h3>
         <p>
-          Über die eingerichtete Anbindung werden Konto und Gruppen im gewählten Verzeichnis
-          vorbereitet. Nexpt Single Sign-On führt zu den freigegebenen Anwendungen. Rollen und
-          zusätzliche Freigaben legen den Zugriff innerhalb der Anwendungen fest.
+          Über die konfigurierte Anbindung werden Konto und Gruppen im gewählten Verzeichnis
+          vorbereitet. Prüft die vorgesehenen Anwendungen und Fachrollen vor dem Start.
         </p>
       </li>
       <li>
         <span class="integration-owner">Nexpt Work</span>
-        <h3>Den Arbeitsplatz startklar machen.</h3>
+        <h3>IT-Aufgaben an Work übergeben</h3>
         <p>
-          Die konfigurierte HR-Übergabe bringt IT-Aufgaben zu Work: etwa Ausrüstung bereitstellen
-          oder einen Arbeitsplatz vorbereiten. Das zuständige Team führt diese Aufgaben mit
-          Verantwortlichen und Terminen weiter.
+          Die eingerichtete Übergabe kann Aufgaben für Arbeitsplatz, Ausrüstung und IT-Zugänge in
+          Work anlegen. Das zuständige Team verfolgt Termine und Verantwortlichkeiten.
         </p>
       </li>
       <li>
         <span class="integration-owner">Nexpt Outline</span>
-        <h3>Wissen für den Einstieg bereitstellen.</h3>
+        <h3>Wissen in Outline bereitstellen</h3>
         <p>
-          Teamhandbuch, Anleitungen und Einarbeitungswissen in passenden Sammlungen pflegen.
-          Aufgaben in Work können auf diese Inhalte verweisen. Das Team prüft Zugang und Freigaben
-          vor dem Arbeitsstart.
+          Verknüpft Aufgaben mit Teamhandbuch, Anleitungen und Einarbeitungswissen. Prüft die
+          Freigaben der benötigten Sammlungen und Dokumente.
         </p>
       </li>
     </ol>
@@ -190,44 +224,43 @@
   <section class="integration-process" id="wechsel" aria-labelledby="wechsel-title">
     <div class="integration-process-heading">
       <p class="eyebrow">02 / Wechsel · Mover</p>
-      <h2 id="wechsel-title">Neue Rolle.<br /><em>Klarer Übergang.</em></h2>
+      <h2 id="wechsel-title">Wechsel · Mover</h2>
       <p>
-        Bei einem Team- oder Funktionswechsel ändern sich Aufgaben, Zugriffe und Wissensbedarf. Der
-        Personalprozess hält den Anlass zusammen.
+        Bei einem Wechsel ändern sich Funktion, Team, Aufgaben oder Zugriffe. Das Wirksamkeitsdatum
+        verbindet die Änderungen im Personalvorgang mit den Übergaben der Teams.
       </p>
     </div>
     <ol class="integration-steps">
       <li>
         <span class="integration-owner">HR</span>
-        <h3>Die Veränderung festhalten.</h3>
+        <h3>Wechsel in HR erfassen</h3>
         <p>
-          Funktion, Organisationseinheit oder Führungskraft mit dem passenden Wirksamkeitsdatum
-          aktualisieren. Die Beteiligten klären, was sich für die Person und ihre Teams ändert.
+          Aktualisiert Funktion, Organisationseinheit oder Führungskraft mit dem vereinbarten
+          Wirksamkeitsdatum.
         </p>
       </li>
       <li>
         <span class="integration-owner">Verzeichnis &amp; Single Sign-On</span>
-        <h3>Zugänge passend nachführen.</h3>
+        <h3>Berechtigungen prüfen</h3>
         <p>
-          Attribute und Gruppen gemäss den vereinbarten Regeln nachführen. Neue Freigaben prüfen und
-          bisherige Berechtigungen überprüfen, damit ein Rollenwechsel nicht einfach immer mehr
-          Zugriff bedeutet.
+          Führt Attribute und Gruppen gemäss der eingerichteten Regeln nach. Prüft bestehende und
+          neu benötigte Zugriffe im Zielsystem.
         </p>
       </li>
       <li>
         <span class="integration-owner">Nexpt Work</span>
-        <h3>Verantwortung sauber übergeben.</h3>
+        <h3>Offene Arbeit übergeben</h3>
         <p>
-          Offene Arbeit, Zuständigkeiten und Übergabeaufgaben im bisherigen und im neuen Team
-          abstimmen. Der Wechsel bleibt mit konkreten nächsten Schritten verbunden.
+          Stimmt offene Aufgaben, Zuständigkeiten und Übergabetermine mit dem bisherigen und dem
+          neuen Team ab.
         </p>
       </li>
       <li>
         <span class="integration-owner">Nexpt Outline</span>
-        <h3>Den neuen Kontext zugänglich machen.</h3>
+        <h3>Teamwissen zugänglich machen</h3>
         <p>
-          Benötigtes Wissen und die Freigaben der Sammlungen prüfen. Entscheidungen und
-          Übergabewissen dort festhalten, wo das nächste Team sie wiederfindet.
+          Pflegt Übergabewissen in Outline und prüft, welche Sammlungen die Person in der neuen
+          Rolle benötigt.
         </p>
       </li>
     </ol>
@@ -236,45 +269,40 @@
   <section class="integration-process" id="austritt" aria-labelledby="austritt-title">
     <div class="integration-process-heading">
       <p class="eyebrow">03 / Austritt · Leaver</p>
-      <h2 id="austritt-title">Zugänge beenden.<br /><em>Wissen weitergeben.</em></h2>
+      <h2 id="austritt-title">Austritt · Leaver</h2>
       <p>
-        Ein guter Austritt verbindet den Entzug von Zugängen mit einer geordneten Übergabe der
-        Arbeit und des Wissens.
+        Beim Austritt koordinieren HR, IT und das Team den Entzug von Zugängen, Rückgaben und die
+        Übergabe laufender Arbeit.
       </p>
     </div>
     <ol class="integration-steps">
       <li>
         <span class="integration-owner">HR</span>
-        <h3>Den Austritt auslösen.</h3>
-        <p>
-          Das Austrittsdatum festlegen und die nötigen Freigaben, Beteiligten und Übergaben klären.
-          Der HR-Prozess gibt vor, wann welche Schritte erforderlich sind.
-        </p>
+        <h3>Austritt in HR erfassen</h3>
+        <p>Haltet Austrittsdatum, Beteiligte und notwendige Freigaben fest.</p>
       </li>
       <li>
         <span class="integration-owner">Verzeichnis &amp; Single Sign-On</span>
-        <h3>Zugriff rechtzeitig entziehen.</h3>
+        <h3>Zugänge entziehen</h3>
         <p>
-          Kontosperre, Gruppen und den Entzug von Sitzungen aufeinander abstimmen. Verzeichnis und
-          Nexpt-Anmeldung werden gemeinsam betrachtet; Zeitpunkt und Wirkung werden für die konkrete
-          Umgebung geprüft.
+          Legt fest, wann Konto, Gruppen und Sitzungen im gewählten Verzeichnis angepasst werden.
+          Prüft die Wirkung in den betroffenen Anwendungen.
         </p>
       </li>
       <li>
         <span class="integration-owner">Nexpt Work</span>
-        <h3>Aufgaben und Ausrüstung übergeben.</h3>
+        <h3>Aufgaben und Ausrüstung übergeben</h3>
         <p>
-          Die konfigurierte Übergabe kann IT-Aufgaben zum Offboarding an Work übermitteln. Rückgaben
-          und offene Arbeit mit Zuständigkeiten weiterführen. Abschlüsse im jeweils verantwortlichen
-          Prozess bestätigen.
+          Die konfigurierte Übergabe kann Offboarding-Aufgaben nach Work übermitteln. Haltet dort
+          Rückgaben, offene Arbeit und die nächste verantwortliche Rolle fest.
         </p>
       </li>
       <li>
         <span class="integration-owner">Nexpt Outline</span>
-        <h3>Wissen im Team halten.</h3>
+        <h3>Wissen weitergeben</h3>
         <p>
-          Anleitungen, Entscheidungen und Übergaben gemeinsam pflegen. Verantwortliche für wichtige
-          Inhalte bestimmen und Freigaben nachführen, damit das Wissen für das Team nutzbar bleibt.
+          Dokumentiert Entscheide und Übergaben in Outline. Legt Verantwortliche für wichtige
+          Inhalte fest und führt die Freigaben nach.
         </p>
       </li>
     </ol>
@@ -283,13 +311,16 @@
   <section class="integration-setup" aria-labelledby="integration-setup-title">
     <div>
       <p class="eyebrow">Euer Unternehmen · euer Ablauf</p>
-      <h2 id="integration-setup-title">Die Verbindung muss<br />zu eurem Alltag passen.</h2>
+      <h2 id="integration-setup-title">
+        Die Anbindung für eure<br />
+        Organisation besprechen
+      </h2>
     </div>
     <div>
       <p>
-        OpenDirectory und Microsoft Entra ID sind alternative Verzeichniswege. Gemeinsam klären wir
-        das führende System, eure Rollen und Freigaben sowie die Übergaben zwischen HR, IT und den
-        Teams.
+        Wir klären mit euch, welches System Person und Anstellung führt, welcher Verzeichnisweg zu
+        euch passt und welche Aufgaben übergeben werden sollen. Für die konkrete Einrichtung prüfen
+        wir Rollen, Freigaben und die Wirkung im Zielsystem.
       </p>
       <p>
         Die Seite zeigt das vorgesehene End-to-End-Zusammenspiel. Welche Anbindungen und
@@ -298,7 +329,7 @@
         HR-Vorgang nicht automatisch ab.
       </p>
       <a class="button" routerLink="/work/kontakt"
-        >Euren End-to-End-Prozess besprechen <span aria-hidden="true">↗</span></a
+        >Unsere Integration besprechen <span aria-hidden="true">↗</span></a
       >
     </div>
   </section>

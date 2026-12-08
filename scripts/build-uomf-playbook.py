@@ -207,7 +207,9 @@ def build():
         paragraph(f'{article["category"]} · {article["product"]}', "kicker"),
         paragraph(title.replace(" – ", " –\n"), "cover"),
         paragraph(article["description"], "lead"),
-        paragraph(f'{article["author"]} · {published:%d.%m.%Y}', "source"),
+        paragraph(f'{article["author"]} · {published:%d.%m.%Y}' +
+                  (f' · Aktualisiert {date.fromisoformat(article["modified"]):%d.%m.%Y}'
+                   if article.get("modified") else ''), "source"),
         Spacer(1, 10),
         cover_photo(),
     ]
@@ -327,7 +329,7 @@ def build():
                       rightPadding=0, topPadding=0, bottomPadding=0)
         def draw_page(canvas, doc):
             if doc.page == 1:
-                canvas.setDateFormatter(lambda *_: f"D:{published:%Y%m%d}")
+                canvas.setDateFormatter(lambda *_: f"D:{date.fromisoformat(article.get('modified', article['date'])):%Y%m%d}")
             page_chrome(canvas, doc)
 
         doc.addPageTemplates(PageTemplate(id="guide", frames=[frame], onPage=draw_page))

@@ -2,9 +2,10 @@ import { Routes } from '@angular/router';
 import seo from './content/seo.json';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'work', pathMatch: 'full' },
+  { path: 'work', redirectTo: 'home', pathMatch: 'full' },
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
   {
-    path: 'work',
+    path: 'home',
     loadComponent: () => import('./pages/work').then((m) => m.WorkPage),
     data: { seo: seo['work'] },
   },
