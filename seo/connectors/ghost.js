@@ -80,6 +80,9 @@ export class GhostClient {
             'Accept-Version': 'v6.0',
             Accept: 'application/json',
             Host: this.host,
+            // Ghost kennt die Adresse https://nexpt.ch und leitet HTTP sonst um. nginx setzt denselben Header.
+            'X-Forwarded-Proto': 'https',
+            'X-Forwarded-Host': this.host,
             ...(payload ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload) } : {}),
           },
         },
