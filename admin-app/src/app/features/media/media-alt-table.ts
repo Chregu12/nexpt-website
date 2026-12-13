@@ -12,8 +12,7 @@ import {
   changedTotal,
   countNoAlt,
   filterBySeo,
-  hasAlt,
-  isUnapplied,
+  itemSeoStatus,
   metaKey,
   metaOf,
   noAltText,
@@ -192,6 +191,10 @@ import {
       background: #fbf3e0;
       color: #6b4a0a;
     }
+    .pill.grey {
+      background: #eceef0;
+      color: #4b5563;
+    }
     .pill.green {
       background: #e3f1e4;
       color: #1d5a24;
@@ -263,11 +266,18 @@ export class MediaAltTable {
   protected status(i: MediaItem): { text: string; cls: string } {
     const k = metaKey(i.url);
     if (this.edits().has(k)) return { text: 'Nicht gespeichert', cls: 'orange' };
-    const m = this.seo.metas().get(k);
-    if (!hasAlt(m)) return { text: 'Alt-Text fehlt', cls: 'red' };
-    return isUnapplied(m)
-      ? { text: 'Nicht angewendet', cls: 'orange' }
-      : { text: 'Angewendet', cls: 'green' };
+    switch (itemSeoStatus(i, this.seo.metas().get(k))) {
+      case 'noalt':
+        return { text: 'Alt-Text fehlt', cls: 'red' };
+      case 'unapplied':
+        return { text: 'Nicht angewendet', cls: 'orange' };
+      case 'notneeded':
+        return { text: 'Alt nicht nötig', cls: 'grey' };
+      case 'unused':
+        return { text: 'Ungenutzt', cls: 'grey' };
+      default:
+        return { text: 'Angewendet', cls: 'green' };
+    }
   }
 
   protected edit(i: MediaItem, value: string) {

@@ -11,6 +11,7 @@ import {
   countNoAlt,
   filterBySeo,
   isUnapplied,
+  itemSeoStatus,
   metaKey,
   noAltText,
   seoStatus,
@@ -25,7 +26,7 @@ const item = (url: string, ext = 'png'): MediaItem => ({
   width: 1,
   height: 1,
   mtime: null,
-  usedIn: [],
+  usedIn: [{ kind: 'beitrag', label: 'B', url: '/posts/edit/1' }],
 });
 const meta = (url: string, p: Partial<MediaMeta> = {}): MediaMeta => ({
   url,
@@ -111,6 +112,33 @@ describe('Status, Filter, Zähler', () => {
     expect(altCounterClass(100)).toBe('ok');
     expect(altCounterClass(130)).toBe('warn');
     expect(altCounterClass(301)).toBe('bad');
+  });
+});
+
+describe('Alt-Pflicht nach Verwendung', () => {
+  const use = (kind: 'seite' | 'css' | 'meta' | 'beitrag') => ({ kind, label: 'x', url: '' });
+  const withUse = (url: string, kinds: ('seite' | 'css' | 'meta' | 'beitrag')[]): MediaItem => ({
+    ...item(url),
+    usedIn: kinds.map(use),
+  });
+  it('Favicon (nur meta/css) und ungenutzte Bilder sind kein Fehler', () => {
+    const fav = withUse('/favicon-32.png', ['meta']);
+    const bg = withUse('/assets/bg.webp', ['css']);
+    const unused = withUse('/assets/u.png', []);
+    const img = withUse('/assets/i.png', ['css', 'seite']);
+    expect(itemSeoStatus(fav, undefined)).toBe('notneeded');
+    expect(itemSeoStatus(bg, undefined)).toBe('notneeded');
+    expect(itemSeoStatus(unused, undefined)).toBe('unused');
+    expect(itemSeoStatus(img, undefined)).toBe('noalt');
+    const all = [fav, bg, unused, img];
+    expect(filterBySeo(all, new Map(), 'noalt')).toEqual([img]);
+    expect(countNoAlt(all, new Map())).toBe(1);
+  });
+  it('vorhandener Alt-Text zählt auch bei Meta-Bildern', () => {
+    const og = withUse('/og.png', ['meta']);
+    const m = new Map([[og.url, meta(og.url, { alt: 'Social', updatedAt: 'a', appliedAt: 'b' })]]);
+    expect(itemSeoStatus(og, m.get(og.url))).toBe('ok');
+    expect(filterBySeo([og], m, 'alt')).toEqual([og]);
   });
 });
 

@@ -53,6 +53,8 @@ export interface AnalysisItem {
   status: ItemStatus;
   title: string;
   text: string;
+  /** Zusammengefasste Prüfungen (nur im Panel erzeugt). */
+  children?: AnalysisItem[];
 }
 
 export interface AnalysisGroup {

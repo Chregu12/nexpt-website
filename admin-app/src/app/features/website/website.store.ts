@@ -1,7 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { SeoApi, SeoApiError } from '../../shared/seo/seo-api';
 import type { SeoPageItem } from '../../shared/seo/seo.types';
-import { Detail, buildRow, runPool } from './pages.logic';
+import { Detail, buildRow, isStale, runPool } from './pages.logic';
 
 /** Gemeinsamer Zustand für Übersicht, Detail und Sammelansicht. */
 @Injectable({ providedIn: 'root' })
@@ -12,7 +12,10 @@ export class WebsiteStore {
   readonly loading = signal(false);
   readonly loadedOnce = signal(false);
   readonly error = signal('');
-  readonly progress = signal<{ done: number; total: number } | null>(null);
+  readonly progress = signal<{ done: number; total: number; label: string } | null>(null);
+  /** Fortschritt der automatischen Hintergrundarbeit beim Öffnen. */
+  readonly auto = signal<{ done: number; total: number; label: string } | null>(null);
+  private started = false;
   private cancel = false;
 
   readonly rows = computed(() => {
@@ -34,13 +37,69 @@ export class WebsiteStore {
     }
   }
 
+  /** Lädt Seiten, dann den echten SEO-Stand je Seite (3 parallel), dann veraltete Analysen (2 parallel). Läuft einmal. */
+  async bootstrap() {
+    await this.load();
+    if (this.started || !this.pages().length) return;
+    this.started = true;
+    this.cancel = false;
+    const pages = this.pages();
+    let done = 0;
+    this.auto.set({ done: 0, total: pages.length, label: 'Lade SEO-Stand' });
+    await runPool(
+      pages,
+      3,
+      async (p) => {
+        await this.loadCurrent(p.key);
+        this.auto.set({ done: ++done, total: pages.length, label: 'Lade SEO-Stand' });
+      },
+      () => this.cancel,
+    );
+    const stale = pages.filter(
+      (p) => isStale(p.scores.analyzedAt) && !this.details()[p.key]?.analysis,
+    );
+    done = 0;
+    this.auto.set(stale.length ? { done: 0, total: stale.length, label: 'Analysiere' } : null);
+    await runPool(
+      stale,
+      2,
+      async (p) => {
+        await this.analyzeOne(p.key, true);
+        this.auto.set({ done: ++done, total: stale.length, label: 'Analysiere' });
+      },
+      () => this.cancel,
+    );
+    this.auto.set(null);
+  }
+
+  private async loadCurrent(key: string) {
+    try {
+      const entry = await this.api.getSeo(key);
+      this.details.update((d) => ({
+        ...d,
+        [key]: {
+          analysis: d[key]?.analysis ?? null,
+          http: d[key]?.http ?? null,
+          current: entry.current,
+          seo: entry.seo,
+        },
+      }));
+    } catch (e) {
+      if (e instanceof SeoApiError && e.unreachable) this.cancel = true;
+    }
+  }
+
   /** Holt SEO-Stand und Analyse einer Seite. Fehler landen im Detail, nicht im Aufrufer. */
-  async analyzeOne(key: string) {
+  async analyzeOne(key: string, reuse = false) {
     const item = this.pages().find((p) => p.key === key);
     if (!item) return;
     const http = item.kind === 'site' ? this.httpStatus(item.url) : Promise.resolve(null);
     try {
-      const entry = await this.api.getSeo(key);
+      const known = this.details()[key];
+      const entry =
+        reuse && known?.seo
+          ? { seo: known.seo, current: known.current }
+          : await this.api.getSeo(key);
       const [analysis, status] = await Promise.all([
         this.api.analyze({ key, focusKeyphrase: entry.seo.focusKeyphrase }),
         http,
@@ -63,14 +122,14 @@ export class WebsiteStore {
     if (this.progress()) return;
     const keys = this.pages().map((p) => p.key);
     this.cancel = false;
-    this.progress.set({ done: 0, total: keys.length });
+    this.progress.set({ done: 0, total: keys.length, label: 'Analysiere' });
     let done = 0;
     await runPool(
       keys,
       2,
       async (k) => {
         await this.analyzeOne(k);
-        this.progress.set({ done: ++done, total: keys.length });
+        this.progress.set({ done: ++done, total: keys.length, label: 'Analysiere' });
       },
       () => this.cancel,
     );

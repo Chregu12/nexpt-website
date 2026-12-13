@@ -3,6 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {
   Debouncer,
   breadcrumb,
+  collapseKeyphrase,
   groupItems,
   lengthInfo,
   lightFromGroup,
@@ -134,5 +135,28 @@ describe('Debouncer', () => {
     d.cancel();
     vi.advanceTimersByTime(2000);
     expect(fn).not.toHaveBeenCalled();
+  });
+});
+
+describe('collapseKeyphrase', () => {
+  const mk = (id: string, status: 'good' | 'ok' | 'bad' = 'bad') => ({
+    id,
+    status,
+    title: id,
+    text: '',
+  });
+  it('fasst keyphrase-Prüfungen zusammen, wenn die Keyphrase fehlt', () => {
+    const r = collapseKeyphrase([
+      mk('keyphrase-set'),
+      mk('keyphrase-intro'),
+      mk('h1'),
+      mk('keyphrase-alt'),
+    ]);
+    expect(r.map((x) => x.id)).toEqual(['keyphrase-missing', 'h1']);
+    expect(r[0].children).toHaveLength(3);
+  });
+  it('lässt alles, wenn die Keyphrase gesetzt ist', () => {
+    const l = [mk('keyphrase-set', 'good'), mk('keyphrase-intro')];
+    expect(collapseKeyphrase(l)).toBe(l);
   });
 });

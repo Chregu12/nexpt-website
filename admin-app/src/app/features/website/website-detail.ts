@@ -22,7 +22,7 @@ import { WebsiteStore } from './website.store';
       </div>
     </div>
     <nx-seo-notice />
-    <div class="cols">
+    <div class="grid">
       <section class="box">
         <nx-seo-panel [key]="key()" (saved)="refresh()" (applied)="afterApply()" />
       </section>
@@ -60,6 +60,19 @@ import { WebsiteStore } from './website.store';
         }
       </section>
     </div>
+  `,
+  styles: `
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
   `,
 })
 export class WebsiteDetail {

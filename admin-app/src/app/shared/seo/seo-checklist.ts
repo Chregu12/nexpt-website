@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { groupItems, LIGHT_LABEL } from './seo.logic';
+import { collapseKeyphrase, groupItems, LIGHT_LABEL } from './seo.logic';
 import type { AnalysisItem, ItemStatus, Light } from './seo.types';
 
 /** Ampelpunkt mit Textalternative. */
@@ -75,9 +75,26 @@ interface Group {
               @for (i of g.items; track i.id) {
                 <li>
                   <nx-seo-dot [light]="i.status" />
-                  <span
-                    ><strong>{{ i.title }}</strong> {{ i.text }}</span
-                  >
+                  <span>
+                    <strong>{{ i.title }}</strong> {{ i.text }}
+                    @if (i.children?.length) {
+                      <button
+                        type="button"
+                        class="more"
+                        [attr.aria-expanded]="kidsOpen()"
+                        (click)="kidsOpen.set(!kidsOpen())"
+                      >
+                        {{ kidsOpen() ? 'Ausblenden' : 'Anzeigen' }}
+                      </button>
+                      @if (kidsOpen()) {
+                        <ul class="kids">
+                          @for (k of i.children; track k.id) {
+                            <li>{{ k.title }}</li>
+                          }
+                        </ul>
+                      }
+                    }
+                  </span>
                 </li>
               }
             </ul>
@@ -122,6 +139,24 @@ interface Group {
       padding: 4px 0;
       font-size: 0.9rem;
     }
+    .more {
+      all: unset;
+      cursor: pointer;
+      color: var(--green-d);
+      text-decoration: underline;
+      margin-left: 6px;
+    }
+    .more:focus-visible {
+      outline: 2px solid var(--green);
+    }
+    .kids {
+      margin: 4px 0 0 14px;
+      list-style: disc;
+    }
+    .kids li {
+      display: list-item;
+      padding: 1px 0;
+    }
     li nx-seo-dot {
       flex: none;
     }
@@ -129,13 +164,14 @@ interface Group {
 })
 export class SeoChecklist {
   readonly items = input<AnalysisItem[]>([]);
+  protected readonly kidsOpen = signal(false);
   private readonly openState = signal<Record<ItemStatus, boolean>>({
     bad: true,
     ok: true,
     good: false,
   });
   protected readonly groups = computed<Group[]>(() => {
-    const g = groupItems(this.items());
+    const g = groupItems(collapseKeyphrase(this.items()));
     return [
       { id: 'bad', title: 'Probleme', items: g.bad },
       { id: 'ok', title: 'Verbesserungen', items: g.ok },

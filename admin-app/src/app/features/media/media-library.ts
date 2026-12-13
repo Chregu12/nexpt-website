@@ -12,7 +12,7 @@ import {
   metaKey,
   needsAlt,
   noAltText,
-  seoStatus,
+  itemSeoStatus,
 } from './media-seo-model';
 import {
   KIND_LABEL,
@@ -94,11 +94,26 @@ export class MediaLibrary {
 
   protected badge(i: MediaItem): { cls: string; text: string; title: string } | null {
     if (!needsAlt(i) || !this.seo.loaded() || this.seo.unavailable()) return null;
-    const st = seoStatus(this.seo.metas().get(metaKey(i.url)));
-    if (st === 'ok') return { cls: 'ok', text: 'Alt', title: 'Alt-Text vorhanden und angewendet' };
-    if (st === 'unapplied')
-      return { cls: 'pending', text: 'Alt', title: 'Alt-Text gespeichert, noch nicht angewendet' };
-    return { cls: 'miss', text: 'Alt fehlt', title: 'Kein Alt-Text' };
+    switch (itemSeoStatus(i, this.seo.metas().get(metaKey(i.url)))) {
+      case 'ok':
+        return { cls: 'ok', text: 'Alt', title: 'Alt-Text vorhanden und angewendet' };
+      case 'unapplied':
+        return {
+          cls: 'pending',
+          text: 'Alt',
+          title: 'Alt-Text gespeichert, noch nicht angewendet',
+        };
+      case 'noalt':
+        return { cls: 'miss', text: 'Alt fehlt', title: 'Kein Alt-Text' };
+      case 'notneeded':
+        return {
+          cls: 'none',
+          text: 'Alt nicht nötig',
+          title: 'Wird nur als Icon, Meta-Bild oder in CSS genutzt',
+        };
+      default:
+        return { cls: 'none', text: 'Ungenutzt', title: 'Wird nirgends verwendet' };
+    }
   }
 
   protected key(i: MediaItem) {

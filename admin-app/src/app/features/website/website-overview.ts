@@ -15,20 +15,21 @@ import {
 } from './pages.logic';
 import { WebsiteStore } from './website.store';
 
-const COLS: { key: SortKey; label: string }[] = [
-  { key: 'title', label: 'Seite' },
-  { key: 'type', label: 'Typ' },
-  { key: 'seo', label: 'SEO' },
-  { key: 'read', label: 'Lesbarkeit' },
-  { key: 'keyphrase', label: 'Fokus-Keyphrase' },
-  { key: 'metaTitle', label: 'Titel' },
-  { key: 'metaDesc', label: 'Beschreibung' },
-  { key: 'words', label: 'Wörter' },
-  { key: 'h1', label: 'H1' },
-];
-const COLS2: { key: SortKey; label: string }[] = [
-  { key: 'http', label: 'Status' },
-  { key: 'applied', label: 'Angewendet' },
+type ColKey = SortKey | 'canonical' | 'ogImage';
+const COLS: { key: ColKey; label: string; sort: SortKey | null; extra?: boolean }[] = [
+  { key: 'title', label: 'Seite', sort: 'title' },
+  { key: 'type', label: 'Typ', sort: 'type' },
+  { key: 'seo', label: 'SEO', sort: 'seo' },
+  { key: 'read', label: 'Lesbarkeit', sort: 'read' },
+  { key: 'keyphrase', label: 'Fokus-Keyphrase', sort: 'keyphrase' },
+  { key: 'metaTitle', label: 'Titel', sort: 'metaTitle' },
+  { key: 'metaDesc', label: 'Beschreibung', sort: 'metaDesc' },
+  { key: 'words', label: 'Wörter', sort: 'words' },
+  { key: 'h1', label: 'H1', sort: 'h1', extra: true },
+  { key: 'canonical', label: 'Canonical', sort: null, extra: true },
+  { key: 'ogImage', label: 'og:image', sort: null, extra: true },
+  { key: 'http', label: 'Status', sort: 'http', extra: true },
+  { key: 'applied', label: 'Angewendet', sort: 'applied' },
 ];
 
 @Component({
@@ -39,6 +40,13 @@ const COLS2: { key: SortKey; label: string }[] = [
     <div class="page-head">
       <h1>Seitenübersicht</h1>
       <div class="row">
+        @if (store.auto(); as a) {
+          <span role="status" class="muted">{{ a.label }}: {{ a.done }} von {{ a.total }} …</span>
+        }
+        <label class="chk"
+          ><input type="checkbox" [checked]="more()" (change)="more.set(chk($event))" /> Weitere
+          Spalten</label
+        >
         @if (store.progress(); as p) {
           <span role="status" class="muted">Analysiere {{ p.done }} von {{ p.total }} …</span>
           <button type="button" class="btn" (click)="store.stop()">Abbrechen</button>
@@ -138,78 +146,111 @@ const COLS2: { key: SortKey; label: string }[] = [
       <table class="table">
         <thead>
           <tr>
-            @for (c of cols; track c.key) {
-              <th scope="col" [attr.aria-sort]="ariaSort(c.key)">
-                <button type="button" class="sort" (click)="sortBy(c.key)">
-                  {{ c.label }}{{ arrow(c.key) }}
-                </button>
+            @for (c of cols(); track c.key) {
+              <th
+                scope="col"
+                [class]="'c-' + c.key"
+                [attr.aria-sort]="c.sort ? ariaSort(c.sort) : null"
+              >
+                @if (c.sort; as sk) {
+                  <button type="button" class="sort" (click)="sortBy(sk)">
+                    {{ c.label }}{{ arrow(sk) }}
+                  </button>
+                } @else {
+                  {{ c.label }}
+                }
               </th>
             }
-            <th scope="col">Canonical</th>
-            <th scope="col">og:image</th>
-            @for (c of cols2; track c.key) {
-              <th scope="col" [attr.aria-sort]="ariaSort(c.key)">
-                <button type="button" class="sort" (click)="sortBy(c.key)">
-                  {{ c.label }}{{ arrow(c.key) }}
-                </button>
-              </th>
-            }
-            <th scope="col"><span class="visually-hidden">Aktion</span></th>
+            <th scope="col" class="c-act"><span class="visually-hidden">Aktion</span></th>
           </tr>
         </thead>
         <tbody>
           @for (r of filtered(); track r.key) {
             <tr>
-              <td>
-                <a [routerLink]="['/website', 'seite', r.key]" class="strong">{{
-                  r.title
-                }}</a><br />
-                <small class="muted">{{ r.path }}</small>
-              </td>
-              <td>{{ r.type }}</td>
-              <td><nx-seo-dot [light]="r.seoLight" /></td>
-              <td><nx-seo-dot [light]="r.readLight" /></td>
-              <td>{{ r.keyphrase || '–' }}</td>
-              <td>
-                <span class="clip">{{ r.metaTitle || '–' }}</span><br />
-                <small [class]="'lv ' + r.titleLevel"
-                  ><nx-seo-dot [light]="r.titleLevel" /> {{ r.metaTitle.length }} Zeichen</small
-                >
-              </td>
-              <td>
-                <span class="clip">{{ r.metaDesc || '–' }}</span><br />
-                <small [class]="'lv ' + r.descLevel"
-                  ><nx-seo-dot [light]="r.descLevel" /> {{ r.metaDesc.length }} Zeichen</small
-                >
-              </td>
-              <td>{{ r.words ?? '–' }}</td>
-              <td>{{ r.h1 ?? '–' }}</td>
-              <td>
-                <small class="clip">{{ r.canonical || '–' }}</small>
-              </td>
-              <td>{{ r.analyzed || r.ogImage ? (r.ogImage ? 'ja' : 'nein') : '–' }}</td>
-              <td>
-                @if (r.http !== null) {
-                  <span
-                    class="pill"
-                    [class.published]="r.http >= 200 && r.http < 300"
-                    [class.draft]="r.http < 200 || r.http >= 300"
-                    >{{ r.http || 'Fehler' }}</span
-                  >
-                } @else {
-                  <small class="muted">{{ r.status || '–' }}</small>
-                }
-              </td>
-              <td>
-                <small>{{ r.appliedAt ? date(r.appliedAt) : 'noch nie' }}</small>
-              </td>
-              <td>
+              @for (c of cols(); track c.key) {
+                <td [class]="'c-' + c.key">
+                  @switch (c.key) {
+                    @case ('title') {
+                      <a [routerLink]="['/website', 'seite', r.key]" class="strong">{{
+                        r.title
+                      }}</a><br />
+                      <small class="muted">{{ r.path }}</small>
+                    }
+                    @case ('type') {
+                      {{ r.type }}
+                    }
+                    @case ('seo') {
+                      <nx-seo-dot [light]="r.seoLight" />
+                    }
+                    @case ('read') {
+                      <nx-seo-dot [light]="r.readLight" />
+                    }
+                    @case ('keyphrase') {
+                      {{ r.keyphrase || '–' }}
+                    }
+                    @case ('metaTitle') {
+                      @if (r.metaTitle) {
+                        <span class="clip2" [title]="r.metaTitle">{{ r.metaTitle }}</span>
+                        <small [class]="'lv ' + r.titleLevel"
+                          ><nx-seo-dot [light]="r.titleLevel" />
+                          {{ r.metaTitle.length }} Zeichen</small
+                        >
+                      } @else if (r.loaded) {
+                        <small class="lv bad"><nx-seo-dot light="bad" /> fehlt</small>
+                      } @else {
+                        <small class="muted">lädt …</small>
+                      }
+                    }
+                    @case ('metaDesc') {
+                      @if (r.metaDesc) {
+                        <span class="clip2" [title]="r.metaDesc">{{ r.metaDesc }}</span>
+                        <small [class]="'lv ' + r.descLevel"
+                          ><nx-seo-dot [light]="r.descLevel" />
+                          {{ r.metaDesc.length }} Zeichen</small
+                        >
+                      } @else if (r.loaded) {
+                        <small class="lv bad"><nx-seo-dot light="bad" /> fehlt</small>
+                      } @else {
+                        <small class="muted">lädt …</small>
+                      }
+                    }
+                    @case ('words') {
+                      {{ r.words ?? '–' }}
+                    }
+                    @case ('h1') {
+                      {{ r.h1 ?? '–' }}
+                    }
+                    @case ('canonical') {
+                      <small class="clip2" [title]="r.canonical">{{ r.canonical || '–' }}</small>
+                    }
+                    @case ('ogImage') {
+                      {{ r.analyzed ? (r.ogImage ? 'ja' : 'nein') : '–' }}
+                    }
+                    @case ('http') {
+                      @if (r.http !== null) {
+                        <span
+                          class="pill"
+                          [class.published]="r.http >= 200 && r.http < 300"
+                          [class.draft]="r.http < 200 || r.http >= 300"
+                          >{{ r.http || 'Fehler' }}</span
+                        >
+                      } @else {
+                        <small class="muted">{{ r.status || '–' }}</small>
+                      }
+                    }
+                    @case ('applied') {
+                      <small>{{ r.appliedAt ? date(r.appliedAt) : 'noch nie' }}</small>
+                    }
+                  }
+                </td>
+              }
+              <td class="c-act">
                 <a class="btn small" [routerLink]="['/website', 'seite', r.key]">SEO bearbeiten</a>
               </td>
             </tr>
           } @empty {
             <tr>
-              <td [attr.colspan]="14">
+              <td [attr.colspan]="cols().length + 1">
                 @if (store.loading()) {
                   Lade Seiten …
                 } @else if (!rows().length) {
@@ -239,10 +280,69 @@ const COLS2: { key: SortKey; label: string }[] = [
     }
     .wrap {
       overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
     }
-    .clip {
-      display: inline-block;
+    .wrap .table {
+      border: 0;
+      border-radius: 0;
+      width: max-content;
+      min-width: 100%;
+      table-layout: auto;
+    }
+    .c-title {
+      min-width: 220px;
+      max-width: 320px;
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 1;
+      box-shadow: 1px 0 0 var(--line);
+    }
+    th.c-title {
+      background: #fafbf9;
+    }
+    .c-type {
+      min-width: 80px;
+    }
+    .c-seo,
+    .c-read {
+      min-width: 70px;
+    }
+    .c-keyphrase {
+      min-width: 150px;
+    }
+    .c-metaTitle {
+      min-width: 260px;
+      max-width: 340px;
+    }
+    .c-metaDesc {
+      min-width: 300px;
+      max-width: 400px;
+    }
+    .c-words,
+    .c-h1,
+    .c-http,
+    .c-ogImage {
+      min-width: 80px;
+    }
+    .c-canonical {
+      min-width: 160px;
       max-width: 240px;
+    }
+    .c-applied {
+      min-width: 120px;
+    }
+    .c-act {
+      white-space: nowrap;
+    }
+    .clip2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
       overflow-wrap: anywhere;
     }
     .sort {
@@ -262,7 +362,8 @@ const COLS2: { key: SortKey; label: string }[] = [
       text-align: left;
       cursor: pointer;
     }
-    .toolbar label {
+    .toolbar label,
+    .page-head .chk {
       display: inline-flex;
       gap: 6px;
       align-items: center;
@@ -285,8 +386,8 @@ const COLS2: { key: SortKey; label: string }[] = [
 export class WebsiteOverview {
   protected readonly store = inject(WebsiteStore);
   private readonly toasts = inject(Toasts);
-  protected readonly cols = COLS;
-  protected readonly cols2 = COLS2;
+  protected readonly more = signal(false);
+  protected readonly cols = computed(() => COLS.filter((c) => this.more() || !c.extra));
   protected readonly filter = signal<RowFilter>({ ...EMPTY_FILTER });
   protected readonly sort = signal<{ key: SortKey; dir: 'asc' | 'desc' }>({
     key: 'seo',
@@ -304,7 +405,7 @@ export class WebsiteOverview {
   );
 
   constructor() {
-    void this.store.load();
+    void this.store.bootstrap();
   }
 
   protected v(e: Event) {

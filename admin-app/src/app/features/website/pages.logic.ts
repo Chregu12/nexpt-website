@@ -47,6 +47,8 @@ export interface PageRow {
   status: string;
   appliedAt: string | null;
   analyzed: boolean;
+  /** Der echte SEO-Stand (Titel, Beschreibung) wurde geladen. */
+  loaded: boolean;
   /** Anzahl Prüfungen mit Status «bad». */
   problems: number;
 }
@@ -60,7 +62,7 @@ export function buildRow(item: SeoPageItem, d?: Detail): PageRow {
   const a = d?.analysis ?? null;
   const cur = d?.current ?? null;
   const seo = d?.seo ?? item.seo;
-  const metaTitle = cur?.title || seo.metaTitle || item.title || '';
+  const metaTitle = cur?.title || seo.metaTitle || '';
   const metaDesc = cur?.metaDescription || seo.metaDescription || '';
   const seoLight: Light = a ? lightFromGroup(a.seo) : item.scores.seo;
   const readLight: Light = a ? lightFromGroup(a.readability) : item.scores.readability;
@@ -89,6 +91,7 @@ export function buildRow(item: SeoPageItem, d?: Detail): PageRow {
     status: item.status,
     appliedAt: item.appliedAt,
     analyzed: !!a,
+    loaded: !!cur,
     problems: bad,
   };
 }
@@ -340,4 +343,11 @@ export function parseKey(key: string): ParsedKey {
   if (key.startsWith('site:')) return { kind: 'site', value: key.slice(5) };
   const m = /^ghost:(post|page):(.+)$/.exec(key);
   return m ? { kind: m[1] as 'post' | 'page', value: m[2] } : { kind: 'unknown', value: key };
+}
+
+/** Analyse gilt als veraltet, wenn sie fehlt oder älter als 24 Stunden ist. */
+export function isStale(analyzedAt: string | null | undefined, now = Date.now()): boolean {
+  if (!analyzedAt) return true;
+  const t = Date.parse(analyzedAt);
+  return !Number.isFinite(t) || now - t > 24 * 3600 * 1000;
 }

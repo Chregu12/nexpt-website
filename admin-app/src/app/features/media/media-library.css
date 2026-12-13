@@ -153,3 +153,7 @@ label.btn.disabled {
 .seo.miss {
   background: #a33a1a;
 }
+
+.seo.none {
+  background: #6b7280;
+}

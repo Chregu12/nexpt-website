@@ -242,3 +242,29 @@ export function hostOf(url: string): string {
     return 'nexpt.ch';
   }
 }
+
+/**
+ * Fehlt die Fokus-Keyphrase, melden alle keyphrase-abhängigen Prüfungen dasselbe.
+ * Sie werden zu einem Eintrag mit `children` zusammengefasst.
+ */
+export function collapseKeyphrase(items: AnalysisItem[]): AnalysisItem[] {
+  const set = items.find((i) => i.id === 'keyphrase-set');
+  if (!set || set.status !== 'bad') return items;
+  const kids = items.filter((i) => i.id.startsWith('keyphrase-'));
+  const merged: AnalysisItem = {
+    id: 'keyphrase-missing',
+    status: 'bad',
+    title: 'Fokus-Keyphrase fehlt',
+    text: `${kids.length} Prüfungen warten darauf. Lege oben eine Keyphrase fest.`,
+    children: kids,
+  };
+  const out: AnalysisItem[] = [];
+  let placed = false;
+  for (const i of items) {
+    if (i.id.startsWith('keyphrase-')) {
+      if (!placed) out.push(merged);
+      placed = true;
+    } else out.push(i);
+  }
+  return out;
+}

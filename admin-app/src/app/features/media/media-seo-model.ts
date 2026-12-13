@@ -54,6 +54,23 @@ export function isUnapplied(m: MediaMeta | undefined): boolean {
   return Date.parse(m.appliedAt) < Date.parse(m.updatedAt);
 }
 
+/** Alt-Text ist Pflicht, wenn das Bild als <img> (Seite) oder im Beitrag vorkommt. */
+export function altRequired(i: Pick<MediaItem, 'ext' | 'usedIn'>): boolean {
+  return needsAlt(i) && i.usedIn.some((u) => u.kind === 'seite' || u.kind === 'beitrag');
+}
+
+export type SeoBadge = 'ok' | 'noalt' | 'unapplied' | 'unused' | 'notneeded';
+
+/** Status für Badge und Tabelle. Ungenutzte und nur in Meta/CSS genutzte Bilder sind kein Fehler. */
+export function itemSeoStatus(
+  i: Pick<MediaItem, 'ext' | 'usedIn'>,
+  m: MediaMeta | undefined,
+): SeoBadge {
+  if (hasAlt(m)) return isUnapplied(m) ? 'unapplied' : 'ok';
+  if (altRequired(i)) return 'noalt';
+  return i.usedIn.length ? 'notneeded' : 'unused';
+}
+
 export function seoStatus(m: MediaMeta | undefined): 'ok' | 'noalt' | 'unapplied' {
   if (!hasAlt(m)) return 'noalt';
   return isUnapplied(m) ? 'unapplied' : 'ok';
@@ -66,7 +83,7 @@ export function filterBySeo(items: MediaItem[], map: MetaMap, f: SeoFilter): Med
   if (f === 'all') return items;
   return items.filter((i) => {
     const m = map.get(metaKey(i.url));
-    if (f === 'noalt') return needsAlt(i) && !hasAlt(m);
+    if (f === 'noalt') return altRequired(i) && !hasAlt(m);
     if (f === 'alt') return hasAlt(m);
     return isUnapplied(m);
   });

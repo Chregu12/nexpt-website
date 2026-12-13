@@ -7,6 +7,7 @@ import {
   filterRows,
   groupHeadline,
   groupProblems,
+  isStale,
   parseKey,
   runPool,
   sortRows,
@@ -162,5 +163,15 @@ describe('runPool', () => {
       () => stop,
     );
     expect(seen).toEqual([1]);
+  });
+});
+
+describe('isStale', () => {
+  const now = Date.parse('2026-12-13T12:00:00Z');
+  it('leer oder älter als 24 Stunden ist veraltet', () => {
+    expect(isStale(null, now)).toBe(true);
+    expect(isStale('kaputt', now)).toBe(true);
+    expect(isStale('2026-12-12T11:00:00Z', now)).toBe(true);
+    expect(isStale('2026-12-13T01:00:00Z', now)).toBe(false);
   });
 });

@@ -150,7 +150,7 @@ export class WebsiteCheck {
   protected readonly headline = groupHeadline;
 
   constructor() {
-    void this.store.load();
+    void this.store.bootstrap();
   }
   protected chk(e: Event) {
     return (e.target as HTMLInputElement).checked;
