@@ -1,0 +1,193 @@
+{
+  "time": "2026-12-08T07:07:58.207218+00:00",
+  "commit": "48244068f845a572cbc473210abf871b5942a7a9",
+  "files": [
+    {
+      "url": "https://nexpt.ch/home",
+      "status": 200,
+      "sha256": "e52770d3f0584a0ff95af22d6747c6a7efe2b338e9e057e6568c86d18b6562d2"
+    },
+    {
+      "url": "https://nexpt.ch/work/hr/",
+      "status": 200,
+      "sha256": "3931ada02d8e1fd7020440cb9867eceab03584c84eb571f9528f85f2492d2d22"
+    },
+    {
+      "url": "https://nexpt.ch/work/outline/",
+      "status": 200,
+      "sha256": "8a7041d4ed3766142086e9c12126570b1bc96f64824fee6d490b03fe27a896ce"
+    },
+    {
+      "url": "https://nexpt.ch/work/integration/",
+      "status": 200,
+      "sha256": "8d378c4b8c3eb17fae9a367e546b16ee3b051d6b09780a1adcd0a1d3f3acfdc5"
+    },
+    {
+      "url": "https://nexpt.ch/work/funktionen/",
+      "status": 200,
+      "sha256": "b5e0bb0b86a6eaa71f55cc8279253c11d2b16d224dd63f42d6a015432de51e3a"
+    },
+    {
+      "url": "https://nexpt.ch/work/einsatzbereiche/",
+      "status": 200,
+      "sha256": "25d4d408bdbacf91ca9b9bcfe14637dcedd005154971dd1ce9d794616c27d634"
+    },
+    {
+      "url": "https://nexpt.ch/work/faq/",
+      "status": 200,
+      "sha256": "99f460d5432d99eaa1f864d94401e0b562029d1e817cad920ae9ac6c23ab55c7"
+    },
+    {
+      "url": "https://nexpt.ch/work/wer-wir-sind/",
+      "status": 200,
+      "sha256": "e23cc1d1ce164f19b8a3ca1df980f0281f9a09a53500818a199dcfa56a4a4006"
+    },
+    {
+      "url": "https://nexpt.ch/work/kontakt/",
+      "status": 200,
+      "sha256": "ec218e0133d4aa708f948d17b1fa53982ff45694d083febd7bcec99857369a71"
+    },
+    {
+      "url": "https://nexpt.ch/work/kontakt/danke/",
+      "status": 200,
+      "sha256": "edd9a800c1c586682f136c8914ccf3d6c301b80f35a79c1dbc9d31d709109f77"
+    },
+    {
+      "url": "https://nexpt.ch/work/entwicklung/",
+      "status": 200,
+      "sha256": "e96100106b1b23b12c4f4f72ec3b8e1f2d6c8111c055a692ca2c58cc167acd88"
+    },
+    {
+      "url": "https://nexpt.ch/work/arbeitsweise/",
+      "status": 200,
+      "sha256": "222c8611e6abcc0db5ba19c8a1733a66bc34c7a0c72fdb98e0db1ff8ba400b6c"
+    },
+    {
+      "url": "https://nexpt.ch/llms.txt",
+      "status": 200,
+      "sha256": "7270afe715330ddeabb65cf98fe887870709856947d87b9fa28ac9fc0fc34eb2"
+    },
+    {
+      "url": "https://nexpt.ch/llms-full.txt",
+      "status": 200,
+      "sha256": "842a4f53bd3d4374f4ce2d1d1759638e846da7b125f0a8918afef3154562943a"
+    },
+    {
+      "url": "https://nexpt.ch/sitemap.xml",
+      "status": 200,
+      "sha256": "f22ed17fa404b9af70bf0b0d14ea78d4d11b294037f69e2935ffd84b73034bf7"
+    },
+    {
+      "url": "https://nexpt.ch/sitemap-pages.xml",
+      "status": 200,
+      "sha256": "d2b758b7a77072e9a5f9b4f6da6887bf65ff19cf52c213ce8ecfaf4b3e92b8ee"
+    },
+    {
+      "url": "https://nexpt.ch/search-index.json",
+      "status": 200,
+      "sha256": "e796553d0d2fc7c53b244fb78511956d941939e6e28c89f2f50f50a433cd3365"
+    },
+    {
+      "url": "https://nexpt.ch/knowledge-base.json",
+      "status": 200,
+      "sha256": "6577e86385fd835c07cc9d7b4a3b79793879f5e082d51a06f99bc9fb74bb4e27"
+    },
+    {
+      "url": "https://nexpt.ch/playbook/uomf-playbook.pdf",
+      "status": 200,
+      "sha256": "b7d77434fb4a386513d5e7f46e2bbbb9c68a55789ba84dff2c35330ee459e365"
+    },
+    {
+      "url": "https://nexpt.ch/playbook/grafiken/architektur.svg",
+      "status": 200,
+      "sha256": "1eed52ba6cd92879746ffb72f726bfed79363a7daf0215f16dcf2546f76be2a7"
+    },
+    {
+      "url": "https://nexpt.ch/playbook/grafiken/entscheid.svg",
+      "status": 200,
+      "sha256": "5bef934d4d9aca9d0fdf407e327e8786df467688af40bd6e1b295d9161389150"
+    },
+    {
+      "url": "https://nexpt.ch/entscheidvorlage.md",
+      "status": 200,
+      "sha256": "73b00fb6bbba208dd6acd5409021fb63b21c5304e7b29a89a852df205242beb5"
+    }
+  ],
+  "redirects": [
+    {
+      "path": "/",
+      "status": 301,
+      "location": "https://nexpt.ch/home?check=4824406"
+    },
+    {
+      "path": "/work",
+      "status": 301,
+      "location": "https://nexpt.ch/home?check=4824406"
+    },
+    {
+      "path": "/work/",
+      "status": 301,
+      "location": "https://nexpt.ch/home?check=4824406"
+    },
+    {
+      "path": "/home/",
+      "status": 301,
+      "location": "https://nexpt.ch/home?check=4824406"
+    },
+    {
+      "path": "/work/hr",
+      "status": 301,
+      "location": "https://nexpt.ch/work/hr/?check=4824406"
+    },
+    {
+      "path": "/work/funktionen",
+      "status": 301,
+      "location": "https://nexpt.ch/work/funktionen/?check=4824406"
+    }
+  ],
+  "crawlers": [
+    {
+      "agent": "Googlebot",
+      "home_status": 200,
+      "public_allowed": true,
+      "ghost_disallowed": true
+    },
+    {
+      "agent": "OAI-SearchBot",
+      "home_status": 200,
+      "public_allowed": true,
+      "ghost_disallowed": true
+    },
+    {
+      "agent": "ChatGPT-User",
+      "home_status": 200,
+      "public_allowed": true,
+      "ghost_disallowed": true
+    },
+    {
+      "agent": "Claude-SearchBot",
+      "home_status": 200,
+      "public_allowed": true,
+      "ghost_disallowed": true
+    }
+  ],
+  "unknown_route_status": 404,
+  "contact_status": {
+    "ready": true,
+    "provider": "smtp",
+    "action": null
+  },
+  "sitemap_urls": [
+    "https://nexpt.ch/home",
+    "https://nexpt.ch/work/hr/",
+    "https://nexpt.ch/work/outline/",
+    "https://nexpt.ch/work/integration/",
+    "https://nexpt.ch/work/funktionen/",
+    "https://nexpt.ch/work/einsatzbereiche/",
+    "https://nexpt.ch/work/faq/",
+    "https://nexpt.ch/work/wer-wir-sind/",
+    "https://nexpt.ch/work/kontakt/",
+    "https://nexpt.ch/work/entwicklung/",
+    "https://nexpt.ch/work/arbeitsweise/"
+  ]
+}

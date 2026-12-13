@@ -68,9 +68,9 @@
               <table aria-label="Entitäten der drei Dimensionen">
                 <thead>
                   <tr>
-                    <th scope="col">Work<span class="dimension-question"> — Was?</span></th>
-                    <th scope="col">Organization<span class="dimension-question"> — Wer?</span></th>
-                    <th scope="col">Process<span class="dimension-question"> — Wie?</span></th>
+                    <th scope="col">Work<span class="dimension-question">: Was?</span></th>
+                    <th scope="col">Organization<span class="dimension-question">: Wer?</span></th>
+                    <th scope="col">Process<span class="dimension-question">: Wie?</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -116,32 +116,32 @@
           <tbody>
             <tr>
               <th scope="row">Work · Was?</th>
-              <td>Ziele, Programme, Lieferobjekte, Arbeitspakete und Aktionen verbinden.</td>
+              <td>Verbindet Ziele, Programme, Lieferobjekte, Arbeitspakete und Aktionen.</td>
             </tr>
             <tr>
               <th scope="row">Organisation · Wer?</th>
               <td>
-                Organisationseinheiten, Rollen, beteiligte Personen oder Systeme und Zuständigkeiten
-                abbilden.
+                Hält Organisationseinheiten, Rollen, Beteiligte (Personen oder Systeme) und
+                Zuständigkeiten fest.
               </td>
             </tr>
             <tr>
               <th scope="row">Prozess · Wie?</th>
-              <td>Arbeitsschritte, Workflow-Status und Prozessregeln beschreiben.</td>
+              <td>Beschreibt Arbeitsschritte, Workflow-Status und Prozessregeln.</td>
             </tr>
             <tr>
               <th scope="row">Operating · Unter welchen Bedingungen?</th>
               <td>
-                Auslöser, Fristen, Nachweise und Eskalationen für den konkreten Ablauf festlegen.
+                Legt Auslöser, Fristen, Nachweise und Eskalationen für den konkreten Ablauf fest.
               </td>
             </tr>
           </tbody>
         </table>
         <p>
-          Der gemeinsame Kern enthält die stabilen Entitäten und Beziehungen. Domänenvorlagen
-          beschreiben Felder, Mappings und Workflows für fachliche Kontexte. Die Sprachebene stellt
-          die Begriffe des jeweiligen Teams dar. Die Datenebene hält die Informationen und
-          ergänzenden Attribute bereit.
+          Der Kern enthält die stabilen Entitäten und ihre Beziehungen. Die Domänenvorlagen legen
+          Felder, Mappings und Workflows für ein Fachgebiet fest. Die Sprachebene zeigt die
+          Begriffe, die das Team braucht. In der Datenebene liegen die Informationen samt
+          zusätzlichen Attributen.
         </p>
       </section>
       <section class="chapter" id="arbeitsmodi" aria-labelledby="arbeitsmodi-titel">
@@ -191,12 +191,10 @@
                 <tr>
                   <th scope="row">{{ row.label }}</th>
                   <td>
-                    <b aria-hidden="true">{{ book.execution.software }}</b
-                    >{{ row.software }}
+                    <b aria-hidden="true">{{ book.execution.software }}</b>{{ row.software }}
                   </td>
                   <td>
-                    <b aria-hidden="true">{{ book.execution.trust }}</b
-                    >{{ row.trust }}
+                    <b aria-hidden="true">{{ book.execution.trust }}</b>{{ row.trust }}
                   </td>
                 </tr>
               }
@@ -267,9 +265,9 @@
             <p>«{{ chapter.prompt }}»</p>
           </blockquote>
           <div class="handoff">
-            <h3>Wer entscheidet?</h3>
+            <h3>Entscheid</h3>
             <p>{{ chapter.decision }}</p>
-            <h3>Was bleibt festgehalten?</h3>
+            <h3>Festgehalten</h3>
             <p>{{ chapter.record }}</p>
           </div>
         </section>
@@ -322,16 +320,16 @@
         <h2>Fachliche Grundlagen</h2>
         <p>
           Das Nexpt-Manuskript
-          <cite>Unified Operating Model Framework (UOMF) — Platform-Oriented Revision</cite>
-          beschreibt die Beziehungen zwischen Arbeit, Rollen und Abläufen. Der FHNW-Bericht
-          dokumentiert, wie Erfahrungen aus dem Pilot in das Modell eingeflossen sind. Für den
-          Vergleich mit der Softwareentwicklung erläutert IBM den Entwicklungszyklus. Anthropic
-          zeigt, wie Teams KI in diesen Phasen einsetzen können.
+          <cite>Unified Operating Model Framework (UOMF): Platform-Oriented Revision</cite>
+          beschreibt die Beziehungen zwischen Arbeit, Rollen und Abläufen. Der FHNW-Bericht zeigt,
+          wie Erfahrungen aus dem Pilot ins Modell eingeflossen sind. Zum Vergleich mit der
+          Softwareentwicklung erklärt IBM den Entwicklungszyklus. Anthropic zeigt, wie Teams in
+          diesen Phasen KI einsetzen.
         </p>
         <ul>
           <li>
             <a href="https://www.hermes.admin.ch/de/projektmanagement/phasen.html"
-              >HERMES – Phasen im Projektmanagement</a
+              >HERMES: Phasen im Projektmanagement</a
             >
           </li>
           <li>
@@ -341,12 +339,12 @@
           </li>
           <li>
             <a href="https://www.ibm.com/de-de/think/topics/sdlc"
-              >IBM Think – Software Development Lifecycle</a
+              >IBM Think: Software Development Lifecycle</a
             >
           </li>
           <li>
             <a href="https://claude.com/de/resources/articles/the-ai-native-sdlc-playbook"
-              >Anthropic – Das KI-native SDLC-Playbook</a
+              >Anthropic: Das KI-native SDLC-Playbook</a
             >
             (<a
               href="https://assets.claude.com/5f640b0ae71b855ddd9989d43952da707f62866f.pdf"

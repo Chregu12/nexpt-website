@@ -27,7 +27,7 @@ const popularPages: SearchPage[] = [
   {
     url: '/work/integration/',
     title: 'Suite',
-    text: 'Seht, wie HR, Work, Outline und OpenDirectory Personalprozesse, Aufgaben, Wissen und Zugänge verbinden.',
+    text: 'So greifen HR, Work, Outline und OpenDirectory bei Personalprozessen, Aufgaben, Wissen und Zugängen ineinander.',
   },
 ];
 
@@ -95,7 +95,7 @@ export class Search {
     if (this.indexStatus() === 'error')
       return 'Die Suche ist gerade nicht verfügbar. Nutze diese direkten Einstiege.';
     if (!this.pages()) return 'Beliebte Einstiege';
-    if (!this.terms().length) return 'Alle Themen auf einen Blick';
+    if (!this.terms().length) return 'Alle Themen';
 
     const count = this.results().length;
     if (count === 0) return 'Keine passende Seite gefunden. Versuche einen anderen Begriff.';

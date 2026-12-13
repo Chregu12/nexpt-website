@@ -9,9 +9,9 @@
       und <em>betreiben</em>
     </h1>
     <p class="subpage-lead">
-      Verbindet den Bedarf, die Umsetzung, die Abnahme und den laufenden Betrieb einer Änderung. Ein
-      KI-Agent kann Testberichte einem Auftrag zuordnen und widersprüchliche Befunde sichtbar
-      machen. Das zuständige Team prüft die Nachweise und entscheidet über die Freigabe.
+      Bedarf, Umsetzung, Abnahme und Betrieb einer Änderung hängen hier zusammen. Ein KI-Agent
+      ordnet Testberichte dem Auftrag zu und zeigt widersprüchliche Befunde. Das Team prüft die
+      Nachweise und entscheidet über die Freigabe.
     </p>
     <div class="hero-actions">
       <a class="button" [href]="fragment('beispiel')"
@@ -41,8 +41,8 @@
       <h2 id="entwicklung-phasen-title">Der Lebenszyklus im Team</h2>
       <p>
         Die Phasen gelten für neue Funktionen, Fehlerkorrekturen und Ablösungen. Neue Erkenntnisse
-        können zu einem früheren Schritt zurückführen. Vor einer Übergabe prüft die zuständige
-        Person die Nachweise und hält den Entscheid fest.
+        schicken euch manchmal einen Schritt zurück. Vor jeder Übergabe prüft eine Person die
+        Nachweise und hält den Entscheid fest.
       </p>
     </div>
     <ol class="entwicklung-grid" role="list">
@@ -58,25 +58,26 @@
       <article>
         <h3>Kapazität gemeinsam planen</h3>
         <p>
-          Führt Vorhaben, Störungen und technische Schulden im selben Überblick. Begrenzt parallele
-          Arbeit, macht Blockaden sichtbar und plant Kapazität für den Betrieb ein. Priorisiert neue
-          Arbeit mit den betroffenen Teams.
+          Führt Vorhaben, Störungen und technische Schulden in einer Übersicht. Begrenzt die
+          parallele Arbeit, macht Blockaden sichtbar und reserviert Kapazität für den Betrieb.
+          Priorisiert neue Arbeit gemeinsam mit den betroffenen Teams.
         </p>
       </article>
       <article>
         <h3>Prüftiefe nach Risiko wählen</h3>
         <p>
           Für kleine, leicht umkehrbare Änderungen genügen oft ein Ticket, ein Review und gezielte
-          Tests. Bei Datenmigrationen oder geänderten Zugriffen legt ihr zusätzliche Prüfungen, die
-          beteiligten Fachrollen und den geprobten Rückweg vor Beginn fest.
+          Tests. Bei Datenmigrationen oder geänderten Zugriffen legt ihr vor dem Start fest, welche
+          zusätzlichen Prüfungen nötig sind, welche Fachrollen mitreden und wie ihr den Rückweg
+          probt.
         </p>
       </article>
       <article>
         <h3>Aus Ergebnissen lernen</h3>
         <p>
           Vergleicht in der regelmässigen Teamrunde Nutzen, Rückmeldungen und Betriebswerte mit dem
-          Ziel. Legt für jede vereinbarte Verbesserung eine verantwortliche Person und einen Termin
-          für die Wirkungskontrolle fest.
+          Ziel. Jede vereinbarte Verbesserung bekommt eine verantwortliche Person und einen Termin,
+          an dem ihr die Wirkung kontrolliert.
         </p>
       </article>
     </div>
@@ -86,23 +87,23 @@
     <div class="entwicklung-heading">
       <h2 id="entwicklung-spur-title">Vom Auftrag zum Nachweis</h2>
       <p>
-        Das Work-Ticket ist der Einstieg. Verlinkt die beteiligten Dokumente und Artefakte über
-        dieselbe Ticket-ID. So lässt sich ein Entscheid bis zur geprüften Version und ihrem Betrieb
-        nachvollziehen.
+        Das Work-Ticket ist der Einstieg. Verlinkt alle beteiligten Dokumente und Artefakte über
+        dieselbe Ticket-ID. Dann könnt ihr einen Entscheid bis zur geprüften Version und zu ihrem
+        Betrieb zurückverfolgen.
       </p>
     </div>
     <dl class="entwicklung-tools">
       <div>
         <dt>Nexpt Work</dt>
         <dd>
-          Führt Ziel, Priorität, Verantwortung, nächsten Schritt und Abnahmekriterien. Verknüpft
+          Hält Ziel, Priorität, Verantwortung, nächsten Schritt und Abnahmekriterien fest. Verknüpft
           Entscheide, Code, Abnahme und Release mit dem Auftrag.
         </dd>
       </div>
       <div>
         <dt>Nexpt Outline</dt>
         <dd>
-          Hält Varianten, Begründungen, Anleitungen und Betriebswissen fest. Ein Entscheid nennt
+          Sammelt Varianten, Begründungen, Anleitungen und Betriebswissen. Ein Entscheid nennt
           Datum, verantwortliche Person, Belege und allfällige Auflagen.
         </dd>
       </div>
@@ -110,23 +111,22 @@
         <dt>Git und CI/CD</dt>
         <dd>
           Der Pull Request verweist auf Ticket und Entscheid. Review, Testlauf und versioniertes
-          Paket belegen, welche Änderung geprüft wurde. Die Auslieferung referenziert genau dieses
-          Paket.
+          Paket belegen, welche Änderung geprüft wurde. Ausgeliefert wird genau dieses Paket.
         </dd>
       </div>
       <div>
         <dt>KI-Assistenz</dt>
         <dd>
-          Ein Agent kann Testberichte und Rückmeldungen zum Ticket zusammenfassen. Er nennt seine
-          Quellen und markiert widersprüchliche Belege. Die zuständige Person prüft die Originale,
+          Ein Agent fasst Testberichte und Rückmeldungen zum Ticket zusammen. Er nennt seine Quellen
+          und markiert widersprüchliche Belege. Eine verantwortliche Person prüft die Originale,
           fordert Nacharbeit an oder zeichnet die Freigabe im Release-Eintrag ab.
         </dd>
       </div>
       <div>
         <dt>Release und Betrieb</dt>
         <dd>
-          Release-Eintrag und Monitoring verbinden Paket, Umgebung, Freigabe und Messwerte. Vorfälle
-          und Folgeaufgaben führen zurück zum betroffenen Release und zum Work-Ticket.
+          Release-Eintrag und Monitoring verbinden Paket, Umgebung, Freigabe und Messwerte. Von
+          Vorfällen und Folgeaufgaben kommt ihr zurück zum betroffenen Release und zum Work-Ticket.
         </dd>
       </div>
     </dl>
@@ -146,19 +146,20 @@
         <h3>Ausnahmen bewusst freigeben</h3>
         <p>
           Bei einer dringenden Störung kann die Release-Verantwortung einen verkürzten Ablauf
-          freigeben. Erfasst im Ticket den Grund, das Restrisiko, die Ersatzprüfung, die
-          verantwortliche Person und die Frist zur Nachprüfung. Verbindliche Pflichtprüfungen
-          bleiben Voraussetzung. Fehlt die Freigabe, bleibt der Release blockiert.
+          freigeben. Haltet im Ticket fest: Grund, Restrisiko, Ersatzprüfung, verantwortliche Person
+          und Frist für die Nachprüfung. Verbindliche Pflichtprüfungen gelten trotzdem. Ohne
+          Freigabe bleibt der Release blockiert.
         </p>
       </article>
       <article class="entwicklung-card">
         <h3>Den Betrieb wieder stabilisieren</h3>
         <p>
-          Definiert vor dem Release, wer bei welchen Messwerten stoppt und wie der Rückweg geprüft
-          wird. Je nach Änderung deaktiviert der Betrieb einen Schalter, spielt eine kompatible
+          Legt vor dem Release fest, wer bei welchen Messwerten stoppt und wie ihr den Rückweg
+          prüft. Je nach Änderung schaltet der Betrieb eine Funktion ab, spielt eine kompatible
           Vorversion ein oder setzt eine vorbereitete Korrektur um. Bei Datenänderungen prüft er
-          zuerst die Datenverträglichkeit und den Erhalt neuer Einträge. Danach prüft er Funktion
-          und Messwerte, informiert die Betroffenen und verknüpft Vorfall und Nacharbeit.
+          zuerst, ob die Daten verträglich sind und neue Einträge erhalten bleiben. Danach
+          kontrolliert er Funktion und Messwerte, informiert die Betroffenen und verknüpft Vorfall
+          und Nacharbeit.
         </p>
       </article>
     </div>
@@ -172,9 +173,9 @@
     <div class="entwicklung-heading">
       <h2 id="entwicklung-beispiel-title">Teamanfragen nach Status filtern</h2>
       <p>
-        Der Support möchte offene Anfragen schneller finden. Der fiktive Auftrag NW-42 zeigt, wie
-        ein Team den Statusfilter vorbereitet, testet und freigibt. Wählt im Beispiel den Messwert
-        für den nächsten Rollout-Entscheid.
+        Der Support will offene Anfragen schneller finden. Der fiktive Auftrag NW-42 zeigt, wie ein
+        Team den Statusfilter vorbereitet, testet und freigibt. Wählt im Beispiel den Messwert für
+        den nächsten Rollout-Entscheid.
       </p>
     </div>
     <div class="entwicklung-walkthrough">
@@ -229,7 +230,8 @@
                       Empfehlung anhand der Messung: <strong>{{ result.title }}.</strong>
                     </p>
                     <p>
-                      Ihr verantwortet den Betrieb. Prüft zusätzlich die Rückmeldungen des Supports.
+                      Ihr verantwortet den Betrieb. Schaut zusätzlich in die Rückmeldungen des
+                      Supports.
                     </p>
                     <div class="entwicklung-decisions">
                       <button type="button" (click)="decision.set(result.action)">
@@ -270,9 +272,9 @@
       </ol>
     </div>
     <details class="entwicklung-reference">
-      <summary>Messwerte und Entscheidmöglichkeiten im fiktiven Fall</summary>
+      <summary>Messwerte und Entscheidoptionen im fiktiven Fall</summary>
       <p>
-        Nach der Messung entsteht eine Empfehlung. Die zuständige Person bestätigt den Entscheid.
+        Aus der Messung folgt eine Empfehlung. Eine verantwortliche Person bestätigt den Entscheid.
       </p>
       <dl>
         @for (measurement of measurements; track measurement.p95) {

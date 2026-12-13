@@ -130,7 +130,7 @@ test('Messung und menschlicher Entscheid bleiben im Beispiel getrennte Schritte'
   await expect(page.getByText('Euer Entscheid im Beispiel')).toHaveCount(0);
   await page.getByRole('button', { name: 'Filter zurückrollen bestätigen' }).click();
   await expect(
-    page.locator('.entwicklung-outcome').getByText(/Der Betrieb deaktiviert den Feature-Schalter/),
+    page.locator('.entwicklung-outcome').getByText(/Der Betrieb schaltet den Feature-Schalter aus/),
   ).toBeVisible();
 });
 
@@ -411,9 +411,9 @@ test('Abbildung 1 enthält die fünf Stationen und die vollständige Zuordnung',
   await page.keyboard.press('Enter');
   await expect(table).toBeVisible();
   await expect(table.getByRole('columnheader')).toHaveText([
-    'Work — Was?',
-    'Organization — Wer?',
-    'Process — Wie?',
+    'Work: Was?',
+    'Organization: Wer?',
+    'Process: Wie?',
   ]);
   await expect(table.getByRole('cell')).toHaveText([
     'goal',
@@ -467,7 +467,7 @@ test('Das Framework hat Artikeldaten, ein Titelbild und einen kopierbaren Link',
   await expect(cover.locator('img')).toHaveAttribute('src', '/playbook/titel.webp');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    'Vertieft das Unified Operating Model Framework mit Arbeitsebenen, Rollen, Arbeitsprofilen und Beispielen für Projektübergabe und Betrieb.',
+    'Das Unified Operating Model Framework im Detail: Arbeitsebenen, Rollen, Arbeitsprofile und Beispiele für die Projektübergabe und den Betrieb.',
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',

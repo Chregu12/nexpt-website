@@ -1,74 +1,70 @@
 {
   "article": {
     "title": "UOMF-Architektur für Projekt und Betrieb",
-    "description": "Das Unified Operating Model Framework (UOMF) verbindet Ergebnisse, zuständige Rollen, Prozesse und operative Regeln. Die Architektur hilft euch, dieselben Auftragsinformationen für Projektarbeit und laufenden Betrieb zu verwenden. Dieser Artikel zeigt, wie Arbeitsmodelle, Rollen, Ausführung und Entscheidnachweise zusammenwirken.",
+    "description": "Das Unified Operating Model Framework (UOMF) verbindet Ergebnisse, Rollen, Prozesse und operative Regeln. So nutzt ihr dieselben Auftragsinformationen für Projektarbeit und laufenden Betrieb. Der Artikel zeigt, wie Arbeitsmodelle, Rollen, Ausführung und Entscheidnachweise zusammenspielen.",
     "category": "Best Practices",
     "product": "Nexpt Work",
-    "tags": [
-      "UOMF",
-      "KI",
-      "Projekt und Betrieb"
-    ],
+    "tags": ["UOMF", "KI", "Projekt und Betrieb"],
     "author": "Nexpt",
     "date": "2026-12-05",
     "modified": "2026-12-08"
   },
   "captions": {
-    "architektur": "Die Architekturübersicht zeigt Fachsprache, Domänenvorlagen, Kerndimensionen und das gemeinsame Datenmodell. Die operative Dimension ergänzt die Bedingungen für Ausführung und Übergabe.",
-    "kreislauf": "Bei wiederkehrenden Störungen prüft das Betriebsteam die Fälle. Es kann den Ablauf selbst verbessern oder eine grössere Änderung als Projekt anstossen.",
-    "entscheid": "Zu einem Entscheid gehören die gültige Regel, der geprüfte Beleg und die Person, die freigegeben oder eine Klärung verlangt hat.",
-    "fachsprache": "Auch ein Projektteam kann seine Aufgaben «Tickets» nennen. Die Bezeichnung und den Arbeitsmodus erfasst es getrennt."
+    "architektur": "Die Übersicht zeigt Fachsprache, Domänenvorlagen, Kerndimensionen und das gemeinsame Datenmodell. Die operative Dimension ergänzt die Bedingungen für Ausführung und Übergabe.",
+    "kreislauf": "Bei wiederkehrenden Störungen prüft das Betriebsteam die Fälle. Es verbessert den Ablauf selbst oder stösst für eine grössere Änderung ein Projekt an.",
+    "entscheid": "Zu einem Entscheid gehören die gültige Regel, der geprüfte Beleg und der Name der Person, die freigegeben oder eine Klärung verlangt hat.",
+    "fachsprache": "Auch ein Projektteam darf seine Aufgaben «Tickets» nennen. Bezeichnung und Arbeitsmodus erfasst es getrennt."
   },
-  "openingTitle": "Wie sich mehrere Arbeitsweisen verbinden lassen",
-  "intro": "Die Projektleitung kann bei der Einführung eines Störungsportals mit HERMES arbeiten, während das Entwicklungsteam die Meldefunktion in einem Scrum-Sprint erprobt. Im UOMF gehört die getestete Funktion zum vereinbarten Projektergebnis. Die Projektleitung sieht, welche Ergebnisse zur Abnahme bereitstehen.",
-  "modelText": "verbindet Arbeit, Rollen, Prozesse und operative Regeln. Es beschreibt, wer ein Ergebnis liefert, welche Regeln für den Auftrag gelten und wer bei einer Ausnahme übernimmt.",
+  "openingTitle": "Mehrere Arbeitsweisen verbinden",
+  "intro": "Bei der Einführung eines Störungsportals arbeitet die Projektleitung vielleicht mit HERMES, während das Entwicklungsteam die Meldefunktion in einem Scrum-Sprint erprobt. Im UOMF gehört die getestete Funktion zum vereinbarten Projektergebnis. Die Projektleitung sieht, welche Ergebnisse zur Abnahme bereitstehen.",
+  "modelText": "verbindet Arbeit, Rollen, Prozesse und operative Regeln. Es hält fest, wer ein Ergebnis liefert, welche Regeln für den Auftrag gelten und wer bei einer Ausnahme übernimmt.",
   "methodTitle": "Architektur für Projekt und Betrieb",
   "workModes": {
     "title": "Projektarbeit und laufender Betrieb",
-    "project": "Ein Projekt hat ein vereinbartes Ziel und einen Abschluss. Beim Störungsportal richtet das Projektteam den Meldeweg ein und erprobt ihn. Sobald der Betrieb die getestete Funktion und die offenen Fälle übernimmt, ist das vereinbarte Projektergebnis erreicht.",
-    "operations": "Der laufende Betrieb erbringt die Leistung auf Dauer. Das Serviceteam hält den Meldeweg verfügbar und bearbeitet Störungen. Ein Ticket kann abgeschlossen werden, während die Verantwortung für den Service fortbesteht.",
-    "handover": "Bei einer Übergabe kann die KI offene Tickets und Belege zusammenstellen. Die betriebsverantwortliche Person prüft die Unterlagen und entscheidet über die Übernahme. Häufen sich Störungen, kann der Betrieb die Ursachen untersuchen und eine Verbesserung oder ein neues Vorhaben anstossen."
+    "project": "Ein Projekt hat ein vereinbartes Ziel und ein Ende. Beim Störungsportal baut das Projektteam den Meldeweg auf und testet ihn. Sobald der Betrieb die getestete Funktion und die offenen Fälle übernimmt, ist das Projektergebnis erreicht.",
+    "operations": "Der laufende Betrieb erbringt die Leistung auf Dauer. Das Serviceteam hält den Meldeweg verfügbar und bearbeitet Störungen. Ein Ticket ist irgendwann erledigt, die Verantwortung für den Service bleibt.",
+    "handover": "Bei der Übergabe stellt die KI offene Tickets und Belege zusammen. Die betriebsverantwortliche Person prüft die Unterlagen und entscheidet über die Übernahme. Häufen sich Störungen, sucht der Betrieb die Ursachen und stösst eine Verbesserung oder ein neues Vorhaben an."
   },
   "chapters": [
     {
       "id": "auftrag-klaeren",
-      "title": "Woran erkennt ihr, dass der Auftrag erfüllt ist?",
-      "lead": "Einigt euch vor dem Start darauf, welches Ergebnis gebraucht wird und welcher Beleg für die Abnahme zählt.",
-      "project": "Legt der ausführenden und der abnehmenden Person denselben Auftrag vor. Woran würden beide erkennen, dass er abgeschlossen ist? Haltet Unterschiede fest und vereinbart ein gemeinsames Kriterium.",
-      "operations": "Nehmt einen kürzlich abgeschlossenen Auftrag. Lässt sich das Ergebnis mit der gültigen Anleitung und dem hinterlegten Beleg bestätigen? Schreibt auf, wo ihr nachfragen musstet.",
+      "title": "Woran ihr einen erfüllten Auftrag erkennt",
+      "lead": "Einigt euch vor dem Start darauf, welches Ergebnis ihr braucht und welcher Beleg für die Abnahme zählt.",
+      "project": "Legt der ausführenden und der abnehmenden Person denselben Auftrag vor. Beide sagen, woran sie den Abschluss erkennen würden. Haltet die Unterschiede fest und einigt euch auf ein gemeinsames Kriterium.",
+      "operations": "Nehmt einen kürzlich abgeschlossenen Auftrag. Könnt ihr das Ergebnis mit der gültigen Anleitung und dem hinterlegten Beleg bestätigen? Schreibt auf, wo ihr nachfragen musstet.",
       "prompt": "Lies Auftrag und Anleitung. Liste die Bedingungen für die Abnahme auf und nenne jeweils die Fundstelle. Welche Bedingung ist unklar? Wer kann sie klären?",
-      "decision": "Die auftraggebende Person bestätigt Ziel und Abnahmekriterien mit dem Fachteam und benennt die Person, die freigeben darf.",
-      "record": "Im Auftrag stehen das vereinbarte Ergebnis, die gültige Fassung der Regel und die Zuständigkeit für offene Fragen.",
+      "decision": "Die auftraggebende Person bestätigt Ziel und Abnahmekriterien mit dem Fachteam und nennt, wer freigeben darf.",
+      "record": "Im Auftrag stehen das vereinbarte Ergebnis, die gültige Fassung der Regel und die Person, die offene Fragen klärt.",
       "shortTitle": "Auftrag klären"
     },
     {
       "id": "ablauf-entwerfen",
-      "title": "Wer übernimmt den nächsten Schritt?",
+      "title": "Wer den nächsten Schritt übernimmt",
       "shortTitle": "Ablauf entwerfen",
       "lead": "Spielt eine Übergabe vom Eingang bis zur Abnahme durch. Geht den Weg auch für einen Auftrag, bei dem eine Angabe fehlt.",
-      "project": "Zeichnet mit den beteiligten Rollen auf, was sie erhalten, prüfen und weitergeben. Vereinbart, an wen eine Rückfrage geht und wann der Auftrag wieder zur Abnahme kommt.",
+      "project": "Zeichnet mit den beteiligten Rollen auf, was sie erhalten, prüfen und weitergeben. Legt fest, an wen eine Rückfrage geht und wann der Auftrag wieder zur Abnahme kommt.",
       "operations": "Lasst die empfangende Person einen Auftrag mit ihren üblichen Zugriffsrechten öffnen. Findet sie Regel und Originalbeleg? Kann sie eine Rückfrage an der richtigen Stelle hinterlegen?",
       "prompt": "Skizziere aus dem bestätigten Auftrag den Ablauf. Nenne für jede Übergabe die Rolle, den benötigten Beleg und den nächsten Schritt. Zeige auch den Weg bei einem Widerspruch.",
       "decision": "Die Prozessverantwortliche geht beide Wege mit den Beteiligten durch. Sie bestätigt den Ablauf, wenn auch für die Ausnahme jemand zuständig ist.",
-      "record": "Die Ablaufskizze nennt je Übergabe den Nachweis, die übernehmende Rolle und die vereinbarte Antwortfrist."
+      "record": "Die Ablaufskizze nennt je Übergabe den Nachweis, die übernehmende Rolle und die Antwortfrist."
     },
     {
       "id": "vorlage-erstellen",
-      "title": "Welche Angaben gehören in die Vorlage?",
+      "title": "Welche Angaben in die Vorlage gehören",
       "shortTitle": "Vorlage erstellen",
-      "lead": "Ein Probeauftrag zeigt, ob die Vorlage im Alltag trägt. Verwendet dafür dieselben Werkzeuge und Zugänge wie das spätere Team.",
-      "project": "Übertragt die Abnahmekriterien in eine Arbeitsvorlage. Legt fest, welche Angaben aus dem Auftrag kommen und welche erst bei der Ausführung entstehen. Verlinkt das Original dort, wo jemand es prüfen muss.",
+      "lead": "Ein Probeauftrag zeigt, ob die Vorlage im Alltag taugt. Nehmt dafür dieselben Werkzeuge und Zugänge wie das spätere Team.",
+      "project": "Übertragt die Abnahmekriterien in eine Arbeitsvorlage. Entscheidet, welche Angaben aus dem Auftrag kommen und welche erst bei der Ausführung entstehen. Verlinkt das Original dort, wo jemand es prüfen muss.",
       "operations": "Füllt die Vorlage für einen typischen Auftrag aus. Die nächste Person prüft, ob sie den Beleg öffnen und seine Herkunft erkennen kann. Streicht Felder, die niemand für die Arbeit oder den Entscheid braucht.",
       "prompt": "Entwirf aus der bestätigten Ablaufskizze eine Vorlage. Nenne je Feld die Quelle und die Rolle, die es ausfüllt. Lass Werte offen, die erst während der Ausführung feststehen.",
-      "decision": "Die für die Vorlage zuständige Person prüft den Entwurf am Probeauftrag und gibt die Fassung zum Testen frei.",
-      "record": "Speichert zusammen mit der Vorlagenfassung einen ausgefüllten Probeauftrag. So lässt sich ein Fehler später unter denselben Bedingungen nachstellen."
+      "decision": "Die Person, die für die Vorlage zuständig ist, prüft den Entwurf am Probeauftrag und gibt die Fassung zum Testen frei.",
+      "record": "Speichert zusammen mit der Vorlagenfassung einen ausgefüllten Probeauftrag. So könnt ihr einen Fehler später unter denselben Bedingungen nachstellen."
     },
     {
       "id": "checkliste-erproben",
-      "title": "Erkennt die Prüfung auch den Fehlerfall?",
-      "lead": "Gebt der KI einen Prüfweg, den sie selbst ausführen kann. In der Softwareentwicklung kann sie Tests ausführen, einen Build starten oder einen Screenshot mit der erwarteten Ansicht vergleichen.",
+      "title": "Ob die Prüfung auch den Fehlerfall erkennt",
+      "lead": "Gebt der KI einen Prüfweg, den sie selbst ausführen kann. In der Softwareentwicklung führt sie Tests aus, startet einen Build oder vergleicht einen Screenshot mit der erwarteten Ansicht.",
       "project": "Wer den KI-Auftrag einrichtet, legt die erwarteten Ergebnisse vorab fest. Ein belegter Auftrag soll zur Abnahme gelangen. Ein Auftrag mit widersprüchlichem Beleg soll eine Rückfrage auslösen.",
-      "operations": "Lasst die Person, die den Ablauf später nutzt, beide Fälle bearbeiten. Ist erkennbar, warum der zweite Auftrag offen bleibt und wer die Abweichung klärt?",
+      "operations": "Lasst die Person, die den Ablauf später nutzt, beide Fälle bearbeiten. Sieht sie, warum der zweite Auftrag offen bleibt und wer die Abweichung klärt?",
       "prompt": "Führe die vereinbarten Prüffälle aus. Weicht das Ergebnis vom Soll ab, korrigiere den Entwurf und teste erneut. Behalte Testdaten und Soll-Ergebnisse bei. Fehlt dir eine Quelle, nenne die offene Frage.",
       "decision": "Die Projektleitung prüft die Testergebnisse und entscheidet über die Freigabe. Bleibt ein Widerspruch offen, klärt ihn die Person, die den Originalbeleg beurteilen kann.",
       "record": "Haltet Soll, Ist und Fundstelle je Fall fest. Verlinkt beim Nachtest die korrigierte Fassung und den vorherigen Fehlversuch.",
@@ -76,28 +72,28 @@
     },
     {
       "id": "betrieb-uebernehmen",
-      "title": "Kann der Betrieb den nächsten Auftrag selbst übernehmen?",
-      "lead": "Die Übergabe ist gelungen, wenn das Betriebsteam auch einen offenen Auftrag ohne Hilfe der Projektleitung weiterführen kann.",
+      "title": "Ob der Betrieb den nächsten Auftrag selbst übernehmen kann",
+      "lead": "Die Übergabe ist gelungen, wenn das Betriebsteam auch einen offenen Auftrag ohne Hilfe der Projektleitung weiterführt.",
       "project": "Übergebt die freigegebene Fassung, die Anleitung und die offenen Fälle. Geht einen davon gemeinsam durch. Wer wartet auf welche Antwort, und bis wann?",
-      "operations": "Übernehmt den nächsten Auftrag mit der übergebenen Fassung. Prüft, ob ihr die Quellen erreicht und Rückfragen zuordnen könnt. Fehlt ein Nachweis, bleibt der Fall bis zur Klärung offen.",
+      "operations": "Übernehmt den nächsten Auftrag mit der übergebenen Fassung. Prüft, ob ihr die Quellen erreicht und Rückfragen zuordnen könnt. Fehlt ein Nachweis, bleibt der Fall offen, bis er geklärt ist.",
       "prompt": "Erstelle aus den freigegebenen Aufträgen eine Übergabeliste. Nenne für jeden offenen Fall die letzte geprüfte Quelle, die ausstehende Antwort, die zuständige Person und den Termin.",
-      "decision": "Die Betriebsverantwortliche bestätigt die Übernahme des Ablaufs. Über den Abschluss eines einzelnen Auftrags entscheidet weiterhin die dafür benannte Person.",
+      "decision": "Die Betriebsverantwortliche bestätigt die Übernahme des Ablaufs. Ob ein einzelner Auftrag abgeschlossen ist, entscheidet weiterhin die dafür benannte Person.",
       "record": "Im Übergabeprotokoll stehen die übernommene Fassung, die offenen Punkte mit Frist und die Ansprechperson für den Betrieb.",
       "shortTitle": "In den Betrieb übergeben"
     },
     {
       "id": "wirkung-nachpruefen",
-      "title": "Was hat sich im Alltag verbessert?",
-      "lead": "Vereinbart vor der Änderung, woran ihr ihre Wirkung erkennen wollt. Eine mögliche Frage ist, bei wie vielen Aufträgen vor dem Abschluss eine Rückfrage nötig war.",
-      "project": "Vergleicht ähnliche Aufträge aus einem Zeitraum vor und einem nach der Änderung. Haltet fest, wie viele ihr betrachtet habt. Bei wenigen Fällen lohnt sich der Blick in jeden einzelnen Auftrag.",
+      "title": "Was sich im Alltag verbessert hat",
+      "lead": "Vereinbart vor der Änderung, woran ihr ihre Wirkung erkennen wollt. Zum Beispiel: Bei wie vielen Aufträgen war vor dem Abschluss eine Rückfrage nötig?",
+      "project": "Vergleicht ähnliche Aufträge aus einem Zeitraum vor und einem nach der Änderung. Haltet fest, wie viele ihr angeschaut habt. Bei wenigen Fällen lohnt sich ein Blick in jeden einzelnen Auftrag.",
       "operations": "Geht wiederkehrenden Rückfragen nach. Ein unleserlicher Beleg verlangt eine andere Änderung als ein fehlendes Leserecht. Verknüpft jede vermutete Ursache mit den Fällen, an denen ihr sie prüfen könnt.",
       "prompt": "Ordne die Rückfragen nach belegter Ursache. Nenne je Gruppe die Anzahl und die zugehörigen Aufträge. Lass Fälle mit unbekannter Ursache offen. Welche Änderung könnten wir im nächsten Durchlauf prüfen?",
-      "decision": "Die Prozessverantwortliche entscheidet mit dem Betrieb, ob die Fassung bestehen bleibt, eine Anpassung genügt oder ein neues Vorhaben nötig ist.",
+      "decision": "Die Prozessverantwortliche entscheidet mit dem Betrieb, ob die Fassung bleibt, eine Anpassung genügt oder ein neues Vorhaben nötig ist.",
       "record": "Zum Entscheid gehören der Vergleichszeitraum, die herangezogenen Fälle und der nächste Prüftermin.",
       "shortTitle": "Wirkung nachprüfen"
     }
   ],
-  "worksheetIntro": "Wählt einen Auftrag, der bei der letzten Übergabe ins Stocken geraten ist. Nutzt die sechs Fragen, um eine Änderung für den nächsten vergleichbaren Fall zu vereinbaren.",
+  "worksheetIntro": "Wählt einen Auftrag, der bei der letzten Übergabe ins Stocken geraten ist. Mit den sechs Fragen vereinbart ihr eine Änderung für den nächsten vergleichbaren Fall.",
   "worksheet": [
     {
       "label": "Ergebnis",
@@ -126,7 +122,7 @@
   ],
   "example": {
     "title": "Ein Wartungsauftrag mit falschem Anhang",
-    "context": "Im Auftrag für die Lüftungsanlage L-17 steht «erledigt». Das unterschriebene Prüfprotokoll nennt L-12. Die KI markiert die beiden Fundstellen. Ob die falsche Datei angehängt oder eine andere Anlage gewartet wurde, klärt die Technikerin. Bis dahin lässt die Schichtleitung den Auftrag offen.",
+    "context": "Im Auftrag für die Lüftungsanlage L-17 steht «erledigt». Das unterschriebene Prüfprotokoll nennt aber L-12. Die KI markiert beide Fundstellen. Die Technikerin klärt, ob jemand die falsche Datei angehängt oder eine andere Anlage gewartet hat. Bis dahin lässt die Schichtleitung den Auftrag offen.",
     "entry": "«Das Originalprotokoll für L-17 liegt vor. Kennung und Wartungsdatum stimmen mit dem Auftrag überein. Die Unterschrift ist geprüft. Wartung abgenommen.» Die Schichtleitung verlinkt das geprüfte Original und zeichnet den Eintrag mit Datum und Namen ab."
   },
   "stages": [
@@ -147,13 +143,13 @@
     {
       "name": "Umsetzen",
       "traditional": "Eine Person richtet die Vorlage ein und legt einen Probeauftrag an.",
-      "ai": "Die KI entwirft Felder und Quellenverweise. Die für die Vorlage zuständige Person prüft sie am Probeauftrag.",
+      "ai": "Die KI entwirft Felder und Quellenverweise. Die Person, die für die Vorlage zuständig ist, prüft sie am Probeauftrag.",
       "artifact": "Versionierte Vorlage und Probeauftrag",
       "owner": "Für die Vorlage zuständige Person"
     },
     {
       "name": "Prüfen",
-      "traditional": "Fehler zeigen sich bei der Abnahme oder erst im Betrieb. Dann muss eine Person die Ergebnisse einzeln nachprüfen.",
+      "traditional": "Fehler zeigen sich bei der Abnahme oder erst im Betrieb. Dann muss jemand die Ergebnisse einzeln nachprüfen.",
       "ai": "Die KI testet ihren Entwurf, korrigiert ihn bei Bedarf und wiederholt die Prüfung. Zur Freigabe liegen Prüfergebnisse und offene Fragen vor.",
       "artifact": "Prüfprotokoll mit Ergebnissen und offenen Punkten",
       "owner": "Projektleitung"
@@ -168,27 +164,27 @@
     {
       "name": "Weiterentwickeln",
       "traditional": "Der Betrieb bespricht auffällige Einzelfälle und schlägt Änderungen vor.",
-      "ai": "Die KI ordnet Rückmeldungen nach belegter Ursache. Das Team wählt die nächste Änderung und vereinbart, wie es ihre Wirkung prüft.",
+      "ai": "Die KI ordnet Rückmeldungen nach belegter Ursache. Das Team wählt die nächste Änderung und legt fest, wie es ihre Wirkung prüft.",
       "artifact": "Änderungsentscheid mit Prüftermin",
       "owner": "Prozessverantwortliche Person"
     }
   ],
   "pilot": {
     "title": "Warum Arbeitsmodus und Fachsprache getrennt erfasst werden",
-    "observation": "Im sechswöchigen Pilot bei einem Schweizer KMU nutzte die Leitung des Projektmanagementbüros das Portfolio-Dashboard. Das Betriebsteam koordinierte Wartung und Störungen weiterhin per E-Mail, in Tabellen und in einem eigenen Ticketsystem. Ein Teil der laufenden Arbeit fehlte damit in der Projektansicht.",
-    "decision": "Im Pilot deckte die Jira-Anbindung nur einen Teil der Arbeit ab. Für die Weiterentwicklung sah das Team deshalb vor, Projektaufträge und laufende Fälle gemeinsam abzubilden. Mit dem Arbeitsmodus lassen sich für eine Wartung andere Regeln hinterlegen als für eine Projektabnahme. Die Fachsprache wählt jedes Team unabhängig davon. So kann derselbe Aufgabentyp «Task», «Auftrag» oder «Ticket» heissen.",
-    "application": "Der Pilot beschreibt einen einzelnen Unternehmensfall. Die KI-Aufträge und der Wartungsauftrag auf dieser Seite sind ausgearbeitete Anwendungsbeispiele des Modells."
+    "observation": "Im sechswöchigen Pilot bei einem Schweizer KMU nutzte die Leitung des Projektmanagementbüros das Portfolio-Dashboard. Das Betriebsteam koordinierte Wartung und Störungen weiterhin per E-Mail, in Tabellen und in einem eigenen Ticketsystem. Ein Teil der laufenden Arbeit fehlte deshalb in der Projektansicht.",
+    "decision": "Im Pilot deckte die Jira-Anbindung nur einen Teil der Arbeit ab. Fürs weitere Vorgehen wollte das Team darum Projektaufträge und laufende Fälle gemeinsam abbilden. Über den Arbeitsmodus lassen sich für eine Wartung andere Regeln hinterlegen als für eine Projektabnahme. Die Fachsprache wählt jedes Team unabhängig davon. Derselbe Aufgabentyp kann «Task», «Auftrag» oder «Ticket» heissen.",
+    "application": "Der Pilot beschreibt einen einzelnen Unternehmensfall. Die KI-Aufträge und der Wartungsauftrag auf dieser Seite sind ausgearbeitete Beispiele für das Modell."
   },
   "execution": {
     "title": "Arbeitsmuster und Operating Profiles",
-    "intro": "Wenn das Störungsportal ausfällt, eröffnet der Service Desk einen Fall. Der Workflow zeigt den Status des Falls. Das Execution Pattern beschreibt, wer welche Eingabe erhält, welche Tätigkeit daraus folgt und welches Resultat die Ausführung belegt.",
+    "intro": "Fällt das Störungsportal aus, eröffnet der Service Desk einen Fall. Der Workflow zeigt den Status des Falls. Das Execution Pattern beschreibt, wer welche Eingabe erhält, welche Tätigkeit daraus folgt und welches Resultat die Ausführung belegt.",
     "patternTitle": "Von der Meldung zur Behebung",
     "pattern": "Input → Actor → Activity → Output",
     "example": "Die Störungsmeldung liefert den Input. Der Bereitschaftsdienst prüft die Ursache und behebt die Störung. Das Prüfprotokoll hält fest, ob und wie der Meldeweg wieder funktioniert.",
-    "controlTitle": "Welche Regel greift im Betrieb?",
-    "control": "Der Arbeitsmodus beschreibt die Art der Arbeit. Das Operating Profile ergänzt ihre Auslöser, Fristen und Eskalationswege. Ein Agent kann Meldung und Prüfprotokoll zusammenführen und auf fehlende Angaben hinweisen. Die zuständige Person entscheidet, ob der Dienst wieder freigegeben wird.",
+    "controlTitle": "Die Regel im Betrieb",
+    "control": "Der Arbeitsmodus beschreibt die Art der Arbeit. Das Operating Profile ergänzt Auslöser, Fristen und Eskalationswege. Ein Agent kann Meldung und Prüfprotokoll zusammenführen und auf fehlende Angaben hinweisen. Die zuständige Person entscheidet, ob der Dienst wieder freigegeben wird.",
     "profileTitle": "Dieselbe Arbeitskarte in zwei Fachsprachen",
-    "profileIntro": "Die folgenden Karten sind fiktive Fälle aus der UOMF-Modellbeschreibung. Sie zeigen, wie Eingaben, Zuständigkeit und Ergebnis in verschiedenen Bereichen erfasst werden können.",
+    "profileIntro": "Die folgenden Karten sind fiktive Fälle aus der UOMF-Modellbeschreibung. Sie zeigen, wie verschiedene Bereiche Eingaben, Zuständigkeit und Ergebnis erfassen.",
     "software": "Softwareteam im SAFe-Projekt",
     "trust": "Treuhandbüro im Jahresabschluss",
     "rows": [
