@@ -1,0 +1,11 @@
+{
+  "name": "nexpt-seo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SEO-Microservice für nexpt.ch: Medien-Metadaten, Seiten-SEO, Analyse wie Yoast, Connectoren für Ghost und Website",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": {}
+}

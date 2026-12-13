@@ -3,6 +3,17 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Toasts } from '../../core/toast.service';
 import { MediaIndex } from './media-index.service';
 import { MediaThumb } from './media-thumb';
+import { MediaSeoForm } from './media-seo-form';
+import { MediaSeoService } from './media-seo.service';
+import {
+  SeoFilter,
+  countNoAlt,
+  filterBySeo,
+  metaKey,
+  needsAlt,
+  noAltText,
+  seoStatus,
+} from './media-seo-model';
 import {
   KIND_LABEL,
   MediaFilter,
@@ -19,18 +30,20 @@ import {
 
 @Component({
   selector: 'nx-media-library',
-  imports: [RouterLink, MediaThumb],
+  imports: [RouterLink, MediaThumb, MediaSeoForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './media-library.html',
   styleUrl: './media-library.css',
 })
 export class MediaLibrary {
   protected readonly index = inject(MediaIndex);
+  protected readonly seo = inject(MediaSeoService);
   private readonly toasts = inject(Toasts);
   protected readonly unusedView = inject(ActivatedRoute).snapshot.data['unused'] === true;
 
   protected readonly source = signal<MediaSource | 'all'>('all');
   protected readonly usage = signal<UsageFilter>(this.unusedView ? 'unused' : 'all');
+  protected readonly seoFilter = signal<SeoFilter>('all');
   protected readonly q = signal('');
   protected readonly sort = signal<SortKey>('date');
   protected readonly desc = signal(true);
@@ -51,7 +64,11 @@ export class MediaLibrary {
     sort: this.sort(),
     desc: this.desc(),
   }));
-  protected readonly shown = computed(() => applyFilter(this.index.items(), this.filter()));
+  protected readonly shown = computed(() =>
+    filterBySeo(applyFilter(this.index.items(), this.filter()), this.seo.metas(), this.seoFilter()),
+  );
+  protected readonly noAltCount = computed(() => countNoAlt(this.index.items(), this.seo.metas()));
+  protected readonly noAltLabel = computed(() => noAltText(this.noAltCount()));
   protected readonly counter = computed(() => {
     const all = this.index.items();
     return counterText(all.length, all.filter((i) => !i.usedIn.length).length);
@@ -68,6 +85,20 @@ export class MediaLibrary {
 
   constructor() {
     void this.index.load();
+    if (!this.seo.loaded()) void this.seo.getAll();
+  }
+
+  protected needsAltOf(i: MediaItem) {
+    return needsAlt(i);
+  }
+
+  protected badge(i: MediaItem): { cls: string; text: string; title: string } | null {
+    if (!needsAlt(i) || !this.seo.loaded() || this.seo.unavailable()) return null;
+    const st = seoStatus(this.seo.metas().get(metaKey(i.url)));
+    if (st === 'ok') return { cls: 'ok', text: 'Alt', title: 'Alt-Text vorhanden und angewendet' };
+    if (st === 'unapplied')
+      return { cls: 'pending', text: 'Alt', title: 'Alt-Text gespeichert, noch nicht angewendet' };
+    return { cls: 'miss', text: 'Alt fehlt', title: 'Kein Alt-Text' };
   }
 
   protected key(i: MediaItem) {

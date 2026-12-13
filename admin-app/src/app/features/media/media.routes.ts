@@ -13,5 +13,11 @@ export const ROUTES: Routes = [
     data: { title: 'Ungenutzte Bilder', unused: true },
     loadComponent: () => import('./media-library').then((m) => m.MediaLibrary),
   },
+  {
+    path: 'alt-texte',
+    title: 'Alt-Texte · Nexpt Admin-Center',
+    data: { title: 'Alt-Texte' },
+    loadComponent: () => import('./media-alt-table').then((m) => m.MediaAltTable),
+  },
   { path: '**', redirectTo: '' },
 ];

@@ -50,6 +50,7 @@ export const FEATURES: AdminFeature[] = (
       order: 30,
       menu: [
         { label: 'Mediathek', path: '' },
+        { label: 'Alt-Texte', path: 'alt-texte' },
         { label: 'Ungenutzte Bilder', path: 'unused' },
       ],
       routes: () => import('../features/media/media.routes').then((m) => m.ROUTES),

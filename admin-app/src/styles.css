@@ -712,6 +712,16 @@ ul.plain {
 .sidebar li:has(> .top.active) .sub {
   display: block;
 }
-.toolbar select,.toolbar input:not([type=checkbox]):not([type=radio]){width:auto;min-width:0}
-.toolbar input[type=search]{width:min(260px,100%)}
-input[type=checkbox],input[type=radio]{width:auto;flex:none}
+.toolbar select,
+.toolbar input:not([type='checkbox']):not([type='radio']) {
+  width: auto;
+  min-width: 0;
+}
+.toolbar input[type='search'] {
+  width: min(260px, 100%);
+}
+input[type='checkbox'],
+input[type='radio'] {
+  width: auto;
+  flex: none;
+}

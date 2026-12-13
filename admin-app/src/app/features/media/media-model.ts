@@ -238,3 +238,28 @@ export function usagesFromSettings(
   }
   return map;
 }
+
+/** Vorhandene Alt-Texte aus Beiträgen und Seiten, je normalisierter Adresse (erster nicht leerer Wert gewinnt). */
+export function altsFromDocs(docs: GhostDoc[]): Map<string, string> {
+  const map = new Map<string, string>();
+  const put = (url: string, alt: string) => {
+    const a = alt.trim();
+    if (!a) return;
+    const k = normalizeUrl(url);
+    if (!map.has(k)) map.set(k, a);
+  };
+  const unescape = (t: string) =>
+    t
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, '&');
+  for (const d of docs) {
+    if (d.feature_image && d.feature_image_alt) put(d.feature_image, d.feature_image_alt);
+    for (const m of (d.html ?? '').matchAll(/<img\b[^>]*>/gi)) {
+      const alt = /\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(m[0]);
+      const src = /\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(m[0]);
+      if (alt && src) put(src[1] ?? src[2], unescape(alt[1] ?? alt[2] ?? ''));
+    }
+  }
+  return map;
+}

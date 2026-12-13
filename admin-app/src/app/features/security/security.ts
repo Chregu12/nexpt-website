@@ -143,6 +143,16 @@ import { AuthGateService } from './auth-gate.service';
           <h2>Ersteinrichtung und Zurücksetzen</h2>
           <p>Das geht aus Sicherheitsgründen nur auf dem Server, nicht hier. Per SSH:</p>
           <pre>docker exec -it nexpt-auth node cli.js init</pre>
+          <p>
+            Bequemer für Bitwarden oder 1Password: ein einmaliger Einrichtungslink mit QR-Code, Link
+            und Schlüssel zum Kopieren. Er gilt 10 Minuten.
+          </p>
+          <p><strong>Neuen Einrichtungslink erzeugen:</strong></p>
+          <pre>sudo docker exec nexpt-auth node cli.js enroll-link --force</pre>
+          <p class="note">
+            Das alte Secret und deine Sitzungen bleiben gültig, bis du die Einrichtung mit einem
+            Code abschliesst. Ohne bestehendes Secret entfällt <code>--force</code>.
+          </p>
           <p class="note">
             Ersetzen eines bestehenden Zweitfaktors: <code>init --force</code>. Weitere Befehle:
             <code>status</code>, <code>reset</code>, <code>revoke-sessions</code>,

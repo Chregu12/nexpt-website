@@ -174,7 +174,7 @@ class Store {
     this.key = this.loadKey();
     this.reload(true);
   }
-  fresh() { return { version: 1, secret: null, enrolledAt: null, lastStep: -1, generation: 1, recovery: [], lastLogin: null, limits: { ips: {}, global: [] } }; }
+  fresh() { return { version: 1, secret: null, enrolledAt: null, lastStep: -1, generation: 1, recovery: [], lastLogin: null, limits: { ips: {}, global: [] }, enrollLimits: { ips: {}, global: [] }, enrollToken: null, pendingEnrollment: null }; }
   loadKey() {
     try { const k = fs.readFileSync(this.keyFile); if (k.length >= 32) return k; } catch { /* neu erzeugen */ }
     const k = crypto.randomBytes(32);
@@ -204,4 +204,41 @@ class Store {
   }
 }
 
-module.exports = { base32Encode, base32Decode, hotp, totpAt, verifyTotp, safeEqualStr, newRecoveryCode, normalizeRecovery, hashRecovery, makeRecoverySet, matchRecovery, signCookie, parseCookie, readCookieHeader, safeNext, RateLimiter, LIMITS, Store, PERIOD };
+
+// ---------- Einrichtungslink (Web-Enrollment, nur per CLI auslösbar) ----------
+const ENROLL = { defaultTtl: 600, minTtl: 60, maxTtl: 1800, maxAttempts: 5 };
+const sha256hex = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
+/** Erzeugt ein Token (32 Byte). Im State liegt nur der Hash. */
+function newEnrollToken(ttlSec, nowMs) {
+  const token = crypto.randomBytes(32).toString('base64url');
+  return { token, record: { hash: sha256hex(token), createdAt: nowMs, expiresAt: nowMs + ttlSec * 1000, attempts: 0 } };
+}
+/** Konstante Zeit über den Hash; false bei fehlendem, abgelaufenem oder verbrauchtem Token. */
+function enrollTokenValid(state, token, nowMs) {
+  const rec = state.enrollToken;
+  const given = sha256hex(typeof token === 'string' && token.length <= 200 ? token : '');
+  const same = safeEqualStr(given, rec && rec.hash ? rec.hash : '0'.repeat(64));
+  return !!(rec && same && typeof rec.expiresAt === 'number' && rec.expiresAt > nowMs && (rec.attempts || 0) < ENROLL.maxAttempts);
+}
+function otpauthUri(secret, account) {
+  return `otpauth://totp/Nexpt:${encodeURIComponent(account)}?secret=${secret}&issuer=Nexpt&period=30&digits=6&algorithm=SHA1`;
+}
+/** QR als Inline-SVG (Matrix aus dem Encoder von qrcode-terminal, Fehlerkorrektur M, 4 Module Ruhezone). Keine externen Referenzen. */
+function qrSvg(text, label = 'QR-Code') {
+  const QRCode = require('qrcode-terminal/vendor/QRCode');
+  const { M } = require('qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel');
+  const qr = new QRCode(-1, M); qr.addData(text); qr.make();
+  const n = qr.getModuleCount(), q = 4, size = n + 2 * q;
+  let d = '';
+  for (let y = 0; y < n; y++) {
+    let x = 0;
+    while (x < n) {
+      if (!qr.modules[y][x]) { x++; continue; }
+      let w = 0; while (x + w < n && qr.modules[y][x + w]) w++;
+      d += `M${x + q} ${y + q}h${w}v1h-${w}z`; x += w;
+    }
+  }
+  return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="${label}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+
+module.exports = { ENROLL, sha256hex, newEnrollToken, enrollTokenValid, otpauthUri, qrSvg, base32Encode, base32Decode, hotp, totpAt, verifyTotp, safeEqualStr, newRecoveryCode, normalizeRecovery, hashRecovery, makeRecoverySet, matchRecovery, signCookie, parseCookie, readCookieHeader, safeNext, RateLimiter, LIMITS, Store, PERIOD };

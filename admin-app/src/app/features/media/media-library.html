@@ -17,6 +17,14 @@
   <p class="box warn" role="alert">{{ w }}</p>
 }
 
+@if (seo.unavailable()) {
+  <p class="box warn" role="alert">
+    SEO-Dienst nicht erreichbar ({{ seo.unavailable() }}). Die Mediathek funktioniert weiter,
+    Alt-Texte lassen sich aber nicht lesen oder speichern.
+    <button class="btn small" type="button" (click)="seo.getAll()">Erneut versuchen</button>
+  </p>
+}
+
 <div class="toolbar">
   <input
     type="search"
@@ -42,6 +50,18 @@
       <option value="unused">Nur ungenutzte</option>
     </select>
   }
+  @if (seo.available()) {
+    <select
+      aria-label="SEO-Status"
+      [value]="seoFilter()"
+      (change)="seoFilter.set($any($event.target).value)"
+    >
+      <option value="all">Alle SEO-Stände</option>
+      <option value="noalt">Ohne Alt-Text</option>
+      <option value="alt">Mit Alt-Text</option>
+      <option value="unapplied">Nicht angewendet</option>
+    </select>
+  }
   <select aria-label="Sortierung" [value]="sort()" (change)="setSort($any($event.target).value)">
     <option value="date">Neueste zuerst</option>
     <option value="name">Name</option>
@@ -61,6 +81,9 @@
   </button>
   <span class="note" aria-live="polite"
     >{{ counter() }}
+    @if (seo.available()) {
+      · <a routerLink="/media/alt-texte">{{ noAltLabel() }}</a>
+    }
     @if (shown().length !== index.items().length) {
       · {{ shown().length }} angezeigt
     }
@@ -91,7 +114,12 @@
           <button
             class="btn"
             type="button"
-            (click)="q.set(''); source.set('all'); usage.set(unusedView ? 'unused' : 'all')"
+            (click)="
+              q.set('');
+              source.set('all');
+              seoFilter.set('all');
+              usage.set(unusedView ? 'unused' : 'all')
+            "
           >
             Filter zurücksetzen
           </button>
@@ -112,6 +140,9 @@
               [attr.aria-pressed]="key(i) === selectedKey()"
             >
               <nx-media-thumb [item]="i" />
+              @if (badge(i); as b) {
+                <span class="seo" [class]="b.cls" [attr.title]="b.title">{{ b.text }}</span>
+              }
               <span class="badge" [class.zero]="!i.usedIn.length">{{ i.usedIn.length }}</span>
               <span class="cap"
                 ><b>{{ i.name }}</b
@@ -148,6 +179,9 @@
         <dt>Geändert</dt>
         <dd>{{ date(s) }}</dd>
       </dl>
+      @if (needsAltOf(s)) {
+        <nx-media-seo-form [item]="s" />
+      }
       @if (selectedNoAlt()) {
         <p class="box warn">
           In mindestens einem Beitrag fehlt der Alt-Text für dieses Bild. Ergänze ihn im Beitrag,

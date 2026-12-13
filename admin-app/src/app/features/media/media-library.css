@@ -133,3 +133,23 @@ label.btn.disabled {
     max-height: none;
   }
 }
+
+.seo {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+}
+.seo.ok {
+  background: #1d5a24;
+}
+.seo.pending {
+  background: #8a5a00;
+}
+.seo.miss {
+  background: #a33a1a;
+}

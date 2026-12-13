@@ -103,4 +103,13 @@ for path in "${public_files[@]}" "${entry_scripts[@]##*/}" "${entry_styles[@]##*
   cmp -s -- "$release_dir/$path" "$stage_dir/public-response" || fail "Live content differs: $url"
 done
 
+# Best effort: gespeicherte SEO-Overrides auf den neuen Release anwenden.
+# Darf den Release nicht scheitern lassen (Container fehlt, Dienst gestoppt, Zeitlimit).
+if command -v docker >/dev/null 2>&1; then
+  # Der SEO-Dienst läuft als UID 10001 und muss die HTML-Dateien des neuen Releases schreiben dürfen.
+  chown -R 10001:10001 -- "$release_dir" 2>/dev/null || true
+  seo_output=$(timeout 60 docker exec nexpt-seo node cli.js apply-website 2>&1 | tail -n 5) || true
+  printf 'SEO apply-website: %s\n' "${seo_output:-no output}"
+fi || true
+
 printf 'Nexpt Angular release %s is live.\n' "$release_id"

@@ -1,19 +1,22 @@
 import { Routes } from '@angular/router';
 
-const load = () => import('./website').then((m) => m.Website);
+const T = ' · Nexpt Admin-Center';
 
 export const ROUTES: Routes = [
   {
     path: '',
-    loadComponent: load,
-    title: 'Seitenübersicht · Nexpt Admin-Center',
-    data: { view: 'overview' },
+    loadComponent: () => import('./website-overview').then((m) => m.WebsiteOverview),
+    title: 'Seitenübersicht' + T,
+  },
+  {
+    path: 'seite/:key',
+    loadComponent: () => import('./website-detail').then((m) => m.WebsiteDetail),
+    title: 'SEO bearbeiten' + T,
   },
   {
     path: 'seo',
-    loadComponent: load,
-    title: 'SEO-Check · Nexpt Admin-Center',
-    data: { view: 'seo' },
+    loadComponent: () => import('./website-check').then((m) => m.WebsiteCheck),
+    title: 'SEO-Check' + T,
   },
   { path: '**', redirectTo: '' },
 ];

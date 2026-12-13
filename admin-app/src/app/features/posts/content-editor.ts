@@ -32,6 +32,8 @@ import {
   type LocalDraft,
   type TagRef,
 } from './content-logic';
+import { SeoPanel } from '../../shared/seo/seo-panel';
+import type { SeoFields } from '../../shared/seo/seo.types';
 import { ImagePicker } from './image-picker';
 import { RichEditor } from './rich-editor';
 import { TagChips } from './tag-chips';
@@ -44,7 +46,7 @@ export const canLeaveEditor: CanDeactivateFn<ContentEditor> = async (c) =>
 @Component({
   selector: 'nx-content-editor',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DatePipe, RichEditor, TagChips],
+  imports: [RouterLink, DatePipe, RichEditor, TagChips, SeoPanel],
   host: { '(document:keydown)': 'onKey($event)', '(window:beforeunload)': 'onUnload($event)' },
   template: `
     <div class="page-head">
@@ -289,104 +291,124 @@ export const canLeaveEditor: CanDeactivateFn<ContentEditor> = async (c) =>
             </p>
           </section>
 
-          <details class="box">
-            <summary>Suchmaschinen (SEO)</summary>
-            <label class="field"
-              ><span>Meta-Titel</span
-              ><input
-                [value]="form().metaTitle"
-                (input)="set('metaTitle', v($event))"
-                [placeholder]="form().title"
-              />
-              <small [class]="'lv ' + titleLevel()"
-                >{{ form().metaTitle.length }} von 60 Zeichen</small
-              ></label
-            >
-            <label class="field"
-              ><span>Meta-Beschreibung</span
-              ><textarea
-                rows="3"
-                [value]="form().metaDescription"
-                (input)="set('metaDescription', v($event))"
-              ></textarea>
-              <small [class]="'lv ' + descLevel()"
-                >{{ form().metaDescription.length }} von 160 Zeichen</small
-              ></label
-            >
-            <label class="field"
-              ><span>Kanonische Adresse</span
-              ><input
-                type="url"
-                [value]="form().canonicalUrl"
-                (input)="set('canonicalUrl', v($event))"
-                placeholder="https://"
-            /></label>
-            <div class="serp" aria-label="Google-Vorschau">
-              <div class="serp-url">nexpt.ch › {{ target() }}</div>
-              <div class="serp-title">{{ form().metaTitle || form().title || 'Titel' }}</div>
-              <div class="serp-desc">
-                {{
-                  form().metaDescription ||
-                    form().excerpt ||
-                    'Hier erscheint die Beschreibung in den Suchergebnissen.'
-                }}
+          @if (isNew()) {
+            <p class="box note" role="note">
+              Das SEO-Panel mit Analyse, Vorschau und Social-Angaben erscheint, sobald du den
+              {{ L().one === 'Seite' ? 'Seitenentwurf' : 'Beitrag' }} zum ersten Mal gespeichert
+              hast.
+            </p>
+            <details class="box">
+              <summary>Suchmaschinen (SEO)</summary>
+              <label class="field"
+                ><span>Meta-Titel</span
+                ><input
+                  [value]="form().metaTitle"
+                  (input)="set('metaTitle', v($event))"
+                  [placeholder]="form().title"
+                />
+                <small [class]="'lv ' + titleLevel()"
+                  >{{ form().metaTitle.length }} von 60 Zeichen</small
+                ></label
+              >
+              <label class="field"
+                ><span>Meta-Beschreibung</span
+                ><textarea
+                  rows="3"
+                  [value]="form().metaDescription"
+                  (input)="set('metaDescription', v($event))"
+                ></textarea>
+                <small [class]="'lv ' + descLevel()"
+                  >{{ form().metaDescription.length }} von 160 Zeichen</small
+                ></label
+              >
+              <label class="field"
+                ><span>Kanonische Adresse</span
+                ><input
+                  type="url"
+                  [value]="form().canonicalUrl"
+                  (input)="set('canonicalUrl', v($event))"
+                  placeholder="https://"
+              /></label>
+              <div class="serp" aria-label="Google-Vorschau">
+                <div class="serp-url">nexpt.ch › {{ target() }}</div>
+                <div class="serp-title">{{ form().metaTitle || form().title || 'Titel' }}</div>
+                <div class="serp-desc">
+                  {{
+                    form().metaDescription ||
+                      form().excerpt ||
+                      'Hier erscheint die Beschreibung in den Suchergebnissen.'
+                  }}
+                </div>
               </div>
-            </div>
-          </details>
+            </details>
 
-          <details class="box">
-            <summary>Social Media</summary>
-            <label class="field"
-              ><span>Open Graph: Titel</span
-              ><input [value]="form().ogTitle" (input)="set('ogTitle', v($event))"
-            /></label>
-            <label class="field"
-              ><span>Open Graph: Beschreibung</span
-              ><textarea
-                rows="2"
-                [value]="form().ogDescription"
-                (input)="set('ogDescription', v($event))"
-              ></textarea>
-            </label>
-            <div class="field">
-              <span>Open Graph: Bild</span>
-              <div class="row">
-                <input
-                  class="grow"
-                  [value]="form().ogImage"
-                  (input)="set('ogImage', v($event))"
-                  aria-label="Open Graph Bildadresse"
-                /><button type="button" class="btn small" (click)="pickInto('ogImage')">
-                  Wählen
-                </button>
+            <details class="box">
+              <summary>Social Media</summary>
+              <label class="field"
+                ><span>Open Graph: Titel</span
+                ><input [value]="form().ogTitle" (input)="set('ogTitle', v($event))"
+              /></label>
+              <label class="field"
+                ><span>Open Graph: Beschreibung</span
+                ><textarea
+                  rows="2"
+                  [value]="form().ogDescription"
+                  (input)="set('ogDescription', v($event))"
+                ></textarea>
+              </label>
+              <div class="field">
+                <span>Open Graph: Bild</span>
+                <div class="row">
+                  <input
+                    class="grow"
+                    [value]="form().ogImage"
+                    (input)="set('ogImage', v($event))"
+                    aria-label="Open Graph Bildadresse"
+                  /><button type="button" class="btn small" (click)="pickInto('ogImage')">
+                    Wählen
+                  </button>
+                </div>
               </div>
-            </div>
-            <label class="field"
-              ><span>Twitter: Titel</span
-              ><input [value]="form().twitterTitle" (input)="set('twitterTitle', v($event))"
-            /></label>
-            <label class="field"
-              ><span>Twitter: Beschreibung</span
-              ><textarea
-                rows="2"
-                [value]="form().twitterDescription"
-                (input)="set('twitterDescription', v($event))"
-              ></textarea>
-            </label>
-            <div class="field">
-              <span>Twitter: Bild</span>
-              <div class="row">
-                <input
-                  class="grow"
-                  [value]="form().twitterImage"
-                  (input)="set('twitterImage', v($event))"
-                  aria-label="Twitter Bildadresse"
-                /><button type="button" class="btn small" (click)="pickInto('twitterImage')">
-                  Wählen
-                </button>
+              <label class="field"
+                ><span>Twitter: Titel</span
+                ><input [value]="form().twitterTitle" (input)="set('twitterTitle', v($event))"
+              /></label>
+              <label class="field"
+                ><span>Twitter: Beschreibung</span
+                ><textarea
+                  rows="2"
+                  [value]="form().twitterDescription"
+                  (input)="set('twitterDescription', v($event))"
+                ></textarea>
+              </label>
+              <div class="field">
+                <span>Twitter: Bild</span>
+                <div class="row">
+                  <input
+                    class="grow"
+                    [value]="form().twitterImage"
+                    (input)="set('twitterImage', v($event))"
+                    aria-label="Twitter Bildadresse"
+                  /><button type="button" class="btn small" (click)="pickInto('twitterImage')">
+                    Wählen
+                  </button>
+                </div>
               </div>
-            </div>
-          </details>
+            </details>
+          } @else {
+            <section class="box" aria-label="SEO">
+              <h2>SEO</h2>
+              <nx-seo-panel
+                [key]="seoKey()"
+                [html]="form().html"
+                [title]="form().title"
+                [slug]="form().slug"
+                [metaDescription]="form().metaDescription || form().excerpt"
+                [seed]="seoSeed()"
+                (applied)="onSeoApplied($event.seo)"
+              />
+            </section>
+          }
 
           <details class="box">
             <summary>Code-Injection</summary>
@@ -574,6 +596,25 @@ export class ContentEditor {
   );
   protected readonly titleLevel = computed(() => seoLevel(this.form().metaTitle.length, 60));
   protected readonly descLevel = computed(() => seoLevel(this.form().metaDescription.length, 160));
+  /** Schlüssel für den SEO-Dienst. Nur bei gespeichertem Inhalt. */
+  protected readonly seoKey = computed(
+    () => `ghost:${this.type() === 'posts' ? 'post' : 'page'}:${this.id()}`,
+  );
+  /** Werte aus dem Editor (Ghost-Felder) füllen leere Panel-Felder vor. */
+  protected readonly seoSeed = computed<Partial<SeoFields>>(() => {
+    const b = this.baseline();
+    return {
+      metaTitle: b.metaTitle,
+      metaDescription: b.metaDescription,
+      canonical: b.canonicalUrl,
+      ogTitle: b.ogTitle,
+      ogDescription: b.ogDescription,
+      ogImage: b.ogImage,
+      twitterTitle: b.twitterTitle,
+      twitterDescription: b.twitterDescription,
+      twitterImage: b.twitterImage,
+    };
+  });
   protected readonly target = computed(() =>
     targetPath(this.type(), this.form().slug || '<adresse>'),
   );
@@ -682,6 +723,36 @@ export class ContentEditor {
       this.loaded.set(true);
     } catch (e) {
       this.loadError.set(e instanceof Error ? e.message : 'Konnte nicht geladen werden.');
+      this.toasts.error(e);
+    }
+  }
+
+  /**
+   * Das Panel hat die SEO-Felder in Ghost geschrieben. Wir übernehmen sie in Formular und
+   * Ausgangsstand und holen updated_at neu, damit das nächste Speichern keinen Konflikt meldet.
+   */
+  protected async onSeoApplied(seo: SeoFields) {
+    const patch = {
+      metaTitle: seo.metaTitle,
+      metaDescription: seo.metaDescription,
+      canonicalUrl: seo.canonical,
+      ogTitle: seo.ogTitle,
+      ogDescription: seo.ogDescription,
+      ogImage: seo.ogImage,
+      twitterTitle: seo.twitterTitle,
+      twitterDescription: seo.twitterDescription,
+      twitterImage: seo.twitterImage,
+    };
+    this.form.update((f) => ({ ...f, ...patch }));
+    this.baseline.update((f) => ({ ...f, ...patch }));
+    try {
+      const type = this.type();
+      const res = await this.api.get<Record<string, Content[]>>(
+        `/${type}/${this.id()}/?include=tags,authors`,
+      );
+      const c = res[type][0];
+      this.record.update((r) => (r ? { ...r, updated_at: c.updated_at } : c));
+    } catch (e) {
       this.toasts.error(e);
     }
   }

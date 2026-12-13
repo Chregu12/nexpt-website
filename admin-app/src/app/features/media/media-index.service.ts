@@ -7,6 +7,7 @@ import {
   MediaItem,
   MediaUsage,
   GhostDoc,
+  altsFromDocs,
   extOf,
   mergeItems,
   nameOf,
@@ -28,6 +29,8 @@ export class MediaIndex {
 
   private readonly indexItems = signal<MediaItem[]>([]);
   private readonly ghostUses = signal<Map<string, MediaUsage[]>>(new Map());
+  /** Alt-Texte, die in Beiträgen und Seiten schon gesetzt sind (Vorschlag für die Pflege). */
+  readonly existingAlts = signal<Map<string, string>>(new Map());
   private readonly uploaded = signal<MediaItem[]>([]);
 
   readonly generated = signal<string | null>(null);
@@ -120,6 +123,7 @@ export class MediaIndex {
       for (const [url, list] of usagesFromSettings(s.settings ?? []))
         uses.set(url, [...(uses.get(url) ?? []), ...list]);
       this.ghostUses.set(uses);
+      this.existingAlts.set(altsFromDocs(docs));
     } catch {
       warn.push(
         'Beiträge, Seiten und Einstellungen konnten nicht gelesen werden. Die Verwendung im Blog fehlt darum.',

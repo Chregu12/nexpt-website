@@ -16,6 +16,8 @@ import {
 import { Toasts } from '../../core/toast.service';
 import { MediaIndex } from './media-index.service';
 import { MediaThumb } from './media-thumb';
+import { MediaSeoService } from './media-seo.service';
+import { metaOf } from './media-seo-model';
 import {
   MediaItem,
   MediaSource,
@@ -226,6 +228,7 @@ export interface PickedMedia {
 export class MediaPickerDialog {
   protected readonly index = inject(MediaIndex);
   private readonly toasts = inject(Toasts);
+  private readonly seo = inject(MediaSeoService);
   readonly done = output<PickedMedia | null>();
   private readonly dlg = viewChild.required<ElementRef<HTMLDialogElement>>('dlg');
 
@@ -250,11 +253,13 @@ export class MediaPickerDialog {
 
   constructor() {
     void this.index.load();
+    if (!this.seo.loaded()) void this.seo.getAll();
     afterNextRender(() => this.dlg().nativeElement.showModal());
   }
 
   protected choose(i: MediaItem) {
     this.chosen.set(i);
+    this.alt.set(metaOf(this.seo.metas(), i.url).alt);
   }
   protected confirm() {
     const c = this.chosen();

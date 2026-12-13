@@ -5,7 +5,7 @@ Ghost kennt als zweiten Faktor nur E-Mail-Codes und braucht dafür SMTP. Das ist
 ## Aufbau
 
 - `server.js` HTTP-Dienst (`node:http`), `lib.js` Kernlogik (TOTP, Cookie, Rate-Limit, State), `cli.js` Verwaltung.
-- Keine Laufzeit-Abhängigkeit ausser `qrcode-terminal@0.12.0` (nur für den QR im Terminal bei `init`). Gründe: Ein eigener QR-Encoder (Reed-Solomon, Masken, Versionstabellen) ist fehleranfälliger als ein kleines, weit verbreitetes Paket ohne eigene Abhängigkeiten. Es läuft nur in der CLI, nie im Webdienst, und ist per `package-lock.json` auf eine Version festgelegt. Fehlt das Paket, zeigt `init` weiterhin URI und Schlüssel zum Abtippen.
+- Keine Laufzeit-Abhängigkeit ausser `qrcode-terminal@0.12.0`. Gründe: Ein eigener QR-Encoder (Reed-Solomon, Masken, Versionstabellen) ist fehleranfälliger als ein kleines, weit verbreitetes Paket ohne eigene Abhängigkeiten, und es ist per `package-lock.json` gepinnt. `init` nutzt es für den ASCII-QR, die Einrichtungsseite (`enroll-link`) nutzt nur dessen internen Encoder `qrcode-terminal/vendor/QRCode` für die Matrix und zeichnet daraus selbst ein Inline-SVG. Dafür gibt es keine zweite Abhängigkeit (das Paket `qrcode` brächte zusätzliche Unterpakete), und es geht nichts an einen externen Dienst. Fehlt das Paket, zeigt `init` weiterhin URI und Schlüssel zum Abtippen.
 - Daten in `/data` (Docker-Volume): `state.json` (0600: Secret, Wiederherstellungscodes gehasht, letzter Zeitschritt, Sitzungs-Generation, Sperren), `cookie.key` (0600, HMAC-Schlüssel, beim ersten Start erzeugt).
 - Läuft mit `network_mode: host` und `HOST=127.0.0.1`, also nur lokal erreichbar. nginx erscheint dadurch als 127.0.0.1, und nur dann wird `X-Real-IP` vertraut. Bei einem Bridge-Netz wäre der Peer das Docker-Gateway, und alle Anfragen würden als eine IP zählen.
 
@@ -17,10 +17,13 @@ Endpunkte (alle unter `/auth/`):
 | `GET /auth/login?next=/ghost/…` | Anmeldeseite. `next` nur mit Präfix `/ghost/` oder `/admin-center/`, sonst `/admin-center/`. |
 | `POST /auth/login` | `code` (6 Ziffern oder Wiederherstellungscode) und `next`. Erfolg: Cookie und 303. Fehler: 401. Gesperrt: 429 mit `Retry-After`. |
 | `POST /auth/logout` | Cookie löschen (204). |
+| `GET /auth/enroll?t=<token>` | Einrichtungsseite (QR als Inline-SVG, otpauth-Link, Base32-Schlüssel, Formular). Nur mit gültigem Token, sonst 404 ohne Hinweis. |
+| `GET /auth/enroll.js` | Kopieren-Skript der Einrichtungsseite (CSP `script-src 'self'`, kein Inline-Skript). |
+| `POST /auth/enroll` | `t` und `code`. Bestätigt gegen das Entwurf-Secret, aktiviert es, zeigt die Wiederherstellungscodes einmal und setzt das Cookie. |
 | `GET /auth/api/status` | `{enrolled, sessionExpiresAt, recoveryCodesLeft, lastLogin}`, nur mit Cookie. |
 | `POST /auth/api/recovery` | JSON `{code}` mit aktuellem TOTP-Code, nur mit Cookie. Liefert 10 neue Wiederherstellungscodes einmalig. Alte werden ungültig. |
 
-Es gibt kein Web-Enrollment. Einrichten und Zurücksetzen geht nur per Shell auf dem Server.
+Es gibt kein offenes Web-Enrollment. Einrichten und Zurücksetzen startet nur per Shell auf dem Server: Entweder `init` im Terminal oder `enroll-link` für einen einmaligen, kurzlebigen Link (siehe unten).
 
 ## Installation
 
@@ -38,6 +41,16 @@ docker exec -it nexpt-auth node cli.js init
 ```
 
 Das Programm erzeugt ein 160-Bit-Secret und zeigt die `otpauth://`-URI, den Schlüssel zum Abtippen und einen QR im Terminal. Scanne ihn mit der Authenticator-App, gib den aktuellen Code ein, und erst dann wird gespeichert. Danach erscheinen 10 Wiederherstellungscodes (`xxxxx-xxxxx`) genau einmal. Bewahre sie offline auf (Passwortmanager oder Ausdruck).
+
+### Bequemer: Einrichtungslink für den Passwortmanager
+
+```
+sudo docker exec nexpt-auth node cli.js enroll-link [--ttl 600] [--force]
+```
+
+Gibt `https://nexpt.ch/auth/enroll?t=<token>` aus (Basis über `PUBLIC_URL`). Der Link gilt `--ttl` Sekunden (Standard 600, 60 bis 1800), es gibt immer nur ein aktives Token, ein neuer Aufruf ersetzt das alte. Im State liegt nur der SHA-256-Hash. Ist schon ein Secret da, braucht der Befehl `--force`. Das alte Secret und die Sitzungen bleiben dann bis zum Abschluss gültig.
+
+Die Seite zeigt einen QR-Code, den `otpauth://`-Link und den Base32-Schlüssel jeweils zum Kopieren. Bitwarden und 1Password nehmen den Schlüssel im Feld «Authenticator-Schlüssel (TOTP)». Mit einem gültigen Code bestätigst du; erst dann wird das Secret gespeichert, das Token verbraucht und das Cookie gesetzt. Die 10 Wiederherstellungscodes erscheinen genau einmal auf der Antwortseite. Ein Neuladen der Einrichtungsseite zeigt denselben Schlüssel. Nach 5 falschen Codes ist das Token ungültig. Die Bremse (5 je IP und 15 Minuten, 20 je Stunde) zählt getrennt von der Anmeldung. Die Seite hat `Cache-Control: no-store`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` und eine CSP ohne Inline-Skript. Teile den Link nicht, er enthält nach dem ersten Aufruf den Schlüssel.
 
 Weitere Befehle:
 
@@ -87,4 +100,4 @@ Was es nicht schützt:
 cd auth && node --test
 ```
 
-Deckt TOTP-Testvektoren, Replay, Fenster, Rate-Limit, Cookie-Manipulation, Open-Redirect-Filter, Wiederherstellungscodes, Dateirechte und die HTTP-Endpunkte ab.
+Deckt TOTP-Testvektoren, den Einrichtungslink (Token, Hash, Ablauf, Versuche, CSP, SVG, otpauth-URI, Wiederherstellungscodes), Replay, Fenster, Rate-Limit, Cookie-Manipulation, Open-Redirect-Filter, Wiederherstellungscodes, Dateirechte und die HTTP-Endpunkte ab.

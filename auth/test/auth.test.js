@@ -211,3 +211,164 @@ test('Nicht eingerichtet: Login scheitert, verify 401', async () => {
   assert.equal(r.status, 401);
   srv.closeAllConnections(); srv.close();
 });
+
+// ---- Einrichtungslink ----
+const { spawnSync } = require('node:child_process');
+const cli = (dir, ...a) => spawnSync(process.execPath, [path.join(__dirname, '..', 'cli.js'), ...a], { env: { ...process.env, DATA_DIR: dir, PUBLIC_URL: 'https://example.test/' }, encoding: 'utf8' });
+const totpFor = (secretB32, ms) => L.hotp(L.base32Decode(secretB32), Math.floor(ms / 30000));
+
+async function enrollEnv({ enrolled = false, ttl = 600 } = {}) {
+  const e = await mkEnv();
+  if (!enrolled) { Object.assign(e.store.state, { secret: null, recovery: [] }); }
+  const t = L.newEnrollToken(ttl, 1700000000000);
+  e.store.state.enrollToken = t.record; e.store.save();
+  e.token = t.token;
+  e.get = (tok = t.token) => fetch(`${e.base}/auth/enroll?t=${encodeURIComponent(tok)}`);
+  e.pendingCode = (off = 0) => totpFor(e.store.state.pendingEnrollment.secret, 1700000000000 + off * 30000);
+  return e;
+}
+
+test('Einrichtungslink: Token-Hash, Ablauf, kein Klartext im State', async () => {
+  const e = await enrollEnv({ enrolled: true });
+  assert.equal(e.token.length, 43); // 32 Byte base64url
+  assert.ok(!fs.readFileSync(path.join(e.dir, 'state.json'), 'utf8').includes(e.token));
+  assert.equal(L.enrollTokenValid(e.store.state, e.token, 1700000000000 + 599e3), true);
+  assert.equal(L.enrollTokenValid(e.store.state, e.token, 1700000000000 + 601e3), false);
+  assert.equal(L.enrollTokenValid(e.store.state, e.token + 'x', 1700000000000), false);
+  assert.equal(L.enrollTokenValid(e.store.state, '', 1700000000000), false);
+  assert.equal(L.enrollTokenValid(e.store.state, undefined, 1700000000000), false);
+  e.close();
+});
+test('Einrichtungslink: kein Zugriff ohne oder mit falschem Token (404 ohne Hinweis)', async () => {
+  const e = await enrollEnv();
+  for (const q of ['', '?t=', '?t=falsch', `?t=${e.token}x`]) {
+    const r = await fetch(`${e.base}/auth/enroll${q}`);
+    assert.equal(r.status, 404); assert.equal(await r.text(), '{"error":"not_found"}');
+  }
+  assert.equal((await e.post('/auth/enroll', `t=falsch&code=123456`)).status, 404);
+  assert.equal((await e.post('/auth/enroll', `code=123456`)).status, 404);
+  e.tick(601e3);
+  assert.equal((await e.get()).status, 404, 'abgelaufen');
+  e.close();
+});
+test('Einrichtungslink: Seite, Header, CSP, SVG, otpauth-URI', async () => {
+  const e = await enrollEnv();
+  const r = await e.get();
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('cache-control'), 'no-store');
+  assert.equal(r.headers.get('referrer-policy'), 'no-referrer');
+  assert.equal(r.headers.get('x-frame-options'), 'DENY');
+  const csp = r.headers.get('content-security-policy');
+  assert.match(csp, /script-src 'self'/); assert.doesNotMatch(csp, /script-src[^;]*unsafe/);
+  const html = await r.text();
+  const secret = e.store.state.pendingEnrollment.secret;
+  assert.match(secret, /^[A-Z2-7]{32}$/); // 160 Bit, ohne Padding
+  assert.equal(L.base32Decode(secret).length, 20);
+  assert.ok(html.includes(`otpauth://totp/Nexpt:christian?secret=${secret}&amp;issuer=Nexpt&amp;period=30&amp;digits=6&amp;algorithm=SHA1`));
+  assert.ok(html.includes(secret.match(/.{1,4}/g).join(' ')));
+  assert.ok(html.includes(`data-copy="${secret}"`));
+  assert.doesNotMatch(html, /<script(?![^>]*src=)/);
+  const svg = /<svg[\s\S]*?<\/svg>/.exec(html)[0];
+  assert.doesNotMatch(svg, /https?:|href|<image|<script|url\(/i);
+  assert.match(html, /Authenticator-Schlüssel \(TOTP\)/);
+  await e.get(); assert.equal(e.store.state.pendingEnrollment.secret, secret, 'Neuladen ändert den Entwurf nicht');
+  assert.equal(L.enrollTokenValid(e.store.state, e.token, 1700000000000), true);
+  assert.equal(fs.statSync(path.join(e.dir, 'state.json')).mode & 0o777, 0o600);
+  const js = await fetch(e.base + '/auth/enroll.js');
+  assert.equal(js.status, 200); assert.match(js.headers.get('content-type'), /javascript/); assert.equal(js.headers.get('cache-control'), 'no-store');
+  e.close();
+});
+test('Einrichtungslink: Abschluss, Wiederherstellungscodes einmalig, Cookie, Replay, Token verbraucht', async () => {
+  const e = await enrollEnv();
+  await e.get();
+  const secret = e.store.state.pendingEnrollment.secret;
+  assert.equal(e.store.state.secret, null, 'Entwurf ist noch nicht aktiv');
+  const code = e.pendingCode();
+  const r = await e.post('/auth/enroll', `t=${e.token}&code=${code}`);
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('set-cookie'), /nexpt_2fa=[^;]+; HttpOnly; Secure; SameSite=Strict/);
+  const html = await r.text();
+  const codes = [...html.matchAll(/<li>([a-z0-9]{5}-[a-z0-9]{5})<\/li>/g)].map((m) => m[1]);
+  assert.equal(codes.length, 10);
+  assert.equal(r.headers.get('cache-control'), 'no-store');
+  assert.equal((await fetch(e.base + '/auth/verify', { headers: { cookie: cookieOf(r) } })).status, 204);
+  const st = e.store.state;
+  assert.equal(st.secret, secret); assert.equal(st.enrollToken, null); assert.equal(st.pendingEnrollment, null);
+  assert.equal(st.recovery.length, 10);
+  assert.ok(!JSON.stringify(st).includes(codes[0]), 'Codes nur gehasht');
+  assert.equal((await e.get()).status, 404);
+  assert.equal((await e.post('/auth/enroll', `t=${e.token}&code=${code}`)).status, 404);
+  assert.equal((await e.post('/auth/login', `code=${code}`)).status, 401, 'Replay');
+  assert.equal((await e.post('/auth/login', `code=${codes[0]}`)).status, 303);
+  assert.equal((await e.post('/auth/login', `code=${codes[0]}`)).status, 401);
+  e.close();
+});
+test('Einrichtungslink: --force-Fall entwertet alte Sitzungen erst beim Abschluss', async () => {
+  const e = await enrollEnv({ enrolled: true });
+  const old = cookieOf(await e.post('/auth/login', `code=${e.code()}`));
+  await e.get();
+  assert.equal((await fetch(e.base + '/auth/verify', { headers: { cookie: old } })).status, 204, 'vorher noch gültig');
+  const r = await e.post('/auth/enroll', `t=${e.token}&code=${e.pendingCode()}`);
+  assert.equal(r.status, 200);
+  assert.equal((await fetch(e.base + '/auth/verify', { headers: { cookie: old } })).status, 401);
+  assert.equal((await fetch(e.base + '/auth/verify', { headers: { cookie: cookieOf(r) } })).status, 204);
+  e.close();
+});
+test('Einrichtungslink: falscher Code, 5 Versuche entwerten das Token', async () => {
+  const e = await enrollEnv();
+  await e.get();
+  const good = e.pendingCode();
+  const bad = good === '000000' ? '000001' : '000000';
+  const msgs = new Set();
+  for (let i = 0; i < 4; i++) {
+    const r = await e.post('/auth/enroll', `t=${e.token}&code=${bad}`);
+    assert.equal(r.status, 401); msgs.add((await r.text()).match(/class="msg"[^>]*>([^<]*)/)[1]);
+  }
+  assert.equal(msgs.size, 1); assert.match([...msgs][0], /Code stimmt nicht/);
+  assert.equal(e.store.state.secret, null);
+  assert.equal((await e.post('/auth/enroll', `t=${e.token}&code=${bad}`)).status, 410);
+  assert.equal((await e.post('/auth/enroll', `t=${e.token}&code=${good}`)).status, 404, 'auch der richtige Code geht nicht mehr');
+  assert.equal(e.store.state.secret, null);
+  e.close();
+});
+test('Einrichtungslink: Bremse getrennt vom Login', async () => {
+  const e = await enrollEnv({ enrolled: true });
+  await e.get();
+  const bad = e.pendingCode() === '000000' ? '000001' : '000000';
+  for (let i = 0; i < 5; i++) await e.post('/auth/login', `code=${bad}`);
+  assert.equal((await e.post('/auth/login', `code=${bad}`)).status, 429);
+  assert.equal((await e.post('/auth/enroll', `t=${e.token}&code=${e.pendingCode()}`)).status, 200, 'Einrichtung nicht gesperrt');
+  e.close();
+});
+test('Einrichtungslink: eigene Bremse greift mit 429', async () => {
+  const e = await enrollEnv({ ttl: 1800 });
+  await e.get();
+  e.store.state.enrollLimits = { ips: { '127.0.0.1': Array(5).fill(1700000000000) }, global: Array(5).fill(1700000000000) };
+  const r = await e.post('/auth/enroll', `t=${e.token}&code=${e.pendingCode()}`);
+  assert.equal(r.status, 429); assert.ok(r.headers.get('retry-after'));
+  assert.equal(e.store.state.secret, null);
+  e.close();
+});
+test('Einrichtungslink: CLI erzeugt Token, nur Hash im State, --force bei vorhandenem Secret, ein Token', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nexpt-auth-cli-'));
+  const a = cli(dir, 'enroll-link');
+  assert.equal(a.status, 0, a.stderr);
+  const m1 = /https:\/\/example\.test\/auth\/enroll\?t=([A-Za-z0-9_-]{43})/.exec(a.stdout);
+  assert.ok(m1);
+  const raw = fs.readFileSync(path.join(dir, 'state.json'), 'utf8');
+  assert.ok(!raw.includes(m1[1])); assert.ok(raw.includes(L.sha256hex(m1[1])));
+  assert.equal(fs.statSync(path.join(dir, 'state.json')).mode & 0o777, 0o600);
+  const s1 = JSON.parse(raw).enrollToken; assert.equal(s1.expiresAt - s1.createdAt, 600e3);
+  const b = cli(dir, 'enroll-link', '--ttl', '120');
+  const m2 = /enroll\?t=([A-Za-z0-9_-]{43})/.exec(b.stdout);
+  const s2 = JSON.parse(fs.readFileSync(path.join(dir, 'state.json'), 'utf8')).enrollToken;
+  assert.equal(s2.expiresAt - s2.createdAt, 120e3); assert.equal(s2.hash, L.sha256hex(m2[1]));
+  assert.equal(L.enrollTokenValid({ enrollToken: s2 }, m1[1], Date.now()), false, 'altes Token ersetzt');
+  assert.notEqual(cli(dir, 'enroll-link', '--ttl', '5000').status, 0);
+  assert.notEqual(cli(dir, 'enroll-link', '--ttl', '10').status, 0);
+  const st = new L.Store(dir); st.state.secret = L.base32Encode(RFC); st.save();
+  const c = cli(dir, 'enroll-link');
+  assert.equal(c.status, 1); assert.match(c.stderr, /--force/);
+  assert.equal(cli(dir, 'enroll-link', '--force').status, 0);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'state.json'), 'utf8')).secret, L.base32Encode(RFC), 'Secret bleibt bis Abschluss');
+});

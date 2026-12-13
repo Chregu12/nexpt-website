@@ -6,6 +6,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Header } from './shared/header';
 import { Search } from './shared/search';
 import { Footer } from './shared/footer';
+import { SeoOverrides } from './shared/seo-overrides';
 
 interface PageSeo {
   title: string;
@@ -23,6 +24,7 @@ export class App {
   private readonly document = inject(DOCUMENT);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
+  private readonly overrides = inject(SeoOverrides);
   protected readonly menuOpen = signal(false);
   protected readonly contact = signal(false);
 
@@ -37,6 +39,7 @@ export class App {
         const route = router.routerState.snapshot.root.firstChild;
         this.contact.set(route?.routeConfig?.path === 'work/kontakt');
         this.updateHead(route?.data['seo']);
+        void this.overrides.apply(router.url);
       });
   }
 

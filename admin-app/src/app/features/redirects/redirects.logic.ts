@@ -38,13 +38,11 @@ export function parseRedirects(raw: unknown): Redirect[] {
     }
   }
   if (!Array.isArray(data)) return [];
-  return data
-    .filter(isRecord)
-    .map((r) => ({
-      from: String(r['from'] ?? ''),
-      to: String(r['to'] ?? ''),
-      permanent: r['permanent'] === true || r['permanent'] === 'true',
-    }));
+  return data.filter(isRecord).map((r) => ({
+    from: String(r['from'] ?? ''),
+    to: String(r['to'] ?? ''),
+    permanent: r['permanent'] === true || r['permanent'] === 'true',
+  }));
 }
 
 function parseYaml(text: string): Redirect[] {
