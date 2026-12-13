@@ -55,6 +55,8 @@ zusätzlich das Headless-Frontend und die Integration mit Ghost.
 | Pfad | Aufgabe |
 |---|---|
 | [`UOMF/`](UOMF/) | Arbeitsordner für das Framework, Manuskripte, Praxisbericht, Grafiken und Playbook |
+| [`admin-app/`](admin-app/) | Admin-Center in Angular 22 (Beiträge, Medien, SEO, Benutzer …), Deploy mit `admin-app/scripts/deploy.sh` |
+| [`auth/`](auth/README.md) | Zwei-Faktor-Gate (TOTP) vor `/ghost/` und `/admin-center/` |
 | [`ghost/`](ghost/README.md) | Ghost-Betrieb: Compose, Routen, Skripte. Kern, Anpassung und Inhalt sind getrennt |
 | [`themes/nexpt-blog/`](themes/nexpt-blog/) | Ghost-Theme für den Blog unter `/blog/` |
 | [`themes/nexpt-work/`](themes/nexpt-work/) | Altes Ghost-Theme, nicht mehr aktiv. Liefert nur noch die gemeinsamen Medien für Angular |

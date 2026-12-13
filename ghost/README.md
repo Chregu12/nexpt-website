@@ -52,6 +52,8 @@ ist nicht eingerichtet.
 
 ## Zugang zum Admin-Panel
 
+Das Admin-Center (`/admin-center/`, Angular, Quelle `admin-app/`) und `/ghost/` sind doppelt gesichert: IP-Freigabe in Nginx und Zwei-Faktor-Gate (TOTP, Dienst `auth/`, Einrichtung nur per CLI auf dem Server, siehe `auth/README.md`).
+
 `https://nexpt.ch/ghost/` ist in Nginx auf bestimmte IP-Adressen beschränkt (siehe
 `/etc/nginx/sites-enabled/nexpt-domain`). Ohne SMTP ist die Geräte-Bestätigung per E-Mail abgeschaltet
 (`security__staffDeviceVerification`). Wer SMTP einrichtet (`compose.mail.yaml`), schaltet sie wieder ein.
