@@ -1,4 +1,20 @@
 import { Routes } from '@angular/router';
-import { Stub } from '../../shared/stub';
 
-export const ROUTES: Routes = [{ path: '', component: Stub, title: 'Werkzeuge · Nexpt Admin-Center', data: { title: 'Werkzeuge' } }, { path: '**', component: Stub, data: { title: 'Werkzeuge' } }];
+export const ROUTES: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./status').then((m) => m.Status),
+    title: 'Systemstatus · Nexpt Admin-Center',
+  },
+  {
+    path: 'activity',
+    loadComponent: () => import('./activity').then((m) => m.Activity),
+    title: 'Aktivität · Nexpt Admin-Center',
+  },
+  {
+    path: 'export',
+    loadComponent: () => import('./export').then((m) => m.Export),
+    title: 'Export · Nexpt Admin-Center',
+  },
+  { path: '**', redirectTo: '' },
+];

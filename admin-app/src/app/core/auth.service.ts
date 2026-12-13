@@ -16,7 +16,9 @@ export class Auth {
       this.user.set((await this.api.get('/users/me/?include=roles')).users[0]);
       const s = await this.api.get('/settings/').catch(() => null);
       this.site.set(Object.fromEntries((s?.settings ?? []).map((x: any) => [x.key, x.value])));
-    } catch { this.user.set(null); }
+    } catch {
+      this.user.set(null);
+    }
     this.ready.set(true);
   }
 

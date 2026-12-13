@@ -21,7 +21,9 @@ export class Shell {
   protected readonly items = FEATURES.filter((f) => !f.hidden);
   protected readonly siteTitle = computed(() => (this.auth.site()['title'] as string) || 'Nexpt');
 
-  protected link(id: string, path: string) { return path ? ['/', id, path] : ['/', id]; }
+  protected link(id: string, path: string) {
+    return path ? ['/', id, path] : ['/', id];
+  }
 
   protected async logout() {
     await this.auth.logout();

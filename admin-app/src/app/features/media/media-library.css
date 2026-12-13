@@ -1,0 +1,135 @@
+:host {
+  display: block;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  border-radius: var(--radius);
+}
+.layout.has-detail {
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+.layout.drag {
+  outline: 2px dashed var(--green);
+  outline-offset: 6px;
+}
+.media-grid {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  display: grid;
+  gap: 14px;
+}
+.tile-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  position: relative;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.tile-btn:hover {
+  border-color: var(--green);
+}
+.tile-btn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.tile-btn.on {
+  border-color: var(--green-d);
+  box-shadow: 0 0 0 2px var(--green-d);
+}
+.tile-btn nx-media-thumb {
+  aspect-ratio: 4/3;
+}
+.cap {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.cap small {
+  color: var(--muted);
+}
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 24px;
+  text-align: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--green-d);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.badge.zero {
+  background: #6b4a0a;
+}
+.detail {
+  position: sticky;
+  top: 70px;
+  display: grid;
+  gap: 10px;
+  max-height: calc(100vh - 90px);
+  overflow: auto;
+  margin: 0;
+}
+.detail h2 {
+  font-size: 1rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.detail h3 {
+  font-size: 0.9rem;
+  margin: 6px 0 0;
+}
+.addr {
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.uses li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 0.88rem;
+}
+.alt {
+  color: #6b4a0a;
+  font-weight: 600;
+}
+.warn {
+  background: #fbf3e0;
+  border-color: #e6cf9a;
+  color: #5c4308;
+  font-size: 0.88rem;
+  padding: 10px 14px;
+}
+.empty {
+  text-align: center;
+}
+progress {
+  width: 100%;
+}
+label.btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .layout.has-detail {
+    grid-template-columns: 1fr;
+  }
+  .detail {
+    position: static;
+    max-height: none;
+  }
+}

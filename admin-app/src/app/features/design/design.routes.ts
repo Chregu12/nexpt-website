@@ -1,4 +1,12 @@
 import { Routes } from '@angular/router';
-import { Stub } from '../../shared/stub';
+import { leaveGuard } from './unsaved';
 
-export const ROUTES: Routes = [{ path: '', component: Stub, title: 'Design · Nexpt Admin-Center', data: { title: 'Design' } }, { path: '**', component: Stub, data: { title: 'Design' } }];
+export const ROUTES: Routes = [
+  {
+    path: '',
+    title: 'Design · Nexpt Admin-Center',
+    canDeactivate: [leaveGuard],
+    loadComponent: () => import('./design-page').then((m) => m.DesignPage),
+  },
+  { path: '**', redirectTo: '' },
+];

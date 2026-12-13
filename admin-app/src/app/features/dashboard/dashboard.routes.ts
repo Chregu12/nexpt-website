@@ -1,4 +1,10 @@
 import { Routes } from '@angular/router';
-import { Stub } from '../../shared/stub';
 
-export const ROUTES: Routes = [{ path: '', component: Stub, title: 'Dashboard · Nexpt Admin-Center', data: { title: 'Dashboard' } }, { path: '**', component: Stub, data: { title: 'Dashboard' } }];
+export const ROUTES: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./dashboard').then((m) => m.Dashboard),
+    title: 'Dashboard · Nexpt Admin-Center',
+  },
+  { path: '**', redirectTo: '' },
+];

@@ -13,7 +13,11 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       ...FEATURES.map((f) => ({ path: f.id, loadChildren: f.routes })),
-      { path: '**', loadComponent: () => import('./shared/not-found').then((m) => m.NotFound), title: 'Nicht gefunden' },
+      {
+        path: '**',
+        loadComponent: () => import('./shared/not-found').then((m) => m.NotFound),
+        title: 'Nicht gefunden',
+      },
     ],
   },
 ];

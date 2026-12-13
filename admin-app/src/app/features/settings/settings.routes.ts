@@ -1,4 +1,15 @@
 import { Routes } from '@angular/router';
-import { Stub } from '../../shared/stub';
+import { leaveGuard } from '../design/unsaved';
 
-export const ROUTES: Routes = [{ path: '', component: Stub, title: 'Einstellungen · Nexpt Admin-Center', data: { title: 'Einstellungen' } }, { path: '**', component: Stub, data: { title: 'Einstellungen' } }];
+const page = () => import('./settings-page').then((m) => m.SettingsPage);
+
+export const ROUTES: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'allgemein' },
+  {
+    path: ':tab',
+    title: 'Einstellungen · Nexpt Admin-Center',
+    canDeactivate: [leaveGuard],
+    runGuardsAndResolvers: 'paramsChange',
+    loadComponent: page,
+  },
+];

@@ -1,0 +1,181 @@
+<div class="page-head">
+  <h1>{{ unusedView ? 'Ungenutzte Bilder' : 'Mediathek' }}</h1>
+  <button class="btn primary" type="button" [disabled]="!!uploading()" (click)="fileInput.click()">
+    Bilder hochladen
+  </button>
+  <input #fileInput type="file" accept="image/*" multiple hidden (change)="onPick($event)" />
+</div>
+
+@if (uploading(); as u) {
+  <div class="box" role="status" aria-live="polite">
+    <p>Lade hoch: {{ u.name || 'fertig' }} ({{ u.done }} von {{ u.total }})</p>
+    <progress max="100" [value]="progress()" aria-label="Fortschritt des Hochladens"></progress>
+  </div>
+}
+
+@for (w of index.warnings(); track w) {
+  <p class="box warn" role="alert">{{ w }}</p>
+}
+
+<div class="toolbar">
+  <input
+    type="search"
+    placeholder="Suchen nach Name oder Verwendung"
+    aria-label="Bilder suchen"
+    [value]="q()"
+    (input)="q.set($any($event.target).value)"
+  />
+  <select aria-label="Quelle" [value]="source()" (change)="source.set($any($event.target).value)">
+    <option value="all">Alle Quellen</option>
+    @for (s of sources; track s[0]) {
+      <option [value]="s[0]">{{ s[1] }}</option>
+    }
+  </select>
+  @if (!unusedView) {
+    <select
+      aria-label="Verwendung"
+      [value]="usage()"
+      (change)="usage.set($any($event.target).value)"
+    >
+      <option value="all">Genutzt und ungenutzt</option>
+      <option value="used">Nur genutzte</option>
+      <option value="unused">Nur ungenutzte</option>
+    </select>
+  }
+  <select aria-label="Sortierung" [value]="sort()" (change)="setSort($any($event.target).value)">
+    <option value="date">Neueste zuerst</option>
+    <option value="name">Name</option>
+    <option value="size">Grösse</option>
+    <option value="uses">Anzahl Verwendungen</option>
+  </select>
+  <button
+    class="btn small"
+    type="button"
+    (click)="desc.set(!desc())"
+    [attr.aria-label]="desc() ? 'Absteigend sortiert' : 'Aufsteigend sortiert'"
+  >
+    {{ desc() ? '↓ absteigend' : '↑ aufsteigend' }}
+  </button>
+  <button class="btn small" type="button" (click)="index.load(true)" [disabled]="index.loading()">
+    Neu laden
+  </button>
+  <span class="note" aria-live="polite"
+    >{{ counter() }}
+    @if (shown().length !== index.items().length) {
+      · {{ shown().length }} angezeigt
+    }
+  </span>
+</div>
+@if (generatedAt(); as g) {
+  <p class="note">
+    Bildindex vom {{ g }}. Verwendungen auf der Website stammen daraus, Beiträge und Seiten werden
+    live gelesen.
+  </p>
+}
+
+<div
+  class="layout"
+  [class.has-detail]="selected()"
+  (dragover)="onDrag($event, true)"
+  (dragleave)="onDrag($event, false)"
+  (drop)="onDrop($event)"
+  [class.drag]="dragging()"
+>
+  <div class="main">
+    @if (index.loading() && !index.items().length) {
+      <p class="muted">Bilder werden geladen …</p>
+    } @else if (!shown().length) {
+      <div class="box empty">
+        @if (index.items().length) {
+          <p>Keine Bilder passen zu deiner Auswahl.</p>
+          <button
+            class="btn"
+            type="button"
+            (click)="q.set(''); source.set('all'); usage.set(unusedView ? 'unused' : 'all')"
+          >
+            Filter zurücksetzen
+          </button>
+        } @else {
+          <p>Noch keine Bilder gefunden. Lade ein Bild hoch oder ziehe es auf diese Fläche.</p>
+        }
+      </div>
+    } @else {
+      <ul class="media-grid plain">
+        @for (i of shown(); track key(i)) {
+          <li>
+            <button
+              type="button"
+              class="tile-btn"
+              [class.on]="key(i) === selectedKey()"
+              (click)="select(i)"
+              [attr.aria-label]="i.name + ', ' + i.usedIn.length + ' Verwendungen'"
+              [attr.aria-pressed]="key(i) === selectedKey()"
+            >
+              <nx-media-thumb [item]="i" />
+              <span class="badge" [class.zero]="!i.usedIn.length">{{ i.usedIn.length }}</span>
+              <span class="cap"
+                ><b>{{ i.name }}</b
+                ><small>{{ sourceLabel[i.source] }} · {{ fmt(i.bytes) }}</small></span
+              >
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  @if (selected(); as s) {
+    <aside class="detail box" aria-label="Details zum Bild">
+      <div class="row end">
+        <button class="btn small" type="button" (click)="selectedKey.set(null)">Schliessen</button>
+      </div>
+      <nx-media-thumb class="large" [item]="s" [large]="true" />
+      <h2>{{ s.name }}</h2>
+      <div class="row">
+        <button class="btn small" type="button" (click)="copy(s)">Adresse kopieren</button>
+        <a class="btn small" [href]="s.url" target="_blank" rel="noopener">Öffnen</a>
+      </div>
+      <p class="addr">{{ fullUrl(s) }}</p>
+      <dl class="kv">
+        <dt>Quelle</dt>
+        <dd>{{ sourceLabel[s.source] }}</dd>
+        <dt>Typ</dt>
+        <dd>{{ s.ext.toUpperCase() }}</dd>
+        <dt>Masse</dt>
+        <dd>{{ s.width && s.height ? s.width + ' × ' + s.height + ' px' : 'unbekannt' }}</dd>
+        <dt>Dateigrösse</dt>
+        <dd>{{ fmt(s.bytes) }}</dd>
+        <dt>Geändert</dt>
+        <dd>{{ date(s) }}</dd>
+      </dl>
+      @if (selectedNoAlt()) {
+        <p class="box warn">
+          In mindestens einem Beitrag fehlt der Alt-Text für dieses Bild. Ergänze ihn im Beitrag,
+          damit das Bild barrierefrei ist.
+        </p>
+      }
+      <h3>Verwendung ({{ s.usedIn.length }})</h3>
+      @if (!s.usedIn.length) {
+        <p class="muted">Dieses Bild wird nirgends verwendet.</p>
+      } @else {
+        <ul class="plain uses">
+          @for (u of s.usedIn; track u.kind + u.label + u.url) {
+            <li>
+              <span class="pill">{{ kindLabel[u.kind] }}</span>
+              @if (isAdminLink(u)) {
+                <a [routerLink]="u.url">{{ u.label }}</a>
+              } @else if (u.url) {
+                <a [href]="siteUrl(u)" target="_blank" rel="noopener">{{ u.label }}</a>
+              } @else {
+                <span>{{ u.label }}</span>
+              }
+              @if (u.noAlt) {
+                <small class="alt">ohne Alt-Text</small>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </aside>
+  }
+</div>

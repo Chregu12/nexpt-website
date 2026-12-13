@@ -1,0 +1,10 @@
+{
+  "name": "nexpt-auth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TOTP-Gate vor /ghost/ und /admin-center/",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": { "qrcode-terminal": "0.12.0" }
+}

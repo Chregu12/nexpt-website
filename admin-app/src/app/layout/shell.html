@@ -4,13 +4,27 @@
     <ul>
       @for (f of items; track f.id) {
         <li [class.current]="active.isActive">
-          <a class="top" [routerLink]="link(f.id, f.menu?.[0]?.path ?? '')" routerLinkActive #active="routerLinkActive" (click)="navOpen.set(false)">
+          <a
+            class="top"
+            [routerLink]="link(f.id, f.menu?.[0]?.path ?? '')"
+            routerLinkActive
+            #active="routerLinkActive"
+            (click)="navOpen.set(false)"
+          >
             <nx-icon [name]="f.icon" /><span>{{ f.title }}</span>
           </a>
           @if (f.menu && f.menu.length > 1) {
             <ul class="sub">
               @for (m of f.menu; track m.label) {
-                <li><a [routerLink]="link(f.id, m.path)" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }" (click)="navOpen.set(false)">{{ m.label }}</a></li>
+                <li>
+                  <a
+                    [routerLink]="link(f.id, m.path)"
+                    routerLinkActive="on"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    (click)="navOpen.set(false)"
+                    >{{ m.label }}</a
+                  >
+                </li>
               }
             </ul>
           }
@@ -24,7 +38,9 @@
   </nav>
   <div class="main">
     <header class="topbar">
-      <button class="menu-toggle" type="button" aria-label="Menü" (click)="navOpen.set(!navOpen())">☰</button>
+      <button class="menu-toggle" type="button" aria-label="Menü" (click)="navOpen.set(!navOpen())">
+        ☰
+      </button>
       <span class="site">{{ siteTitle() }}</span>
       <span class="grow"></span>
       <span class="who">{{ auth.user()?.name }}</span>
@@ -40,12 +56,22 @@
       <p id="confirm-text">{{ r.text }}</p>
       <div class="row end">
         <button class="btn" type="button" (click)="confirm.answer(false)">Abbrechen</button>
-        <button class="btn" [class.danger]="r.danger" [class.primary]="!r.danger" type="button" (click)="confirm.answer(true)">{{ r.okLabel }}</button>
+        <button
+          class="btn"
+          [class.danger]="r.danger"
+          [class.primary]="!r.danger"
+          type="button"
+          (click)="confirm.answer(true)"
+        >
+          {{ r.okLabel }}
+        </button>
       </div>
     </div>
   </div>
 }
 
 <div class="toasts" role="status" aria-live="polite">
-  @for (t of toasts.items(); track t.id) { <div class="toast show" [class.error]="t.kind === 'error'">{{ t.text }}</div> }
+  @for (t of toasts.items(); track t.id) {
+    <div class="toast show" [class.error]="t.kind === 'error'">{{ t.text }}</div>
+  }
 </div>
