@@ -1,0 +1,10 @@
+{{!< default}}
+{{#tag}}
+<section class="page-head">
+  <p class="eyebrow">Thema</p>
+  <h1>{{name}}</h1>
+  {{#if description}}<p class="lead">{{description}}</p>{{/if}}
+</section>
+{{/tag}}
+<section class="grid" aria-label="Beiträge">{{#foreach posts}}{{> "card"}}{{/foreach}}</section>
+{{pagination}}

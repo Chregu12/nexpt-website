@@ -1,0 +1,10 @@
+{{!< default}}
+<section class="page-head">
+  <p class="eyebrow">Blog</p>
+  <h1>{{#if @custom.blog_title}}{{@custom.blog_title}}{{else}}Aus dem Alltag mit Nexpt{{/if}}</h1>
+  <p class="lead">{{#if @custom.blog_intro}}{{@custom.blog_intro}}{{else}}{{@site.description}}{{/if}}</p>
+</section>
+<section class="grid" aria-label="Beiträge">
+  {{#foreach posts}}{{> "card"}}{{else}}<p class="empty">Noch keine Beiträge.</p>{{/foreach}}
+</section>
+{{pagination}}

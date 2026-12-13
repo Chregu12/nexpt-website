@@ -1,0 +1,10 @@
+{{!< default}}
+{{#author}}
+<section class="page-head">
+  <p class="eyebrow">Autor</p>
+  <h1>{{name}}</h1>
+  {{#if bio}}<p class="lead">{{bio}}</p>{{/if}}
+</section>
+{{/author}}
+<section class="grid" aria-label="Beiträge">{{#foreach posts}}{{> "card"}}{{/foreach}}</section>
+{{pagination}}

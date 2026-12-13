@@ -1,0 +1,14 @@
+# Optional: SMTP für Einladungen, Passwort-Reset und Geräte-Bestätigung.
+# Starten mit: docker compose -f compose.yaml -f compose.mail.yaml up -d
+# Danach in compose.yaml security__staffDeviceVerification auf "true" setzen.
+# Zugangsdaten stehen in .env: MAIL_FROM, MAIL_HOST, MAIL_PORT, MAIL_SECURE, MAIL_USER, MAIL_PASSWORD.
+services:
+  ghost:
+    environment:
+      mail__transport: SMTP
+      mail__from: ${MAIL_FROM}
+      mail__options__host: ${MAIL_HOST}
+      mail__options__port: ${MAIL_PORT}
+      mail__options__secure: ${MAIL_SECURE}
+      mail__options__auth__user: ${MAIL_USER}
+      mail__options__auth__pass: ${MAIL_PASSWORD}

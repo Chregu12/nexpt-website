@@ -1,0 +1,14 @@
+{{!< default}}
+{{#post}}
+<article class="article {{post_class}}">
+  <header class="article-head">
+    <p class="meta">{{#if primary_tag}}<a href="{{primary_tag.url}}">{{primary_tag.name}}</a> · {{/if}}<time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D. MMMM YYYY"}}</time> · {{reading_time minute="1 Min. Lesezeit" minutes="% Min. Lesezeit"}}</p>
+    <h1>{{title}}</h1>
+    {{#if custom_excerpt}}<p class="lead">{{custom_excerpt}}</p>{{/if}}
+    <p class="byline">{{#foreach authors}}<a href="{{url}}">{{name}}</a>{{#unless @last}}, {{/unless}}{{/foreach}}</p>
+  </header>
+  {{#if feature_image}}<figure class="article-image"><img src="{{img_url feature_image size="xl"}}" srcset="{{img_url feature_image size="m"}} 640w, {{img_url feature_image size="l"}} 1000w, {{img_url feature_image size="xl"}} 1600w" sizes="(max-width:1000px) 100vw, 1000px" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">{{#if feature_image_caption}}<figcaption>{{{feature_image_caption}}}</figcaption>{{/if}}</figure>{{/if}}
+  <div class="gh-content">{{content}}</div>
+  <footer class="article-foot"><a href="/blog/">← Alle Beiträge</a></footer>
+</article>
+{{/post}}

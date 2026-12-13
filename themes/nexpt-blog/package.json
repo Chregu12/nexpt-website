@@ -1,0 +1,42 @@
+{
+  "name": "nexpt-blog",
+  "version": "1.0.0",
+  "description": "Blog-Theme für nexpt.ch. Eigenständig, ohne Abhängigkeit zum Marketing-Auftritt.",
+  "author": {
+    "name": "Nexpt",
+    "email": "kontakt@nexpt.ch"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "ghost": ">=6.0.0"
+  },
+  "config": {
+    "posts_per_page": 9,
+    "image_sizes": {
+      "s": {
+        "width": 320
+      },
+      "m": {
+        "width": 640
+      },
+      "l": {
+        "width": 1000
+      },
+      "xl": {
+        "width": 1600
+      }
+    },
+    "custom": {
+      "blog_title": {
+        "type": "text",
+        "default": "Aus dem Alltag mit Nexpt",
+        "description": "Überschrift der Blog-Startseite"
+      },
+      "blog_intro": {
+        "type": "text",
+        "default": "Was wir bauen, was dabei schiefgeht und wie Teams ihre Arbeit organisieren.",
+        "description": "Kurztext unter der Überschrift"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{{#match pages ">" 1}}
+<nav class="pagination" aria-label="Seitenwahl">
+  {{#if prev}}<a href="{{page_url prev}}" rel="prev">← Neuere Beiträge</a>{{else}}<span></span>{{/if}}
+  <span>Seite {{page}} von {{pages}}</span>
+  {{#if next}}<a href="{{page_url next}}" rel="next">Ältere Beiträge →</a>{{else}}<span></span>{{/if}}
+</nav>
+{{/match}}
