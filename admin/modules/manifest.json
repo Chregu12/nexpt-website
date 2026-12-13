@@ -1,0 +1,14 @@
+{
+  "_hinweis": "Reihenfolge im Menü bestimmt 'order' im Modul. Ein Modul entfernen heisst: Eintrag hier löschen. Ein Modul hinzufügen: Datei in modules/ ablegen und hier eintragen.",
+  "modules": [
+    { "id": "dashboard", "path": "./dashboard.js" },
+    { "id": "posts", "path": "./posts.js" },
+    { "id": "media", "path": "./media.js" },
+    { "id": "pages", "path": "./pages.js" },
+    { "id": "tags", "path": "./tags.js" },
+    { "id": "design", "path": "./design.js" },
+    { "id": "users", "path": "./users.js" },
+    { "id": "tools", "path": "./tools.js" },
+    { "id": "settings", "path": "./settings.js" }
+  ]
+}
