@@ -1,10 +1,12 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { GhostApi } from './api.service';
 import { Author } from './models';
+import { AuthGateService } from '../features/security/auth-gate.service';
 
 @Injectable({ providedIn: 'root' })
 export class Auth {
   private readonly api = inject(GhostApi);
+  private readonly gate = inject(AuthGateService);
   readonly user = signal<Author | null>(null);
   readonly ready = signal(false);
   readonly site = signal<Record<string, any>>({});
@@ -29,6 +31,7 @@ export class Auth {
 
   async logout() {
     await this.api.delete('/session/').catch(() => undefined);
+    await this.gate.logout().catch(() => undefined); // 2FA-Cookie auch löschen: beim nächsten Login wird wieder gefragt
     this.user.set(null);
   }
 }

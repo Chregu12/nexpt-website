@@ -11,10 +11,11 @@ import { DatePipe } from '@angular/common';
 import { Toasts } from '../../core/toast.service';
 import { Confirm } from '../../core/confirm.service';
 import { AuthGateService } from './auth-gate.service';
+import { EnrollWizard } from './enroll-wizard';
 
 @Component({
   selector: 'app-security',
-  imports: [DatePipe],
+  imports: [DatePipe, EnrollWizard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     dialog {
@@ -82,13 +83,18 @@ import { AuthGateService } from './auth-gate.service';
           <button type="button" class="btn" (click)="reload()">Erneut prüfen</button>
         </div>
       }
+      @case ('not-enrolled') {
+        <div class="box narrow">
+          <app-enroll-wizard (done)="reload()" />
+        </div>
+      }
       @case ('signed-out') {
         <div class="box narrow" role="status">
           <h2>Keine 2FA-Sitzung</h2>
           <p>
             Du bist nicht mit dem zweiten Faktor angemeldet. Melde dich an, um den Status zu sehen.
           </p>
-          <a class="btn primary" href="/auth/login?next=/admin-center/">Zur 2FA-Anmeldung</a>
+          <a class="btn primary" href="/admin-center/#/login">Anmelden</a>
         </div>
       }
       @case ('ok') {
@@ -139,25 +145,21 @@ import { AuthGateService } from './auth-gate.service';
           </div>
         }
 
-        <div class="box narrow no-print">
-          <h2>Ersteinrichtung und Zurücksetzen</h2>
-          <p>Das geht aus Sicherheitsgründen nur auf dem Server, nicht hier. Per SSH:</p>
-          <pre>docker exec -it nexpt-auth node cli.js init</pre>
-          <p>
-            Bequemer für Bitwarden oder 1Password: ein einmaliger Einrichtungslink mit QR-Code, Link
-            und Schlüssel zum Kopieren. Er gilt 10 Minuten.
-          </p>
-          <p><strong>Neuen Einrichtungslink erzeugen:</strong></p>
-          <pre>sudo docker exec nexpt-auth node cli.js enroll-link --force</pre>
-          <p class="note">
-            Das alte Secret und deine Sitzungen bleiben gültig, bis du die Einrichtung mit einem
-            Code abschliesst. Ohne bestehendes Secret entfällt <code>--force</code>.
-          </p>
-          <p class="note">
-            Ersetzen eines bestehenden Zweitfaktors: <code>init --force</code>. Weitere Befehle:
-            <code>status</code>, <code>reset</code>, <code>revoke-sessions</code>,
-            <code>unlock</code>.
-          </p>
+        <div class="box narrow">
+          @if (rotating()) {
+            <app-enroll-wizard (done)="rotated()" />
+          } @else {
+            <h2>Neuen Zweitfaktor einrichten</h2>
+            <p>
+              Ersetzt den bisherigen Schlüssel, zum Beispiel bei einem neuen Telefon oder einem
+              neuen Passwortmanager. Der alte Schlüssel gilt erst nach dem Abschluss nicht mehr.
+            </p>
+            <button type="button" class="btn" (click)="rotating.set(true)">Neu einrichten</button>
+            <p class="note" style="margin-top:14px">
+              Ausgesperrt? Auf dem Server hilft <code>docker exec nexpt-auth node cli.js reset</code>
+              (siehe auth/README.md).
+            </p>
+          }
         </div>
       }
     }
@@ -223,6 +225,7 @@ export class SecurityPage {
   private readonly confirm = inject(Confirm);
 
   protected readonly busy = signal(false);
+  protected readonly rotating = signal(false);
   protected readonly code = signal('');
   protected readonly error = signal('');
   protected readonly codes = signal<string[] | null>(null);
@@ -235,6 +238,10 @@ export class SecurityPage {
 
   protected onInput(ev: Event) {
     this.code.set((ev.target as HTMLInputElement).value.trim());
+  }
+  protected rotated() {
+    this.rotating.set(false);
+    void this.gate.refresh();
   }
   protected reload() {
     void this.gate.refresh();

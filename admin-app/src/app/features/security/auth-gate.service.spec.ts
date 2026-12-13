@@ -31,3 +31,21 @@ describe('formatWait', () => {
     expect(formatWait(NaN)).toBe('einigen Minuten');
   });
 });
+
+import { parseProbe, qrDataUrl } from './auth-gate.service';
+
+describe('parseProbe', () => {
+  it('liest nur vollständige Antworten', () => {
+    expect(parseProbe({ enrolled: true, authenticated: false })).toEqual({ enrolled: true, authenticated: false });
+    expect(parseProbe({ enrolled: true })).toBeNull();
+    expect(parseProbe('<html>')).toBeNull();
+  });
+});
+
+describe('qrDataUrl', () => {
+  it('ergänzt den Namensraum und kodiert das SVG', () => {
+    const u = qrDataUrl('<svg viewBox="0 0 1 1"></svg>');
+    expect(u.startsWith('data:image/svg+xml;charset=utf-8,')).toBe(true);
+    expect(decodeURIComponent(u.split(',')[1])).toContain('xmlns="http://www.w3.org/2000/svg"');
+  });
+});

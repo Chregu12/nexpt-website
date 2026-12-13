@@ -13,6 +13,9 @@ services:
       PORT: "2371"
       DATA_DIR: /data
       AUTH_ACCOUNT: christian
+      # Offen, solange noch nichts eingerichtet ist (sonst käme niemand zur Einrichtung im Admin). Danach scharf.
+      OPEN_UNTIL_ENROLLED: "1"
+      GHOST_URL: http://127.0.0.1:2368
     user: "10001:10001"
     read_only: true
     tmpfs:

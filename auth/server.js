@@ -131,6 +131,21 @@ function enrollGonePage() {
   return pageShell('Link ungültig', '<div class="msg" role="alert">Dieser Einrichtungslink ist nicht mehr gültig. Erzeuge auf dem Server einen neuen.</div>');
 }
 
+/** Fragt Ghost, ob das Cookie der Anfrage eine angemeldete Ghost-Sitzung ist. */
+function checkGhostSession(base, req) {
+  return new Promise((resolve) => {
+    const cookie = req.headers.cookie;
+    if (!cookie || !/ghost-admin-api-session=/.test(cookie)) return resolve(false);
+    const u = new URL('/ghost/api/admin/users/me/', base);
+    const r = http.request({ hostname: u.hostname, port: u.port, path: u.pathname, method: 'GET', timeout: 3000,
+      headers: { Host: 'nexpt.ch', 'X-Forwarded-Proto': 'https', 'X-Forwarded-Host': 'nexpt.ch', Cookie: cookie, Accept: 'application/json' } },
+      (res) => { res.resume(); resolve(res.statusCode === 200); });
+    r.on('timeout', () => { r.destroy(); resolve(false); });
+    r.on('error', () => resolve(false));
+    r.end();
+  });
+}
+
 function createApp(opts = {}) {
   const now = opts.now || (() => Date.now());
   const store = opts.store || new L.Store(opts.dataDir || process.env.DATA_DIR || '/data');
@@ -139,6 +154,11 @@ function createApp(opts = {}) {
   const cookieSecure = opts.cookieSecure !== false;
   const limits = opts.limits || L.LIMITS;
   const account = opts.account || process.env.AUTH_ACCOUNT || 'christian';
+  // Solange nichts eingerichtet ist, lässt /auth/verify alles durch (sonst käme niemand mehr ins Admin, um die
+  // Einrichtung zu machen). Mit dem ersten abgeschlossenen Enrollment ist das Gate sofort scharf.
+  const openUntilEnrolled = opts.openUntilEnrolled !== undefined ? opts.openUntilEnrolled : process.env.OPEN_UNTIL_ENROLLED === '1';
+  const ghostUrl = opts.ghostUrl || process.env.GHOST_URL || 'http://127.0.0.1:2368';
+  const ghostCheck = opts.ghostCheck || ((req) => checkGhostSession(ghostUrl, req));
 
   const clientIp = (req) => {
     const peer = req.socket.remoteAddress || '';
@@ -174,8 +194,9 @@ function createApp(opts = {}) {
     return L.parseCookie(store.key, raw, now(), store.state.generation);
   }
 
+  /** maxAge weggelassen = Sitzungs-Cookie: Es verschwindet beim Schliessen des Browsers, danach fragt das Gate wieder. */
   function setCookie(value, maxAge) {
-    return `${COOKIE}=${value}; HttpOnly;${cookieSecure ? ' Secure;' : ''} SameSite=Strict; Path=/; Max-Age=${maxAge}`;
+    return `${COOKIE}=${value}; HttpOnly;${cookieSecure ? ' Secure;' : ''} SameSite=Strict; Path=/${maxAge === undefined ? '' : `; Max-Age=${maxAge}`}`;
   }
 
   function readBody(req) {
@@ -251,14 +272,38 @@ function createApp(opts = {}) {
 
   function issueCookie() {
     const payload = { exp: Math.floor(now() / 1000) + SESSION_SECONDS, sid: crypto.randomBytes(12).toString('base64url'), gen: store.state.generation };
-    return setCookie(L.signCookie(store.key, payload), SESSION_SECONDS);
+    return setCookie(L.signCookie(store.key, payload));
+  }
+
+  const record_ = record;
+
+  /** Einrichten darf, wer eingerichtet ist und angemeldet (neuer Schlüssel), oder wer noch nichts hat und in Ghost angemeldet ist. */
+  async function mayEnroll(req) {
+    store.reload();
+    if (store.state.secret) return !!session(req);
+    return ghostCheck(req);
+  }
+
+  /** Prüft den Code gegen den Entwurf und schaltet 2FA scharf. Gemeinsam für die Webseite und die Admin-App. */
+  async function finishEnroll(req, code) {
+    const r = await checkEnrollCode(req, code);
+    if (!r.ok) return r;
+    const st = store.state;
+    const set = L.makeRecoverySet(10);
+    Object.assign(st, { secret: st.pendingEnrollment.secret, enrolledAt: new Date(now()).toISOString(), lastStep: r.step, generation: (st.generation || 0) + 1, recovery: set.hashed, lastLogin: new Date(now()).toISOString(), enrollToken: null, pendingEnrollment: null });
+    store.save();
+    record(req, 'enroll', 'abgeschlossen');
+    return { ok: true, codes: set.codes };
   }
 
   async function handle(req, res) {
     const url = new URL(req.url, 'http://x');
     const p = url.pathname, m = req.method;
 
-    if (p === '/auth/verify' && (m === 'GET' || m === 'HEAD')) return send(res, session(req) ? 204 : 401);
+    if (p === '/auth/verify' && (m === 'GET' || m === 'HEAD')) {
+      const open = openUntilEnrolled && (store.reload(), !store.state.secret);
+      return send(res, open || session(req) ? 204 : 401);
+    }
 
     if (p === '/auth/login' && m === 'GET') {
       // next ist der Rest der Query ab "next=" (nginx hängt $request_uri unkodiert an)
@@ -301,18 +346,52 @@ function createApp(opts = {}) {
       const body = await parseBody(req, true);
       store.reload();
       if (!L.enrollTokenValid(store.state, body.t, now()) || !store.state.pendingEnrollment) return send(res, 404, { error: 'not_found' });
-      const r = await checkEnrollCode(req, body.code);
-      if (r.blocked) return send(res, 429, enrollPage(body.t, store.state.pendingEnrollment.secret, account, 'Zu viele Versuche. Versuche es später erneut.'), { 'Retry-After': String(r.blocked) }, 'enroll');
+      const r = await finishEnroll(req, body.code);
       const st = store.state;
+      if (r.blocked) return send(res, 429, enrollPage(body.t, st.pendingEnrollment.secret, account, 'Zu viele Versuche. Versuche es später erneut.'), { 'Retry-After': String(r.blocked) }, 'enroll');
       if (!r.ok) {
         if (!st.enrollToken) return send(res, 410, enrollGonePage(), {}, 'enroll');
         return send(res, 401, enrollPage(body.t, st.pendingEnrollment.secret, account, 'Der Code stimmt nicht. Prüfe, ob der Schlüssel in der App eingetragen ist.'), {}, 'enroll');
       }
-      const set = L.makeRecoverySet(10);
-      Object.assign(st, { secret: st.pendingEnrollment.secret, enrolledAt: new Date(now()).toISOString(), lastStep: r.step, generation: (st.generation || 0) + 1, recovery: set.hashed, lastLogin: new Date(now()).toISOString(), enrollToken: null, pendingEnrollment: null });
+      return send(res, 200, enrollDonePage(r.codes), { 'Set-Cookie': issueCookie() }, 'enroll');
+    }
+
+    // ---- Einrichtung und Anmeldung aus der Admin-App (JSON) ----
+
+    if (p === '/auth/api/state' && m === 'GET') {
+      store.reload();
+      return send(res, 200, { enrolled: !!store.state.secret, authenticated: !!session(req) });
+    }
+
+    if (p === '/auth/api/login' && m === 'POST') {
+      const body = await parseBody(req, false);
+      store.reload();
+      const r = await checkCode(req, body.code, { allowRecovery: true });
+      if (r.blocked) return send(res, 429, { error: 'rate_limited' }, { 'Retry-After': String(r.blocked) });
+      if (!r.ok) return send(res, 401, { error: 'invalid' });
+      return send(res, 200, { ok: true }, { 'Set-Cookie': issueCookie() });
+    }
+
+    if (p === '/auth/api/enroll/start' && m === 'POST') {
+      if (!(await mayEnroll(req))) return send(res, 401, { error: 'unauthorized' });
+      const { token, record } = L.newEnrollToken(L.ENROLL.defaultTtl * 1.5, now());
+      const st = store.state;
+      st.enrollToken = record; // ersetzt ein früheres Token
+      st.pendingEnrollment = { secret: L.base32Encode(crypto.randomBytes(20)), expiresAt: record.expiresAt };
       store.save();
-      record(req, 'enroll', 'abgeschlossen');
-      return send(res, 200, enrollDonePage(set.codes), { 'Set-Cookie': issueCookie() }, 'enroll');
+      record_(req, 'enroll', 'api-start');
+      const uri = L.otpauthUri(st.pendingEnrollment.secret, account);
+      return send(res, 200, { token, secret: st.pendingEnrollment.secret, uri, qrSvg: L.qrSvg(uri, 'QR-Code für die Authenticator-App'), expiresAt: new Date(record.expiresAt).toISOString() });
+    }
+
+    if (p === '/auth/api/enroll/confirm' && m === 'POST') {
+      if (!(await mayEnroll(req))) return send(res, 401, { error: 'unauthorized' });
+      const body = await parseBody(req, false);
+      if (!L.enrollTokenValid(store.state, body.token, now()) || !store.state.pendingEnrollment) return send(res, 410, { error: 'expired' });
+      const r = await finishEnroll(req, body.code);
+      if (r.blocked) return send(res, 429, { error: 'rate_limited' }, { 'Retry-After': String(r.blocked) });
+      if (!r.ok) return send(res, store.state.enrollToken ? 401 : 410, { error: store.state.enrollToken ? 'invalid' : 'expired' });
+      return send(res, 200, { codes: r.codes }, { 'Set-Cookie': issueCookie() });
     }
 
     if (p === '/auth/logout' && m === 'POST') {

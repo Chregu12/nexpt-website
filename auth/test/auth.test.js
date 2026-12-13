@@ -113,7 +113,7 @@ test('Login, Verify, Status, Replay, Logout, Header', async () => {
   assert.equal(r.status, 303);
   assert.equal(r.headers.get('location'), '/ghost/#/posts');
   const sc = r.headers.get('set-cookie');
-  assert.match(sc, /nexpt_2fa=[^;]+; HttpOnly; Secure; SameSite=Strict; Path=\/; Max-Age=43200/);
+  assert.match(sc, /nexpt_2fa=[^;]+; HttpOnly; Secure; SameSite=Strict; Path=\/(?!;)/);
   const ck = cookieOf(r);
   assert.equal((await fetch(e.base + '/auth/verify', { headers: { cookie: ck } })).status, 204);
   const st = await (await fetch(e.base + '/auth/api/status', { headers: { cookie: ck } })).json();
@@ -371,4 +371,57 @@ test('Einrichtungslink: CLI erzeugt Token, nur Hash im State, --force bei vorhan
   assert.equal(c.status, 1); assert.match(c.stderr, /--force/);
   assert.equal(cli(dir, 'enroll-link', '--force').status, 0);
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'state.json'), 'utf8')).secret, L.base32Encode(RFC), 'Secret bleibt bis Abschluss');
+});
+
+// ---------- Einrichtung und Anmeldung aus der Admin-App ----------
+const jpost = (e, p, obj, h = {}) => fetch(e.base + p, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify(obj) });
+
+test('API: Anmeldung mit Code setzt ein Sitzungs-Cookie ohne Max-Age', async () => {
+  const e = await mkEnv();
+  assert.equal((await jpost(e, '/auth/api/login', { code: '000000' })).status, 401);
+  const r = await jpost(e, '/auth/api/login', { code: e.code() });
+  assert.equal(r.status, 200);
+  assert.doesNotMatch(r.headers.get('set-cookie'), /Max-Age/);
+  const st = await (await fetch(e.base + '/auth/api/state', { headers: { cookie: cookieOf(r) } })).json();
+  assert.deepEqual(st, { enrolled: true, authenticated: true });
+  assert.deepEqual(await (await fetch(e.base + '/auth/api/state')).json(), { enrolled: true, authenticated: false });
+  e.close();
+});
+
+test('API: Einrichtung ohne Ghost-Sitzung abgelehnt, mit Ghost-Sitzung komplett', async () => {
+  let ghostOk = false;
+  const e = await mkEnv({ ghostCheck: async () => ghostOk });
+  Object.assign(e.store.state, { secret: null, recovery: [] }); e.store.save();
+  assert.equal((await jpost(e, '/auth/api/enroll/start', {})).status, 401);
+  ghostOk = true;
+  const s = await (await jpost(e, '/auth/api/enroll/start', {})).json();
+  assert.match(s.secret, /^[A-Z2-7]{32}$/); assert.match(s.uri, /^otpauth:\/\/totp\//); assert.match(s.qrSvg, /^<svg/);
+  assert.equal((await jpost(e, '/auth/api/enroll/confirm', { token: s.token, code: '000000' })).status, 401);
+  const ok = await jpost(e, '/auth/api/enroll/confirm', { token: s.token, code: L.hotp(L.base32Decode(s.secret), Math.floor(e.tick(0) / 30000)) });
+  assert.equal(ok.status, 200);
+  const j = await ok.json(); assert.equal(j.codes.length, 10);
+  assert.equal((await fetch(e.base + '/auth/verify', { headers: { cookie: cookieOf(ok) } })).status, 204);
+  assert.equal((await fetch(e.base + '/auth/verify')).status, 401);
+  // wiederholter Abschluss mit demselben Token geht nicht
+  assert.equal((await jpost(e, '/auth/api/enroll/confirm', { token: s.token, code: '123456' }, { cookie: cookieOf(ok) })).status, 410);
+  e.close();
+});
+
+test('API: Wer eingerichtet ist, braucht fürs Neu-Einrichten die 2FA-Sitzung, nicht Ghost', async () => {
+  const e = await mkEnv({ ghostCheck: async () => true });
+  assert.equal((await jpost(e, '/auth/api/enroll/start', {})).status, 401);
+  const l = await jpost(e, '/auth/api/login', { code: e.code() });
+  assert.equal((await jpost(e, '/auth/api/enroll/start', {}, { cookie: cookieOf(l) })).status, 200);
+  e.close();
+});
+
+test('verify: ohne Einrichtung offen, nur wenn openUntilEnrolled gesetzt ist', async () => {
+  const a = await mkEnv({ openUntilEnrolled: true });
+  Object.assign(a.store.state, { secret: null, recovery: [] }); a.store.save();
+  assert.equal((await fetch(a.base + '/auth/verify')).status, 204);
+  a.close();
+  const b = await mkEnv();
+  Object.assign(b.store.state, { secret: null, recovery: [] }); b.store.save();
+  assert.equal((await fetch(b.base + '/auth/verify')).status, 401);
+  b.close();
 });

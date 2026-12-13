@@ -101,3 +101,12 @@ cd auth && node --test
 ```
 
 Deckt TOTP-Testvektoren, den Einrichtungslink (Token, Hash, Ablauf, Versuche, CSP, SVG, otpauth-URI, Wiederherstellungscodes), Replay, Fenster, Rate-Limit, Cookie-Manipulation, Open-Redirect-Filter, Wiederherstellungscodes, Dateirechte und die HTTP-Endpunkte ab.
+
+
+## Einrichtung und Anmeldung im Admin-Center
+
+- **Einrichten:** Admin-Center, Seite «Sicherheit», «Einrichtung starten». Die Seite zeigt QR-Code, kopierbaren otpauth-Link und Schlüssel für den Passwortmanager, danach 10 Wiederherstellungscodes. Der Dienst erlaubt das nur mit einer gültigen Ghost-Sitzung (solange nichts eingerichtet ist) oder mit der 2FA-Sitzung (beim Neu-Einrichten).
+- **Anmeldung:** Das Admin-Center fragt zuerst den Code und danach das Ghost-Passwort. Das Cookie `nexpt_2fa` ist ein Sitzungs-Cookie (weg beim Schliessen des Browsers, höchstens 12 Stunden). «Abmelden» löscht es ebenfalls.
+- **Gate:** `/ghost/`, `/ghost/api/` und `/seo-api/` laufen über `auth_request`. Mit `OPEN_UNTIL_ENROLLED=1` lässt der Dienst alles durch, solange nichts eingerichtet ist. Mit dem ersten Abschluss der Einrichtung ist das Gate scharf. Das Admin-Center selbst (`/admin-center/`) bleibt ohne Gate erreichbar, weil es die Code-Abfrage zeigt, aber nur von der erlaubten IP.
+- **API:** `GET /auth/api/state`, `POST /auth/api/login`, `POST /auth/api/enroll/start`, `POST /auth/api/enroll/confirm` (alle nur von der erlaubten IP).
+- **Notausgang:** In `sites-enabled/nexpt-domain` die Zeilen `auth_request` in `/ghost/` und `/ghost/api/` sowie in `snippets/nexpt-seo.conf` auskommentieren, `nginx -t && systemctl reload nginx`. Danach `cli.js reset` und neu einrichten. Sicherungen vor dem Einschalten: `/opt/ghost/backups/*.before-gate-20261213`.
