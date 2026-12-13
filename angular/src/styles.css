@@ -105,3 +105,12 @@ html:has(.playbook-gallery[open]) {
     grid-template-columns: 1fr;
   }
 }
+
+/* Sprungziele aus dem Menü: Die feste Kopfzeile (82 px, mobil 72 px) deckt sonst den Anfang des Abschnitts ab.
+   Der Abstand kommt nur von scroll-padding-top; die älteren scroll-margin-top-Werte einzelner Abschnitte
+   (24 bis 110 px) würden sich sonst addieren und den Abschnitt zu weit nach unten schieben. */
+html { scroll-padding-top: 104px; }
+[id], :target { scroll-margin-top: 0 !important; }
+@media (max-width: 900px) {
+  html { scroll-padding-top: 90px; }
+}
