@@ -280,7 +280,7 @@ input[type='file'] {
 }
 #view {
   padding: 28px;
-  max-width: 1200px;
+  max-width: none;
 }
 #view:focus {
   outline: none;
