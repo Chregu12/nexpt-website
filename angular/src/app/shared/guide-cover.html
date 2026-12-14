@@ -21,6 +21,13 @@
           >Online lesen
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
         </a>
+        <a class="text-link" routerLink="/work/arbeitsweise" fragment="architektur"
+          >Architektur ansehen <span aria-hidden="true">↗</span></a
+        ><a class="text-link" routerLink="/work/funktionen" fragment="agentic-ai"
+          >Agentic AI im Arbeitsmodell <span aria-hidden="true">↗</span></a
+        ><a class="text-link" routerLink="/work/entwicklung"
+          >Softwareentwicklung als Beispiel <span aria-hidden="true">↗</span></a
+        >
       </div>
     </div>
     <a
@@ -62,6 +69,9 @@
       <dt>Datum</dt>
       <dd>
         <time [attr.datetime]="article.date">{{ displayDate }}</time>
+        <span class="article-updated">
+          · Aktualisiert <time datetime="2026-12-08">8. Dezember 2026</time></span
+        >
       </dd>
     </div>
     <div>

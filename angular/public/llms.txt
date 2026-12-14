@@ -1,0 +1,38 @@
+# Nexpt
+
+> Die Haupteinstiege sind Work, HR, Outline und Suite. Die Nexpt Suite umfasst Nexpt HR, Nexpt Work, Nexpt Outline und OpenDirectory.
+
+Die Produktansichten verwenden Beispieldaten. Der konkrete Funktionsumfang, die Verfügbarkeit und die Anbindung hängen vom Einsatz ab.
+
+## Work
+
+- [Nexpt Work](https://nexpt.ch/home): Projektarbeit, laufender Betrieb, Zuständigkeiten und Teamabläufe.
+- [UOMF und Funktionen von Nexpt Work](https://nexpt.ch/work/funktionen/): Ziele, Rollen, Abläufe und Arbeitsebenen.
+- [Agentic AI im UOMF](https://nexpt.ch/work/funktionen/#agentic-ai): Aufträge, Werkzeuge, Nachweise und Freigaben für KI-Agenten.
+- [UOMF-Architektur und Praxis](https://nexpt.ch/work/arbeitsweise/): Arbeitsmodi, Ausführung, Übergaben und Entscheidnachweise.
+- [Beispiel Softwareentwicklung](https://nexpt.ch/work/entwicklung/): Fiktiver Fall zu Auftrag, Abnahme, Release und Betriebsentscheid.
+
+## HR
+
+- [Nexpt HR](https://nexpt.ch/work/hr/): Personalprozesse, Abwesenheiten, Onboarding und Mitarbeitenden-Self-Service.
+
+## Outline
+
+- [Nexpt Outline](https://nexpt.ch/work/outline/): Teamwissen, Dokumentation und Verknüpfung mit Aufgaben.
+
+## Suite
+
+- [Nexpt Suite und Integration](https://nexpt.ch/work/integration/): Zusammenspiel von HR, Work, Outline und OpenDirectory bei Eintritt, Wechsel und Austritt.
+- [OpenDirectory](https://nexpt.ch/work/integration/#identitaet): Identitäten, Konten und Gruppen als Bestandteil der Nexpt Suite. Microsoft Entra ID kann als alternatives Verzeichnis angebunden werden.
+- [Einsatzbereiche](https://nexpt.ch/work/einsatzbereiche/): Beispiele für Marketing, Produktentwicklung, IT-Service, HR und Teamwissen.
+
+## Hilfe und Kontakt
+
+- [Häufige Fragen](https://nexpt.ch/work/faq/): Produkte, Workflows, Agentic AI, Integration und Einstieg.
+- [Wer wir sind](https://nexpt.ch/work/wer-wir-sind/): Raphael und Christian Heusser, die Gründer von Nexpt.
+- [Kontakt](https://nexpt.ch/work/kontakt/): Einen Arbeitsablauf, eine Anbindung oder den Einstieg besprechen.
+
+## Weitere Quellen
+
+- [Vollständige öffentliche Seitentexte](https://nexpt.ch/llms-full.txt)
+- [Sitemap](https://nexpt.ch/sitemap.xml)

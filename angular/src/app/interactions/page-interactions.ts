@@ -7,6 +7,7 @@ import {
   inject,
   NgZone,
 } from '@angular/core';
+import { parallax } from './parallax.js';
 import { pencil } from './pencil.js';
 import { productMotion } from './product-motion.js';
 import { workStories } from './work-stories.js';
@@ -30,6 +31,7 @@ export class PageInteractions {
           destroy.onDestroy(() => scope.destroy());
           const motion = productMotion(host, scope);
           pencil(host, scope);
+          parallax(host, scope);
           workflowShowcase(host, scope);
           workStories(host, scope, motion);
         });

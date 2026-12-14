@@ -59,7 +59,7 @@ function connectContactForm(form: HTMLFormElement, signal: AbortSignal) {
           `Nexpt Kontakt: ${subject.value}`;
         busy = true;
         button.disabled = true;
-        button.textContent = 'Weiter zur Prüfung …';
+        button.textContent = 'Wird weitergeleitet …';
         return;
       }
 
@@ -76,7 +76,7 @@ function connectContactForm(form: HTMLFormElement, signal: AbortSignal) {
       busy = true;
       button.disabled = true;
       button.textContent = 'Wird gesendet …';
-      feedback.textContent = 'Deine Nachricht wird übermittelt …';
+      feedback.textContent = 'Deine Nachricht wird gesendet …';
       feedback.dataset['state'] = 'pending';
 
       try {
@@ -98,7 +98,7 @@ function connectContactForm(form: HTMLFormElement, signal: AbortSignal) {
         const result = await response.json();
         if (signal.aborted) return;
         if (!response.ok)
-          throw new Error(result.error || 'Der Versand konnte nicht bestätigt werden.');
+          throw new Error(result.error || 'Wir konnten den Versand nicht bestätigen.');
 
         feedback.textContent = result.message;
         feedback.dataset['state'] = 'success';
@@ -106,9 +106,11 @@ function connectContactForm(form: HTMLFormElement, signal: AbortSignal) {
         count();
       } catch (error) {
         if (signal.aborted) return;
-        feedback.textContent =
-          (error instanceof Error && error.message) ||
-          'Der Versand konnte nicht bestätigt werden. Deine Eingaben bleiben erhalten.';
+        const reason =
+          error instanceof Error && error.message
+            ? error.message
+            : 'Wir konnten den Versand nicht bestätigen.';
+        feedback.textContent = reason + ' Deine Eingaben bleiben erhalten.';
         feedback.dataset['state'] = 'error';
       } finally {
         if (!signal.aborted) {
@@ -144,12 +146,12 @@ function connectContactForm(form: HTMLFormElement, signal: AbortSignal) {
       }
       availability.textContent = ready
         ? ''
-        : 'Das Kontaktformular wird gerade eingerichtet. Bitte versuche es später erneut.';
+        : 'Das Kontaktformular ist noch nicht bereit. Bitte versuche es später erneut.';
       button.disabled = !ready;
     } catch {
       if (signal.aborted) return;
       availability.textContent =
-        'Das Kontaktformular ist gerade nicht erreichbar. Bitte versuche es später erneut.';
+        'Das Kontaktformular lässt sich gerade nicht laden. Bitte versuche es später erneut.';
     }
   }
 

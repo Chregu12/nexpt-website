@@ -1,23 +1,116 @@
-app-root, nexpt-header, nexpt-footer { display: contents; }
-.page-content { display: block; }
+app-root,
+nexpt-header,
+nexpt-footer {
+  display: contents;
+}
+.page-content {
+  display: block;
+}
 
 :root {
   --preview-caption: #53624c;
 }
 
-.wf-overview-copy, .wf-caption > p, .wf-preview-label, .wf-task-type, .wf-task-owner, .wf-column h4 > span,
-.wf-overview-owner, .wf-board-footnote, .wf-overview-footnote, .wf-disclaimer,
-.nexpt-story-disclaimer, .nexpt-story-motion-note, .nexpt-story-noscript {
+.wf-overview-copy,
+.wf-caption > p,
+.wf-preview-label,
+.wf-task-type,
+.wf-task-owner,
+.wf-column h4 > span,
+.wf-overview-owner,
+.wf-board-footnote,
+.wf-overview-footnote,
+.wf-disclaimer,
+.nexpt-story-disclaimer,
+.nexpt-story-motion-note,
+.nexpt-story-noscript {
   color: var(--preview-caption);
 }
 
 @media (max-width: 620px) {
-  .nexpt-story-visual { aspect-ratio: 16 / 9; }
-  .nexpt-story-visual .nexpt-motion svg { width: 100%; margin-left: 0; }
+  .nexpt-story-visual {
+    aspect-ratio: 16 / 9;
+  }
+  .nexpt-story-visual .nexpt-motion svg {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 @media (scripting: enabled) {
-  .nexpt-story-noscript { display: none; }
+  .nexpt-story-noscript {
+    display: none;
+  }
 }
 
-html:has(.playbook-gallery[open]) { overflow: hidden; scrollbar-gutter: auto; }
+html:has(.playbook-gallery[open]) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+/* The existing cards and type scale also carry the longer editorial labels. */
+.home-entries {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: left;
+  margin-block: 32px;
+}
+.home-entries a {
+  min-width: 0;
+}
+.home-entries span {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.site-header .nav-disclosure > summary > .nav-link {
+  min-height: 0;
+  padding: 0;
+}
+.site-header .nav-disclosure > summary > .nav-link > span {
+  display: none;
+}
+.outline-view-list li {
+  display: grid;
+  gap: 8px;
+}
+.outline-view-list li span {
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.hr-hero h1,
+.subpage-hero h1 {
+  overflow-wrap: anywhere;
+}
+.hr-hero h1 .pencil-word {
+  white-space: normal;
+}
+.article-updated {
+  display: block;
+  font-size: 0.82rem;
+}
+.article-byline {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .home-entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .site-header .nav-disclosure > summary > .nav-link {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .home-entries {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sprungziele aus dem Menü: Die feste Kopfzeile (82 px, mobil 72 px) deckt sonst den Anfang des Abschnitts ab.
+   Der Abstand kommt nur von scroll-padding-top; die älteren scroll-margin-top-Werte einzelner Abschnitte
+   (24 bis 110 px) würden sich sonst addieren und den Abschnitt zu weit nach unten schieben. */
+html { scroll-padding-top: 104px; }
+[id], :target { scroll-margin-top: 0 !important; }
+@media (max-width: 900px) {
+  html { scroll-padding-top: 90px; }
+}

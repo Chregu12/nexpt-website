@@ -1,56 +1,76 @@
 <main class="subpage product-page product-outline" id="main">
   <nav class="breadcrumbs" aria-label="Brotkrumennavigation">
-    <a routerLink="/work">Nexpt</a><span aria-hidden="true">/</span
+    <a routerLink="/home">Nexpt</a><span aria-hidden="true">/</span
     ><span aria-current="page">Nexpt Outline</span>
   </nav>
   <section class="product-page-hero scene">
     <div class="eyebrow">Nexpt Outline · Wissen und Dokumentation</div>
     <h1>
-      Wissen, das<br /><em class="pencil-word"
-        >weiterhilft.<svg
-          class="pencil-art underline"
-          viewBox="0 0 440 46"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          focusable="false"
-          data-pencil
-        >
-          <path
-            class="pencil-stroke"
-            pathLength="1"
-            d="M8 25 C80 11 121 25 181 18 S278 11 351 18 S410 19 432 12"
-          />
-          <path
-            class="pencil-stroke"
-            pathLength="1"
-            d="M27 34 C125 25 204 31 288 25 S364 27 415 22"
-          />
-        </svg>
-      </em>
+      Teamwissen dort finden,<br />
+      <em
+        ><span class="pencil-word"
+          >wo ihr es braucht<svg
+            class="pencil-art underline"
+            viewBox="0 0 440 46"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+            data-pencil
+          >
+            <path
+              class="pencil-stroke"
+              pathLength="1"
+              d="M8 25 C80 11 121 25 181 18 S278 11 351 18 S410 19 432 12"
+            />
+            <path
+              class="pencil-stroke"
+              pathLength="1"
+              d="M27 34 C125 25 204 31 288 25 S364 27 415 22"
+            /></svg></span
+      ></em>
     </h1>
     <p class="subpage-lead">
-      Nexpt Outline ist die Wissensbasis der Nexpt Suite für Wissensmanagement und Dokumentation.
-      Richtlinien, Entscheidungen, Anleitungen und Projektwissen gehören dorthin, wo Menschen danach
-      suchen: geordnet, verknüpft und gemeinsam gepflegt.
+      Nexpt Outline ist die Wissensbasis der Nexpt Suite. Anleitungen, Richtlinien, Entscheide und
+      Projektwissen liegen in Sammlungen. Ihr verknüpft die Dokumente mit den Aufgaben, an denen ihr
+      gerade arbeitet.
     </p>
     <div class="hero-actions">
-      <a class="button" routerLink="/work/kontakt"
-        >Nexpt Outline kennenlernen <span aria-hidden="true">↗</span></a
+      <a class="button" routerLink="/work/outline" fragment="outline-views"
+        >Ansichten für Teamwissen ansehen <span aria-hidden="true">↗</span></a
+      ><a class="text-link" routerLink="/work/kontakt"
+        >Einen Dokumentationsablauf besprechen <span aria-hidden="true">↗</span></a
       >
-      <a class="text-link" [routerLink]="[]" fragment="outline-views"
-        >Ansichten entdecken <span aria-hidden="true">↓</span></a
-      >
+    </div>
+  </section>
+
+  <section class="px-scene" data-px-scene style="--px-tint: #d9cfe6" aria-labelledby="px-outline-title">
+    <div class="px-sticky">
+      <div class="px-decor" aria-hidden="true">
+        <img class="far" src="/assets/parallax/decor.webp" alt="" width="1800" height="928" loading="lazy" decoding="async" />
+        <img class="near" src="/assets/parallax/decor.webp" alt="" width="1800" height="928" loading="lazy" decoding="async" />
+      </div>
+      <div class="px-copy">
+        <div class="eyebrow">Nexpt Outline</div>
+        <h2 id="px-outline-title">Wissen, das mit der Arbeit wächst</h2>
+        <ol class="px-steps">
+          <li data-px-step><b>Schreiben</b>Anleitungen und Entscheide gemeinsam pflegen.</li>
+          <li data-px-step><b>Besprechen</b>Kommentare halten Rückfragen direkt am Text fest.</li>
+          <li data-px-step><b>Verknüpfen</b>Seiten mit Aufgaben verbinden, damit Wissen dort liegt, wo gearbeitet wird.</li>
+        </ol>
+      </div>
+      <div class="px-stage" aria-hidden="true">
+        <img class="px-main" src="/assets/parallax/outline-pages.webp" alt="" width="1400" height="1403" loading="lazy" decoding="async" />
+      </div>
     </div>
   </section>
 
   <section class="product-stage scene" aria-labelledby="outline-stage-title">
     <div class="product-stage-copy">
       <div class="eyebrow">Von der Notiz zur gemeinsamen Wissensbasis</div>
-      <h2 id="outline-stage-title">Dokumente behalten ihren Zusammenhang.</h2>
+      <h2 id="outline-stage-title">Dokumente und Aufgaben verbinden</h2>
       <p>
-        Ordne Inhalte in Sammlungen und Unterseiten. Verknüpfe eine Anleitung oder Entscheidung mit
-        der Arbeit, auf die sie sich bezieht – damit der Kontext nicht in einem separaten Ordner
-        verschwindet.
+        Legt Inhalte in Sammlungen und Unterseiten ab. Verknüpft einen Entscheid mit seiner Aufgabe.
+        Das Team findet Hintergrund, Beschluss und nächste Schritte dann an einem Ort.
       </p>
       <div class="product-ink outline-ink" data-product-motion>
         <div
@@ -175,6 +195,11 @@
         <div class="outline-document">
           <div class="outline-breadcrumb">Produktwissen / Entscheidungen</div>
           <h3>Eine Entscheidung bleibt auffindbar.</h3>
+          <p>
+            Die Abnahme ist dokumentiert. Der Betrieb findet die Anleitung und die Zuständigkeit im
+            verknüpften Dokument. Kommentare und Änderungsvorschläge bleiben beim betreffenden
+            Inhalt.
+          </p>
           <p class="outline-lines"></p>
           <p>Hintergrund, Beschluss und nächste Schritte an einem Ort festhalten.</p>
           <div class="outline-callout">
@@ -192,51 +217,54 @@
   <section class="product-feature-grid" aria-label="Funktionen von Nexpt Outline">
     <article class="subpage-card scene">
       <div class="eyebrow">01 / Sammlungen</div>
-      <h2>Inhalte mit Struktur.</h2>
-      <p>
-        Organisiere Dokumente in Sammlungen, Unterseiten und Ansichten, die zu Team und Thema
-        passen.
-      </p>
+      <h2>Sammlungen und Unterseiten</h2>
+      <p>Teamwissen gliedert ihr nach Thema, Projekt oder Prozess.</p>
     </article>
     <article class="subpage-card scene">
       <div class="eyebrow">02 / Editor</div>
-      <h2>Mehr als Fliesstext.</h2>
+      <h2>Inhaltsblöcke</h2>
       <p>
-        Arbeite mit Tabellen, Aufgabenlisten, Medien, Verweisen und strukturierten Inhaltsblöcken.
-        Erwähne Personen und verknüpfe Nexpt Work-Elemente.
+        In einem Dokument mischt ihr Texte, Tabellen, Aufgabenlisten, Medien und Verweise. Ihr
+        erwähnt Personen und verknüpft Arbeitselemente.
       </p>
     </article>
     <article class="subpage-card scene">
       <div class="eyebrow">03 / Zusammenarbeit</div>
-      <h2>Änderungen gemeinsam pflegen.</h2>
+      <h2>Gemeinsame Bearbeitung</h2>
       <p>
-        Kommentare, Vorschläge, Dokumentversionen, Favoriten und abgestufte Freigaben unterstützen
-        die gemeinsame Arbeit.
+        Rückmeldungen schreibt ihr als Kommentar oder Vorschlag direkt ins Dokument. Über die
+        Versionen seht ihr, was sich geändert hat.
       </p>
     </article>
     <article class="subpage-card scene">
       <div class="eyebrow">04 / Verbindung zu Work</div>
-      <h2>Wissen dort verankern.</h2>
+      <h2>Suche und Freigaben</h2>
       <p>
-        Verknüpfe Dokumentation mit einem Arbeitselement und halte Anleitung, Entscheidung und
-        Umsetzung zusammen.
+        Dokumente findet ihr über Suche, Verweise und Favoriten wieder. Freigaben setzt ihr pro
+        Sammlung und pro Dokument.
       </p>
     </article>
   </section>
 
   <section class="outline-views scene" id="outline-views" aria-labelledby="outline-views-title">
     <div class="eyebrow">Ansichten für verschiedene Fragen</div>
-    <h2 id="outline-views-title">Finden. Verstehen.<br /><em>Weiterarbeiten.</em></h2>
+    <h2 id="outline-views-title">
+      Ansichten für<br />
+      <em>Teamwissen</em>
+    </h2>
     <p>
-      Eine Sammlung kann als Tabelle, Board, Kalender, Galerie oder Zeitachse erscheinen. So passt
-      die Sicht zum Inhalt und zur nächsten Entscheidung.
+      Eine Sammlung zeigt ihr als Tabelle, Board, Kalender, Galerie oder Zeitachse an. Wählt die
+      Ansicht, die zum Inhalt passt.
     </p>
     <ul class="outline-view-list" aria-label="Ansichten von Nexpt Outline">
-      <li>Tabelle</li>
-      <li>Board</li>
-      <li>Kalender</li>
-      <li>Galerie</li>
-      <li>Zeitachse</li>
+      <li><strong>Tabelle</strong><span>Dokumente und ihre Eigenschaften überblicken.</span></li>
+      <li><strong>Board</strong><span>Inhalte nach einer gemeinsamen Gruppierung ordnen.</span></li>
+      <li>
+        <strong>Kalender</strong
+        ><span>Dokumente mit Terminen in einer Kalenderansicht finden.</span>
+      </li>
+      <li><strong>Galerie</strong><span>Inhalte über visuelle Karten öffnen.</span></li>
+      <li><strong>Zeitachse</strong><span>Zeitlich zusammenhängende Inhalte verfolgen.</span></li>
     </ul>
   </section>
 
@@ -244,8 +272,8 @@
     <h2>Dokumentation,<br />die weiterhilft.</h2>
     <div>
       <p>
-        Suche, interne Verweise und Versionsgeschichte helfen, den richtigen Stand wiederzufinden.
-        Kommentare und Vorschläge halten Rückmeldungen direkt am Inhalt fest.
+        Mit Suche, internen Verweisen und Versionsgeschichte findet ihr den richtigen Stand wieder.
+        Kommentare und Vorschläge bleiben direkt am Inhalt.
       </p>
       <div class="use-case-tags">
         <span>Runbooks</span><span>Entscheide</span><span>Anleitungen</span
@@ -261,27 +289,30 @@
   >
     <div>
       <p class="eyebrow">HR &amp; Outline · Wissen für den Einstieg</p>
-      <h2 id="outline-onboarding-title">Der erste Tag.<br />Mit dem passenden Wissen.</h2>
+      <h2 id="outline-onboarding-title">
+        Wissen für den<br />
+        ersten Arbeitstag
+      </h2>
     </div>
     <div>
       <p>
-        Teamwissen, Anleitungen und Entscheidungen helfen neuen Mitarbeitenden beim Einstieg. In
-        Outline lässt sich dieses Wissen gemeinsam pflegen und mit den passenden
-        <a routerLink="/work/funktionen" fragment="work-onboarding">Aufgaben in Nexpt Work</a>
-        verknüpfen.
+        Teamhandbuch, Anleitungen und Einarbeitungswissen pflegt ihr in Outline. Aufgaben in Nexpt
+        Work verweisen direkt auf die Dokumente, die der Einstieg braucht.
       </p>
       <p>
-        Bei entsprechend eingerichteter Anbindung führt der Zugang über OpenDirectory oder Microsoft
-        Entra ID und Nexpt Single Sign-On zu den freigegebenen Anwendungen. Sammlungen und Dokumente
-        behalten ihre eigenen Freigaben.
+        Ist die Anbindung eingerichtet, melden sich Mitarbeitende über OpenDirectory oder Microsoft
+        Entra ID und Nexpt Single Sign-On an den freigegebenen Anwendungen an. Die Rechte der
+        Sammlungen und Dokumente bestimmen, welche Inhalte sie sehen.
       </p>
-      <a class="text-link" routerLink="/work/integration"
-        >Die Integration von HR bis zum Wissen entdecken <span aria-hidden="true">↗</span></a
+      <a class="text-link" routerLink="/work/integration" fragment="eintritt"
+        >Zusammenspiel bei einem Eintritt <span aria-hidden="true">↗</span></a
       >
     </div>
+    <a class="text-link" routerLink="/work/funktionen" fragment="work-onboarding"
+      >IT-Aufgaben beim Onboarding <span aria-hidden="true">↗</span></a
+    >
   </section>
   <p class="availability-note">
-    Die Ansichten hier sind illustrative Vorschauen und enthalten keine Live-Dokumente. Für Fragen
-    zu Zugang und Verfügbarkeit sind wir gern im Gespräch.
+    Die Ansichten zeigen Beispieldaten. Zu Zugang und Verfügbarkeit sprechen wir gern mit euch.
   </p>
 </main>

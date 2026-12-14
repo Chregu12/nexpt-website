@@ -1,8 +1,7 @@
-import { DOCUMENT, Location } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import {
   afterNextRender,
   Component,
-  computed,
   DestroyRef,
   ElementRef,
   inject,
@@ -18,30 +17,6 @@ import {
   RouterLink,
   RouterLinkActive,
 } from '@angular/router';
-
-const products = {
-  work: {
-    name: 'Nexpt Work',
-    title: 'Arbeit im gemeinsamen Zusammenhang',
-    description:
-      'Eigene Begriffe und passende Abläufe für jedes Team. Das gemeinsame Arbeitsmodell soll Ziele, Zuständigkeiten und Fortschritt verständlich verbinden.',
-    url: '/work/funktionen',
-  },
-  hr: {
-    name: 'Nexpt HR',
-    title: 'Personalprozesse aus zwei Perspektiven',
-    description:
-      'Ein Portal für HR, ein persönlicher Bereich für Mitarbeitende. Organisation, Freigaben und Anliegen behalten ihren nachvollziehbaren Ablauf.',
-    url: '/work/hr#hr-portale',
-  },
-  outline: {
-    name: 'Nexpt Outline',
-    title: 'Wissen, das mit der Arbeit verbunden bleibt',
-    description:
-      'Dokumente in Sammlungen ordnen, gemeinsam pflegen und mit Arbeit verknüpfen. So bleiben Entscheidungen und Anleitungen im passenden Kontext.',
-    url: '/work/outline#outline-views',
-  },
-};
 
 @Component({
   selector: 'nexpt-header',
@@ -89,7 +64,6 @@ export class Header {
   private readonly document = inject(DOCUMENT);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly router = inject(Router);
-  private readonly location = inject(Location);
   private readonly disclosures = viewChildren<ElementRef<HTMLDetailsElement>>('disclosure');
 
   readonly openSearch = output<void>();
@@ -103,16 +77,6 @@ export class Header {
     queryParams: 'ignored',
     fragment: 'ignored',
   };
-  protected readonly product = computed(() => {
-    const url =
-      this.router.lastSuccessfulNavigation()?.finalUrl ??
-      this.router.parseUrl(this.location.path());
-    const segments = url.root.children['primary']?.segments;
-    const product = segments?.[0]?.path === 'work' ? segments[1]?.path : undefined;
-    return product === 'hr' || product === 'outline' ? product : 'work';
-  });
-  protected readonly feature = computed(() => products[this.product()]);
-  protected readonly featureLink = computed(() => this.router.parseUrl(this.feature().url));
 
   constructor() {
     const destroyRef = inject(DestroyRef);

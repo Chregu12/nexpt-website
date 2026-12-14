@@ -18,7 +18,7 @@ Der Angular-Auftritt liegt unter [angular/](angular/README.md). Im Projektordner
 Die Produkt- und Informationsseiten unter `/work/` werden mit Angular vorgerendert.
 Nginx liefert die HTML-Seiten, die interaktiven Diagramme und das PDF aus. Die
 [Angular-Dokumentation](angular/README.md) beschreibt Build, Bereitstellung und Rückwechsel.
-Ghost betreibt die übrigen CMS-Routen und gemeinsamen Medien. Das Kontaktformular verwendet
+Ghost betreibt den Blog unter `/blog/` und das Admin-Panel unter `/ghost/`, siehe [ghost/README.md](ghost/README.md). Die gemeinsamen Medien unter `/assets/` kommen aus dem Angular-Release. Das Kontaktformular verwendet
 weiterhin die bestehende API unter `/api/contact/`.
 
 ## Ghost-Theme lokal ansehen
@@ -55,7 +55,11 @@ zusätzlich das Headless-Frontend und die Integration mit Ghost.
 | Pfad | Aufgabe |
 |---|---|
 | [`UOMF/`](UOMF/) | Arbeitsordner für das Framework, Manuskripte, Praxisbericht, Grafiken und Playbook |
-| [`themes/nexpt-work/`](themes/nexpt-work/) | Ghost-Theme für CMS-Seiten und gemeinsame Medien |
+| [`admin-app/`](admin-app/) | Admin-Center in Angular 22 (Beiträge, Medien, SEO, Benutzer …), Deploy mit `admin-app/scripts/deploy.sh` |
+| [`auth/`](auth/README.md) | Zwei-Faktor-Gate (TOTP) vor `/ghost/` und `/admin-center/` |
+| [`ghost/`](ghost/README.md) | Ghost-Betrieb: Compose, Routen, Skripte. Kern, Anpassung und Inhalt sind getrennt |
+| [`themes/nexpt-blog/`](themes/nexpt-blog/) | Ghost-Theme für den Blog unter `/blog/` |
+| [`themes/nexpt-work/`](themes/nexpt-work/) | Altes Ghost-Theme, nicht mehr aktiv. Liefert nur noch die gemeinsamen Medien für Angular |
 | [`scripts/`](scripts/) | Vorschau, Suchindex, Tests und Betriebsskripte |
 | [`frontend/`](frontend/) | Separates Next.js-Frontend mit Puck-Seiteneditor |
 | [`mcp/`](mcp/) | Ghost-API-Zugriff für Agenten |

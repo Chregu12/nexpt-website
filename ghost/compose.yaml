@@ -1,0 +1,61 @@
+# Ghost für nexpt.ch, in drei getrennte Schichten aufgeteilt:
+#
+#   Kern         das offizielle Ghost-Image, nur über GHOST_VERSION gewählt. Nichts darin wird verändert.
+#   Anpassung    ./custom (Theme, Routen). Kommt aus Git, ist im Container schreibgeschützt.
+#   Inhalt       ./content (Bilder, Medien, Dateien) und das Volume «db» (Beiträge, Nutzer, Einstellungen).
+#
+# Jede Schicht lässt sich einzeln ersetzen: Kern per Versionsnummer, Anpassung per deploy-custom.sh,
+# Inhalt per Backup/Restore. Ablauf in ghost/README.md.
+
+services:
+  db:
+    image: mysql:${MYSQL_VERSION:-8.4}
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_USER: ghost
+      MYSQL_DATABASE: ghost
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    logging:
+      options: { max-size: "10m", max-file: "3" }
+
+  ghost:
+    image: ghost:${GHOST_VERSION}-alpine
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:2368:2368"
+    environment:
+      NODE_ENV: production
+      url: https://nexpt.ch
+      database__client: mysql
+      database__connection__host: db
+      database__connection__user: ghost
+      database__connection__password: ${MYSQL_PASSWORD}
+      database__connection__database: ghost
+      # Einladungen und Passwort-Reset brauchen SMTP. Siehe compose.mail.yaml und README.
+      # Ohne Mailversand bleibt die Bestätigung neuer Geräte aus, sonst käme niemand mehr ins Admin-Panel.
+      security__staffDeviceVerification: "false"
+    volumes:
+      # Inhalt (schreibbar)
+      - ./content:/var/lib/ghost/content
+      # Anpassung (schreibgeschützt, kommt aus Git)
+      - ./custom/themes/nexpt-blog:/var/lib/ghost/content/themes/nexpt-blog:ro
+      - ./custom/routes.yaml:/var/lib/ghost/content/settings/routes.yaml:ro
+    logging:
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  db:
+    # Das bestehende Volume weiterverwenden, damit die Datenbank beim Umbau nicht kopiert werden muss.
+    name: ghost_db
+    external: true

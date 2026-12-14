@@ -1,0 +1,33 @@
+# Start: docker compose up -d --build   (im Ordner auth/)
+# network_mode host + HOST=127.0.0.1: der Dienst ist nur lokal erreichbar und sieht nginx als 127.0.0.1,
+# daher wird X-Real-IP von nginx korrekt vertraut. Mit einem Bridge-Netz wäre die Peer-Adresse die des Docker-Gateways.
+services:
+  nexpt-auth:
+    build: .
+    image: nexpt-auth:1
+    container_name: nexpt-auth
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      HOST: 127.0.0.1
+      PORT: "2371"
+      DATA_DIR: /data
+      AUTH_ACCOUNT: christian
+      # Offen, solange noch nichts eingerichtet ist (sonst käme niemand zur Einrichtung im Admin). Danach scharf.
+      OPEN_UNTIL_ENROLLED: "1"
+      GHOST_URL: http://127.0.0.1:2368
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:size=4m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    volumes:
+      - nexpt_auth_data:/data
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+volumes:
+  nexpt_auth_data:

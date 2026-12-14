@@ -1,0 +1,39 @@
+# Start: docker compose up -d --build   (im Ordner seo/)
+# network_mode host + HOST=127.0.0.1: der Dienst ist nur lokal erreichbar; nginx (auf dem Host) sieht ihn unter 127.0.0.1:2372.
+# GHOST_URL zeigt auf Ghost über localhost (Host-Header nexpt.ch setzt der Connector selbst).
+# .env (neben dieser Datei, Rechte 600) enthält nur: GHOST_ADMIN_KEY=<id>:<secret>   (Ghost, Custom Integration)
+services:
+  nexpt-seo:
+    build: .
+    image: nexpt-seo:1
+    container_name: nexpt-seo
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: 127.0.0.1
+      PORT: "2372"
+      DATA_DIR: /data
+      SITE_DIR: /var/www/nexpt-angular/current
+      GHOST_URL: http://127.0.0.1:2368
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 256m
+    volumes:
+      - seo_data:/data
+      # Website-Releases: der Dienst schreibt Overrides in die HTML-Dateien von "current".
+      # Der Ordner muss für UID 10001 beschreibbar sein (siehe README, Abschnitt Betrieb).
+      # Gleicher Pfad wie auf dem Host, weil «current» ein absoluter Symlink ist.
+      - /var/www/nexpt-angular:/var/www/nexpt-angular
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+volumes:
+  seo_data:

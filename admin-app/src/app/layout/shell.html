@@ -1,0 +1,77 @@
+<div class="shell" [class.nav-open]="navOpen()">
+  <nav class="sidebar" aria-label="Admin-Navigation">
+    <a class="brand" routerLink="/dashboard">nexpt<span>.</span><small>Admin</small></a>
+    <ul>
+      @for (f of items; track f.id) {
+        <li [class.current]="active.isActive">
+          <a
+            class="top"
+            [routerLink]="link(f.id, f.menu?.[0]?.path ?? '')"
+            routerLinkActive
+            #active="routerLinkActive"
+            (click)="navOpen.set(false)"
+          >
+            <nx-icon [name]="f.icon" /><span>{{ f.title }}</span>
+          </a>
+          @if (f.menu && f.menu.length > 1) {
+            <ul class="sub">
+              @for (m of f.menu; track m.label) {
+                <li>
+                  <a
+                    [routerLink]="link(f.id, m.path)"
+                    routerLinkActive="on"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    (click)="navOpen.set(false)"
+                    >{{ m.label }}</a
+                  >
+                </li>
+              }
+            </ul>
+          }
+        </li>
+      }
+    </ul>
+    <div class="side-foot">
+      <a href="/blog/" target="_blank" rel="noopener">Blog ansehen ↗</a>
+      <a href="/ghost/" target="_blank" rel="noopener">Ghost-Editor ↗</a>
+    </div>
+  </nav>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" type="button" aria-label="Menü" (click)="navOpen.set(!navOpen())">
+        ☰
+      </button>
+      <span class="site">{{ siteTitle() }}</span>
+      <span class="grow"></span>
+      <span class="who">{{ auth.user()?.name }}</span>
+      <button class="btn small" type="button" (click)="logout()">Abmelden</button>
+    </header>
+    <main id="view" tabindex="-1"><router-outlet /></main>
+  </div>
+</div>
+
+@if (confirm.request(); as r) {
+  <div class="backdrop" role="presentation">
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-text">
+      <p id="confirm-text">{{ r.text }}</p>
+      <div class="row end">
+        <button class="btn" type="button" (click)="confirm.answer(false)">Abbrechen</button>
+        <button
+          class="btn"
+          [class.danger]="r.danger"
+          [class.primary]="!r.danger"
+          type="button"
+          (click)="confirm.answer(true)"
+        >
+          {{ r.okLabel }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<div class="toasts" role="status" aria-live="polite">
+  @for (t of toasts.items(); track t.id) {
+    <div class="toast show" [class.error]="t.kind === 'error'">{{ t.text }}</div>
+  }
+</div>

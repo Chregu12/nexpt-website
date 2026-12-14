@@ -9,15 +9,26 @@ interface SearchPage {
 }
 
 const popularPages: SearchPage[] = [
-  { url: '/work', title: 'Nexpt Work', text: 'Arbeit und Überblick' },
-  { url: '/work/hr', title: 'Nexpt HR', text: 'Menschen und Personalprozesse' },
-  { url: '/work/outline', title: 'Nexpt Outline', text: 'Wissen und Dokumentation' },
   {
-    url: '/work/integration',
-    title: 'Volle Integration',
-    text: 'Der End-to-End-Prozess von HR bis Work und Outline',
+    url: '/home',
+    title: 'Work',
+    text: 'Projekte planen, den laufenden Betrieb koordinieren und Zuständigkeiten klären.',
   },
-  { url: '/work/faq', title: 'Häufige Fragen', text: 'Antworten rund um Nexpt' },
+  {
+    url: '/work/hr/',
+    title: 'HR',
+    text: 'Personalprozesse, Abwesenheiten und Freigaben im HR-Portal und Self-Service bearbeiten.',
+  },
+  {
+    url: '/work/outline/',
+    title: 'Outline',
+    text: 'Anleitungen, Entscheide und Teamwissen gemeinsam pflegen und mit Aufgaben verknüpfen.',
+  },
+  {
+    url: '/work/integration/',
+    title: 'Suite',
+    text: 'So greifen HR, Work, Outline und OpenDirectory bei Personalprozessen, Aufgaben, Wissen und Zugängen ineinander.',
+  },
 ];
 
 function normalize(text: string): string {
@@ -56,7 +67,8 @@ export class Search {
         const title = normalize(page.title);
         const text = normalize(page.text);
         const score = terms.every((term) => title.includes(term) || text.includes(term))
-          ? terms.reduce((total, term) => total + (title.includes(term) ? 3 : 1), 0)
+          ? terms.reduce((total, term) => total + (title.includes(term) ? 3 : 1), 0) +
+            (page.url.includes('#') ? 1 : 0)
           : -1;
         return { page, text, score };
       })
@@ -83,7 +95,7 @@ export class Search {
     if (this.indexStatus() === 'error')
       return 'Die Suche ist gerade nicht verfügbar. Nutze diese direkten Einstiege.';
     if (!this.pages()) return 'Beliebte Einstiege';
-    if (!this.terms().length) return 'Alle Themen auf einen Blick';
+    if (!this.terms().length) return 'Alle Themen';
 
     const count = this.results().length;
     if (count === 0) return 'Keine passende Seite gefunden. Versuche einen anderen Begriff.';
@@ -161,13 +173,27 @@ export class Search {
   }
 
   private routeTarget(url: string) {
-    return this.router.parseUrl(url.replace(/^(\/[^?#]*?)\/+(?=[?#]|$)/, '$1'));
+    return this.router.parseUrl(url);
   }
 
   private async loadIndex(): Promise<void> {
     this.indexStatus.set('loading');
     try {
-      const { default: pages } = await import('../content/search-index.json');
+      const response = await fetch('/search-index.json');
+      if (!response.ok) throw new Error('Search index unavailable');
+      const pages: SearchPage[] = await response.json();
+      if (
+        !Array.isArray(pages) ||
+        pages.some(
+          (page) =>
+            typeof page.title !== 'string' ||
+            typeof page.text !== 'string' ||
+            typeof page.url !== 'string' ||
+            !(page.url.startsWith('/work/') || /^\/home(?:#|$)/.test(page.url)),
+        )
+      ) {
+        throw new Error('Invalid search index');
+      }
       this.pages.set(pages);
       this.indexStatus.set('idle');
     } catch {

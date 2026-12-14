@@ -1,0 +1,12 @@
+# Routen für nexpt.ch. Gehört zur Anpassung (Git), nicht zum Inhalt.
+# Marketing-Seiten (/home, /work/...) liefert Nginx aus dem Angular-Build, nicht Ghost.
+routes:
+
+collections:
+  /blog/:
+    permalink: /blog/{slug}/
+    template: index
+
+taxonomies:
+  tag: /blog/thema/{slug}/
+  author: /blog/autor/{slug}/

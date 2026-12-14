@@ -1,0 +1,6 @@
+{{!< default}}
+<section class="page-head">
+  <p class="eyebrow">Fehler {{statusCode}}</p>
+  <h1>{{#is "error"}}{{#if (match statusCode "404")}}Diese Seite gibt es nicht{{else}}Das hat nicht geklappt{{/if}}{{/is}}</h1>
+  <p class="lead"><a href="/blog/">Zum Blog</a> oder <a href="/home">zur Startseite</a>.</p>
+</section>
